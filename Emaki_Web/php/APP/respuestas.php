@@ -35,9 +35,9 @@ function responder_json(int $codigoHttp, bool $ok, string $mensaje, $datos = nul
     http_response_code($codigoHttp);
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode([
-        'ok'      => $ok,
+        'ok' => $ok,
         'mensaje' => $mensaje,
-        'datos'   => $datos,
+        'datos' => $datos,
         'errores' => $errores,
     ], JSON_UNESCAPED_UNICODE);
     exit;
