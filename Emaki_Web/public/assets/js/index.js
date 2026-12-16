@@ -4,11 +4,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const crearCuenta = document.getElementById("crearCuenta");
 
     iniciarSesion.addEventListener("click", () =>{
-        window.location.href = 'assets/html/formularioLogin.html';
+        window.location.href = 'assets/html/inicioSesion.html';
     })
 
     crearCuenta.addEventListener("click", () =>{
-        window.location.href = 'assets/html/formularioRegistro.html';
+        window.location.href = 'assets/html/registrarse.html';
     })
 
 

@@ -1,20 +1,463 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Landing Page</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <script src="assets/js/index.js" defer></script>
-</head>
-<body>
-    <header>
-        <h1>EMAKI</h1>
 
-        <div class="sesion">
-            <button id="iniciarSesion">Iniciar Sesion</button>
-            <button id="crearCuenta">Crear Cuenta</button>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emaki · El rollo ilustrado de tu campaña</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700&family=Shippori+Mincho+B1:wght@800&family=Yuji+Syuku&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+  <script src="assets/js/index.js"></script>
+</head>
+
+<body>
+  <a class="banner" href="registrarse.html">
+    <span class="banner__kanji" aria-hidden="true">新</span>
+    <span>Proyecto abierto · Empieza tu primera campaña →</span>
+  </a>
+
+  <header class="cabecera-publica">
+    <a class="marca" href="landing.html"><img src="assets/logo.svg" alt=""><span>Emaki</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#producto">Producto</a>
+      <a href="#roles">Para GM</a>
+      <a href="#roles">Para jugadores</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <div class="cabecera-publica__acciones">
+      <button class="btn-l" id="iniciarSesion" style="color:var(--sumi);background:transparent">Iniciar sesión</button>
+      <button class="btn-l btn-l--granate" id="crearCuenta">Crear cuenta</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__manifiesto">
+        <p class="hero__sobretitulo">emaki／ el rollo ilustrado de tu campaña</p>
+        <h1 class="hero__titulo">Cada sesión,<br>un tramo más<br>del rollo.</h1>
+        <p class="hero__texto">Prepara, dirige y recuerda tus partidas de rol en un solo lugar. Sin prisa. Sin hojas
+          sueltas.</p>
+        <div class="hero__botones">
+          <a class="btn-l btn-l--granate btn-l--grande" href="registrarse.html">Empieza tu campaña</a>
+          <a class="btn-l btn-l--lineal btn-l--grande" href="#producto">Ver cómo funciona</a>
         </div>
-    </header>
+        <p class="hero__nota">Abierto a cualquier mesa · Para GM y jugadores · Cualquier sistema</p>
+      </div>
+
+      <div class="hero__ilustracion">
+        <img class="hero__sol" src="assets/ad-sol.svg" alt="">
+        <span class="hero__sello" aria-hidden="true">巻</span>
+        <img class="hero__sapo" src="assets/mascota-sapo-de-frente.svg" alt="">
+        <span class="hero__petalo"><img src="assets/ad-petalo.svg" alt=""></span>
+      </div>
+
+      <div class="hero__vertical" aria-hidden="true">
+        <div class="hero__vertical-kana">
+          <span>え</span><span>ま</span><span>き</span><span>・</span><span>物</span><span>語</span><span>を</span><span>巻</span><span>く</span>
+        </div>
+        <div class="hero__vertical-kanji"><span>絵</span><span>巻</span></div>
+      </div>
+    </section>
+
+    <img class="patron" src="assets/patron-seigaiha-hero.svg" alt="">
+
+    <section class="sistemas">
+      <p class="sistemas__titulo">Funciona con el sistema que ya juega tu mesa</p>
+      <div class="sistemas__fila">
+        <span class="pildora">D&amp;D 5e</span>
+        <span class="pildora">Ryuutama</span>
+        <span class="pildora">Fate</span>
+        <span class="pildora">La Llamada de Cthulhu</span>
+        <span class="pildora">Pathfinder</span>
+        <span class="pildora">Tu propio sistema</span>
+      </div>
+    </section>
+
+    <section class="seccion" id="producto">
+      <div class="rotulo">
+        <div class="rotulo__izq"><span class="sello">一</span>producto／</div>
+        <span class="rotulo__cuenta">01 / 06</span>
+      </div>
+      <div class="seccion__cabecera">
+        <h2 class="titulo-seccion">Tres momentos.<br>Un mismo rollo.</h2>
+        <p class="subtitulo-seccion">Emaki acompaña a la mesa antes, durante y después de cada sesión.</p>
+      </div>
+      <div class="producto__mascota"><img src="assets/mascota-salto.svg" alt=""></div>
+      <div class="momentos">
+        <article class="momento">
+          <div class="momento__cab"><span class="momento__kanji">備</span><span class="momento__num">01</span></div>
+          <h3 class="momento__titulo">Prepara</h3>
+          <p class="momento__texto">Organiza sesiones, misiones, trama y recursos con calma, a tu ritmo.</p>
+          <div class="captura captura--ai">Captura · Prepara</div>
+        </article>
+        <article class="momento">
+          <div class="momento__cab"><span class="momento__kanji">導</span><span class="momento__num">02</span></div>
+          <h3 class="momento__titulo">Dirige</h3>
+          <p class="momento__texto">Revela mapas y pistas, registra lo que ocurre y vigila el estado del grupo.</p>
+          <div class="captura captura--sakura">Captura · Dirige</div>
+        </article>
+        <article class="momento">
+          <div class="momento__cab"><span class="momento__kanji">記</span><span class="momento__num">03</span></div>
+          <h3 class="momento__titulo">Recuerda</h3>
+          <p class="momento__texto">El diario y el historial guardan cada tramo para retomarlo sin perder el hilo.</p>
+          <div class="captura captura--ai">Captura · Recuerda</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="interludio interludio--sumi">
+      <img class="patron" src="assets/patron-seigaiha-interludio.svg" alt="">
+      <div class="interludio__cita">
+        <p class="interludio__kanji">一期一会</p>
+        <p class="interludio__romaji">ichi-go ichi-e</p>
+        <p class="interludio__frase">Cada sesión ocurre una sola vez. Guárdala.</p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--mesa" id="la-mesa">
+      <div class="rotulo">
+        <div class="rotulo__izq"><span class="sello">二</span>la mesa／</div>
+        <span class="rotulo__cuenta">02 / 06</span>
+      </div>
+      <div class="seccion__cabecera">
+        <h2 class="titulo-seccion">Todo lo que pasa en la partida,<br>en su sitio.</h2>
+        <p class="subtitulo-seccion">Cuatro piezas que se van apilando mientras bajas por la página.</p>
+        <a class="enlace-demo" href="mazo-1.html">▶ Ver cómo se apilan (demostración)</a>
+      </div>
+    </section>
+
+    <div class="mazo">
+      <section class="apilada">
+        <div class="apilada__tarjeta apilada__tarjeta--washi">
+          <div class="apilada__cab">
+            <div class="apilada__cab-izq"><span class="sello">幕</span>Revelar en directo</div>
+            <span class="apilada__cuenta apilada__cuenta--suave">01 / 04</span>
+          </div>
+          <div class="apilada__linea"></div>
+          <div class="apilada__cuerpo">
+            <div class="apilada__texto">
+              <p class="apilada__kicker">Dirigir</p>
+              <h3 class="apilada__titulo">Enseña el mapa en el momento justo.</h3>
+              <p class="apilada__parrafo">Mapas, pistas e imágenes aparecen para el grupo cuando tú decides. Lo demás
+                sigue siendo «solo GM».</p>
+              <ul class="apilada__lista">
+                <li>・Un clic para revelar o volver a ocultar</li>
+                <li>・El grupo lo ve al instante</li>
+                <li>・Queda anotado en el registro de la sesión</li>
+              </ul>
+              <div class="apilada__cta"><a class="btn-l btn-l--granate" href="registrarse.html">Empezar ahora</a></div>
+            </div>
+            <div class="apilada__visual">
+              <div class="captura">Captura · Dirigir la sesión</div>
+              <img src="assets/mascota-contando-la-historia.svg" alt="" style="width:300.027px">
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="apilada">
+        <div class="apilada__tarjeta apilada__tarjeta--granate">
+          <div class="apilada__cab">
+            <div class="apilada__cab-izq"><span class="sello">筆</span>Diario compartido</div>
+            <span class="apilada__cuenta">02 / 04</span>
+          </div>
+          <div class="apilada__linea"></div>
+          <div class="apilada__cuerpo">
+            <div class="apilada__texto">
+              <p class="apilada__kicker">Recordar</p>
+              <h3 class="apilada__titulo">La historia la escribe toda la mesa.</h3>
+              <p class="apilada__parrafo">Cada jugador añade su entrada y los mejores momentos quedan destacados para
+                siempre.</p>
+              <ul class="apilada__lista">
+                <li>・Entradas por sesión y por autor</li>
+                <li>・Momentos destacados con ★</li>
+                <li>・Resumen del GM a partir de una plantilla</li>
+              </ul>
+              <div class="apilada__cta"><a class="btn-l btn-l--washi" href="registrarse.html">Empezar ahora</a></div>
+            </div>
+            <div class="apilada__visual">
+              <div class="captura">Captura · Diarios de partida</div>
+              <img src="assets/mascota-escriba.svg" alt="" style="width:286.953px">
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="apilada">
+        <div class="apilada__tarjeta apilada__tarjeta--blanca">
+          <div class="apilada__cab">
+            <div class="apilada__cab-izq"><span class="sello">暦</span>Calendario y votaciones</div>
+            <span class="apilada__cuenta apilada__cuenta--suave">03 / 04</span>
+          </div>
+          <div class="apilada__linea"></div>
+          <div class="apilada__cuerpo">
+            <div class="apilada__texto">
+              <p class="apilada__kicker">Organizar</p>
+              <h3 class="apilada__titulo">Quedar para jugar, sin cien mensajes.</h3>
+              <p class="apilada__parrafo">Proponed fechas, votad y llevaos la sesión a vuestro calendario.</p>
+              <ul class="apilada__lista">
+                <li>・Todas tus campañas en un solo calendario</li>
+                <li>・Votación de fecha en un minuto</li>
+                <li>・Recordatorio el día antes</li>
+              </ul>
+              <div class="apilada__cta"><a class="btn-l btn-l--granate" href="registrarse.html">Empezar ahora</a></div>
+            </div>
+            <div class="apilada__visual">
+              <div class="captura">Captura · Calendario</div>
+              <img src="assets/mascota-descanso-con-te.svg" alt="" style="width:257.939px">
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="apilada">
+        <div class="apilada__tarjeta apilada__tarjeta--sumi">
+          <div class="apilada__cab">
+            <div class="apilada__cab-izq"><span class="sello">祝</span>Estadísticas y logros</div>
+            <span class="apilada__cuenta">04 / 04</span>
+          </div>
+          <div class="apilada__linea"></div>
+          <div class="apilada__cuerpo">
+            <div class="apilada__texto">
+              <p class="apilada__kicker">Celebrar</p>
+              <h3 class="apilada__titulo">Cada tramo merece una medalla.</h3>
+              <p class="apilada__parrafo">Horas jugadas, sesiones dirigidas y logros de la mesa, siempre a la vista.</p>
+              <ul class="apilada__lista">
+                <li>・Tu recorrido como jugador y como GM</li>
+                <li>・Medallas por cada hito de la campaña</li>
+                <li>・Un resumen para compartir con el grupo</li>
+              </ul>
+              <div class="apilada__cta"><a class="btn-l btn-l--washi" href="registrarse.html">Empezar ahora</a></div>
+            </div>
+            <div class="apilada__visual">
+              <div class="captura">Captura · Estadísticas y logros</div>
+              <img src="assets/mascota-con-el-dado.svg" alt="" style="width:238.634px">
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="cifras">
+      <div class="cifra">
+        <span class="cifra__kanji">三</span>
+        <div class="cifra__texto"><span class="cifra__numero">3</span><span class="cifra__descripcion">momentos:
+            preparar, dirigir y recordar</span></div>
+      </div>
+      <div class="cifra">
+        <span class="cifra__kanji">二</span>
+        <div class="cifra__texto"><span class="cifra__numero">2</span><span class="cifra__descripcion">espacios: uno
+            para el GM y otro para quien juega</span></div>
+      </div>
+      <div class="cifra">
+        <span class="cifra__kanji">一</span>
+        <div class="cifra__texto"><span class="cifra__numero">1</span><span class="cifra__descripcion">rollo por
+            campaña, de la primera sesión a la última</span></div>
+      </div>
+    </section>
+
+    <section class="seccion" id="roles">
+      <div class="rotulo">
+        <div class="rotulo__izq"><span class="sello">三</span>roles／</div>
+        <span class="rotulo__cuenta">03 / 06</span>
+      </div>
+      <div class="seccion__cabecera">
+        <h2 class="titulo-seccion">Elige tu sitio<br>en la mesa.</h2>
+      </div>
+      <div class="roles">
+        <article class="rol rol--gm">
+          <div class="rol__texto">
+            <p class="rol__kicker">Dirijo la partida</p>
+            <h3 class="rol__titulo">Tu mesa de GM, ordenada</h3>
+            <p class="rol__parrafo">Crea la campaña, prepara la sesión y decide qué ve cada jugador y cuándo.</p>
+            <p class="rol__punto">・Preparar, dirigir y cerrar cada sesión</p>
+            <p class="rol__punto">・Notas y recursos «solo GM»</p>
+            <p class="rol__punto">・Roles, invitaciones y visibilidad</p>
+            <div class="rol__espacio"></div>
+            <a class="btn-l btn-l--cuadrado btn-l--sumi-texto" href="registrarse.html">Empezar como GM</a>
+          </div>
+          <div class="rol__kanji" aria-hidden="true"><span>語</span><span>り</span><span>手</span></div>
+        </article>
+        <article class="rol rol--jugador">
+          <div class="rol__texto">
+            <p class="rol__kicker">Juego la partida</p>
+            <h3 class="rol__titulo">Tu personaje y tu diario, siempre contigo</h3>
+            <p class="rol__parrafo">Ficha, inventario, misiones y los recursos que el GM va revelando.</p>
+            <p class="rol__punto">・Ficha e inventario al día</p>
+            <p class="rol__punto">・Misiones y pistas del grupo</p>
+            <p class="rol__punto">・Diario con momentos destacados</p>
+            <div class="rol__espacio"></div>
+            <a class="btn-l btn-l--cuadrado btn-l--granate" href="registrarse.html" style="color:var(--washi)">Unirme a
+              una campaña</a>
+          </div>
+          <div class="rol__kanji" aria-hidden="true"><span>旅</span><span>人</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion" id="rollo">
+      <div class="rotulo">
+        <div class="rotulo__izq"><span class="sello">四</span>el rollo／</div>
+        <span class="rotulo__cuenta">04 / 06</span>
+      </div>
+      <div class="seccion__cabecera">
+        <h2 class="titulo-seccion">Así crece una campaña.</h2>
+        <p class="subtitulo-seccion">Cada sesión añade un tramo. Se lee de izquierda a derecha, como un emaki.</p>
+      </div>
+      <img class="rollo__mascota" src="assets/mascota-con-farolillo.svg" alt="">
+      <div class="rollo">
+        <div class="rollo__extremo" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="rollo__papel">
+          <div class="tramo">
+            <span class="tramo__kanji">第一話</span>
+            <div>
+              <div class="tramo__titulo">La posada</div>
+              <div class="tramo__texto">Se forma el grupo</div>
+            </div>
+          </div>
+          <div class="tramo">
+            <span class="tramo__kanji">第二話</span>
+            <div>
+              <div class="tramo__titulo">El paso</div>
+              <div class="tramo__texto">Primera pista</div>
+            </div>
+          </div>
+          <div class="tramo">
+            <span class="tramo__kanji">第三話</span>
+            <div>
+              <div class="tramo__titulo">El monasterio</div>
+              <div class="tramo__texto">Todo se complica</div>
+            </div>
+          </div>
+          <div class="tramo">
+            <span class="tramo__kanji">第四話</span>
+            <div>
+              <div class="tramo__titulo">La carta</div>
+              <div class="tramo__texto">Un nombre: Ren</div>
+            </div>
+          </div>
+          <div class="tramo tramo--vacio">
+            <span class="tramo__kanji">第五話</span>
+            <div>
+              <div class="tramo__titulo">Por escribir</div>
+              <div class="tramo__texto">Tu próxima sesión</div>
+            </div>
+          </div>
+        </div>
+        <div class="rollo__extremo" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <section class="interludio interludio--granate">
+      <img class="patron" src="assets/patron-seigaiha-granate.svg" alt="">
+      <div class="interludio__cita">
+        <p class="interludio__kanji">七転び八起き</p>
+        <p class="interludio__romaji">nana korobi ya oki</p>
+        <p class="interludio__frase">Caer siete veces, levantarse ocho. Los dados fallan; la historia sigue.</p>
+      </div>
+    </section>
+
+    <section class="seccion" id="voces">
+      <div class="rotulo">
+        <div class="rotulo__izq"><span class="sello">五</span>voces／</div>
+        <span class="rotulo__cuenta">05 / 06</span>
+      </div>
+      <div class="seccion__cabecera">
+        <h2 class="titulo-seccion">Lo que cuentan las mesas.</h2>
+      </div>
+      <div class="voces">
+        <figure class="voz" style="margin:0">
+          <span class="voz__comilla" aria-hidden="true">「</span>
+          <blockquote class="voz__cita" style="margin:0">«Por primera vez no he tenido que buscar en tres cuadernos qué
+            pasó hace dos sesiones.»</blockquote>
+          <figcaption class="voz__autor"><span class="voz__avatar">GM</span>GM de una mesa de Ryuutama · testimonio de
+            ejemplo</figcaption>
+        </figure>
+        <figure class="voz" style="margin:0">
+          <span class="voz__comilla" aria-hidden="true">「</span>
+          <blockquote class="voz__cita" style="margin:0">«Abro Emaki antes de jugar y en un minuto sé dónde lo dejamos y
+            qué me toca.»</blockquote>
+          <figcaption class="voz__autor"><span class="voz__avatar">JU</span>Jugadora de D&amp;D 5e · testimonio de
+            ejemplo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="seccion seccion--preguntas" id="preguntas">
+      <div class="rotulo">
+        <div class="rotulo__izq"><span class="sello">六</span>preguntas／</div>
+        <span class="rotulo__cuenta">06 / 06</span>
+      </div>
+      <div class="seccion__cabecera">
+        <h2 class="titulo-seccion">Dudas habituales.</h2>
+      </div>
+      <div class="acordeon">
+        <details class="pregunta" open>
+          <summary>¿Necesito que toda mi mesa se registre?</summary>
+          <p class="pregunta__respuesta">Sí, cada persona entra con su cuenta. El GM comparte un código y el grupo se
+            une en un minuto.</p>
+        </details>
+        <details class="pregunta">
+          <summary>¿Sirve para cualquier sistema de juego?</summary>
+        </details>
+        <details class="pregunta">
+          <summary>¿Qué ven los jugadores y qué ve solo el GM?</summary>
+        </details>
+        <details class="pregunta">
+          <summary>¿Puedo usarlo desde el móvil?</summary>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta">
+      <img class="cta__sol" src="assets/ad-sol-cta.svg" alt="">
+      <span class="cta__marca cta__marca--izq" aria-hidden="true">始</span>
+      <span class="cta__marca cta__marca--der" aria-hidden="true">巻</span>
+      <h2 class="cta__titulo">Tu historia merece guardarse.</h2>
+      <p class="cta__texto">Empieza hoy el primer tramo. El resto se escribe jugando.</p>
+      <a class="btn-l" href="registrarse.html">Crear mi cuenta</a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__fila">
+      <div class="pie__marca">
+        <a class="marca" href="landing.html"><img src="assets/logo.svg" alt=""><span>Emaki</span></a>
+        <p class="pie__lema">物語を、巻き残す。</p>
+        <p class="pie__texto">Guardamos la historia de tu mesa, tramo a tramo.</p>
+      </div>
+      <div class="pie__col">
+        <strong>Producto</strong>
+        <a href="#">Cómo funciona</a>
+        <a href="#">Para GM</a>
+        <a href="#">Para jugadores</a>
+      </div>
+      <div class="pie__col">
+        <strong>Recursos</strong>
+        <a href="#">Guía de inicio</a>
+        <a href="#">Preguntas</a>
+        <a href="#">Novedades</a>
+      </div>
+      <div class="pie__col">
+        <strong>Proyecto</strong>
+        <a href="#">Sobre Emaki</a>
+        <a href="#">Equipo</a>
+        <a href="#">Contacto</a>
+      </div>
+      <div class="pie__col">
+        <strong>Legal</strong>
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+        <a href="#">Accesibilidad</a>
+      </div>
+    </div>
+    <div class="pie__base">
+      <span>© 2026 Emaki · Proyecto integrador</span>
+      <span class="pie__kanji">絵巻</span>
+    </div>
+  </footer>
 </body>
+
 </html>
