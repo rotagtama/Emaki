@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de Sesion</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/formularioLogin.js"></script>
+</head>
+<body>
+    <h1>Formulario Login</h1>
+
+    <div class="contenedorFormulario">
+        <h2>Bienvenido de nuevo</h2>
+
+        <p>Entra para seguir donde lo dejaste</p>
+
+        <form action="">
+            <label for="correo">Correo electrónico</label> <br>
+            <input type="email" id="correo" name="correo" placeholder="nombre@correo.com" required> <br> 
+            <span id="errorCorreo" style="color: red; font-size: 13px; display: block;"></span> <br>
+
+            <label for="contra">Contraseña</label> <br>
+            <input type="password" id="contra" name="contra" placeholder="·············" required> <br> 
+            <span id="errorContra" style="color: red; font-size: 13px; display: block;"></span> <br>
+
+            <label for="recordarme">Recordarme</label>
+            <input type="checkbox" id="recordarme" name="recordarme">
+
+            <a href="">¿Olvidaste tu contraseña?</a> <br> <br>
+
+            <p id="mensajeServidor"></p>
+
+            <input type="submit" value="Entrar" id="enviar">
+        </form>
+
+    </div>
+</body>
+</html>
