@@ -34,13 +34,8 @@ document.addEventListener("DOMContentLoaded", (e) => {
 
         try {
             console.log(datosJSON);
-<<<<<<< HEAD:Emaki_Web/public/assets/js/formularioLogin.js
-            
-            const respuesta = await fetch("../../../php/PUBLIC/API/login.php", {
-=======
             //ESTO TOCARÁ CAMBIARLO
             const respuesta = await fetch("../../backend/api/login.php", {
->>>>>>> 72dac8fe9d29a80360949db5ff75d3ab9547d81a:Emaki_Web/frontend/js/formularioLogin.js
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
