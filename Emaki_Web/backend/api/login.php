@@ -42,15 +42,11 @@ echo json_encode([
  * GET  -> comprueba si hay una sesión activa.
  */
 
-<<<<<<< HEAD:Emaki_Web/php/PUBLIC/API/login.php
-/* require_once __DIR__ . '/../../APP/respuestas.php';
-require_once __DIR__ . '/../../APP/conexion.php';
-require_once __DIR__ . '/../../APP/sesiones.php';
-=======
+/* 
 require_once __DIR__ . '/../helpers/respuestas.php';
 require_once __DIR__ . '/../config/conexion.php';
 require_once __DIR__ . '/../helpers/sesiones.php';
->>>>>>> 72dac8fe9d29a80360949db5ff75d3ab9547d81a:Emaki_Web/backend/api/login.php
+
 
 $metodo = $_SERVER['REQUEST_METHOD'];
 
