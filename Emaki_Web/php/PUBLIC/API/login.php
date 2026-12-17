@@ -1,4 +1,38 @@
 <?php
+
+// 1. Avisar al navegador de que la respuesta será en formato JSON
+header('Content-Type: application/json; charset=utf-8');
+
+// 2. Comprobar que la petición viene por POST
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    echo json_encode([
+        'exito' => false,
+        'mensaje' => 'Método no permitido'
+    ]);
+    exit;
+}
+
+// 3. Leer el JSON que envió JavaScript
+$jsonRecibido = file_get_contents('php://input');
+$datos = json_decode($jsonRecibido, true);
+
+// 4. Responder con código 200 OK y devolver datos de prueba
+http_response_code(200);
+echo json_encode([
+    'exito' => true,
+    'mensaje' => 'Login de prueba correcto',
+    'datosRecibidos' => $datos // Te los devuelvo para que veas que llegaron bien
+]);
+
+
+
+
+
+
+
+
+
 /**
  * PUBLIC/API/login.php
  * --------------------------------------------------------------
@@ -8,7 +42,7 @@
  * GET  -> comprueba si hay una sesión activa.
  */
 
-require_once __DIR__ . '/../../APP/respuestas.php';
+/* require_once __DIR__ . '/../../APP/respuestas.php';
 require_once __DIR__ . '/../../APP/conexion.php';
 require_once __DIR__ . '/../../APP/sesiones.php';
 
@@ -62,3 +96,4 @@ responder_exito([
     'nombre' => $usuario['nombre'],
     'rol' => $rol,
 ], 'Sesión iniciada correctamente');
+ */

@@ -7,45 +7,26 @@ document.addEventListener("DOMContentLoaded", (e) => {
     const correo = document.getElementById("correo");
     const errorCorreo = document.getElementById("errorCorreo");
 
-    correo.addEventListener("blur", () => {
-        let valor = correo.value.replace(/\s+/g, "");
-        let formatoCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        console.log(valor);
-        if (valor === "") {
-            errorCorreo.innerText = "El correo electrónico es obligatorio";
-            errorCorreo.style.border = "2px solid red";
-        } else if (!formatoCorreo.test(valor)) {
-            errorCorreo.innerText = "El correo electrónico no es válido";
-            errorCorreo.style.border = "2px solid red";
-        } else {
-            errorCorreo.innerText = "";
-            errorCorreo.style.border = "";
-        }
-    });
+    correo.addEventListener("blur", validarCorreo);
 
     const contra = document.getElementById("contra");
     const errorContra = document.getElementById("errorContra");
 
-    contra.addEventListener("blur", () => {
-        let valor = contra.value.trim();
-        if (valor === "") {
-            errorContra.innerText = "La contraseña es obligatoria";
-            errorContra.style.border = "2px solid red";
-        } else if (valor.length < 8) {
-            errorContra.innerText =
-                "La contraseña tiene que tener al menos 8 caracteres";
-            errorContra.style.border = "2px solid red";
-        } else {
-            errorContra.innerText = "";
-            errorContra.style.border = "";
-        }
-    });
+    contra.addEventListener("blur", validarContra);
 
     const enviar = document.getElementById("enviar");
 
     enviar.addEventListener("click", async (e) => {
         e.preventDefault();
 
+        console.log("Se ha detectado el click");
+
+        let correook = validarCorreo(); //validarCorreo();
+        let contraok = validarContra();
+
+        console.log("Resultado de validaciones", {correook, contraok});
+
+        if (correook && contraok){
         const datosJSON = {
             correo: correo.value.replace(/\s+/g, ""),
             contra: contra.value.trim(),
@@ -53,17 +34,18 @@ document.addEventListener("DOMContentLoaded", (e) => {
 
         try {
             console.log(datosJSON);
-            //ESTO TOCARÁ CAMBIARLO
-            const respuesta = await fetch("../../../app/procesarLogin.php", {
+            
+            const respuesta = await fetch("../../../php/PUBLIC/API/login.php", {
                 method: "POST",
                 headers: {
-                    "Content-Type": "aplication/json",
+                    "Content-Type": "application/json",
                 },
                 body: JSON.stringify(datosJSON),
             });
+            console.log("Fetch enviado");
 
             const resultado = await respuesta.json();
-
+            
             if (resultado.exito) {
                 //ESTO TOCARÁ CAMBIARLO
                 window.location.href = "../html/dashboard.html";
@@ -73,5 +55,48 @@ document.addEventListener("DOMContentLoaded", (e) => {
         } catch (error) {
             mensajeServidor.innerText = "Error de conexión con el servidor";
         }
+    }
     });
 });
+
+
+const validarContra = () => {
+        let valor = contra.value.trim();
+        let contraCorrecto = false;
+        if (valor === "") {
+            errorContra.innerText = "La contraseña es obligatoria";
+            mensajeServidor.innerText = "La contraseña es obligatoria";
+            errorContra.style.border = "2px solid red";
+        } else if (valor.length < 8) {
+            errorContra.innerText = "La contraseña tiene que tener al menos 8 caracteres";
+            mensajeServidor.innerText = "La contraseña tiene que tener al menos 8 caracteres";
+            errorContra.style.border = "2px solid red";
+        } else {
+            errorContra.innerText = "";
+            errorContra.style.border = "";
+            contraCorrecto= true;
+        }
+        return contraCorrecto;
+}
+
+function validarCorreo(){
+    let valor = correo.value.replace(/\s+/g, "");
+        let formatoCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        let correoCorrecto = false;
+        if (valor === "") {
+            errorCorreo.innerText = "El correo electrónico es obligatorio";
+            mensajeServidor.innerText = "El correo electrónico es obligatorio"
+            errorCorreo.style.border = "2px solid red";
+        } else if (!formatoCorreo.test(valor)) {
+            errorCorreo.innerText = "El correo electrónico no es válido";
+            mensajeServidor.innerText = "El correo electrónico no es válido";
+            errorCorreo.style.border = "2px solid red";
+        } else {
+            errorCorreo.innerText = "";
+            mensajeServidor.innerText = "";
+            errorCorreo.style.border = "";
+            correoCorrecto = true;
+        }
+
+        return correoCorrecto;
+}

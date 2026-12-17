@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     })
 
     crearCuenta.addEventListener("click", () =>{
+        console.log("boton pulsao");
         window.location.href = 'assets/html/registrarse.html';
     })
 

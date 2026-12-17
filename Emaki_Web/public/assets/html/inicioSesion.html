@@ -37,13 +37,13 @@
         <div class="campo">
           <label for="correo">Correo electrónico</label>
           <input id="correo" name="correo" type="email" placeholder="nombre@correo.com" autocomplete="email" required>
-          <span id="errorCorreo"></span>
+          <span id="errorCorreo" style="color: red;"></span>
         </div>
 
         <div class="campo">
           <label for="clave">Contraseña</label>
           <input id="contra" name="clave" type="password" placeholder="••••••••" autocomplete="current-password" required>
-          <span id="errorContra"></span>
+          <span id="errorContra" style="color: red;"></span>
         </div>
 
         <div class="fila-entre">
@@ -55,6 +55,7 @@
         </div>
 
         <button class="btn btn--primario" type="submit" id="enviar">Entrar</button>
+        <span id="mensajeServidor" style="color: red;"></span>
 
         <div class="separador">o continúa con</div>
 
