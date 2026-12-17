@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · Emaki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/formularioLogin.js"></script>
+</head>
+<body>
+  <main class="auth">
+    <aside class="auth__marca">
+      <div class="auth__kanji" aria-hidden="true">絵<br>巻</div>
+
+      <a class="auth__logo" href="../index.html">
+        <img src="../img/logo.svg" alt="">
+        <span>Emaki</span>
+      </a>
+
+      <img class="auth__ilustracion" src="../img/ilustracion-iniciar-sesion.svg" alt="">
+
+      <div class="auth__lema">
+        <p class="auth__lema-titulo">«La historia de tu mesa, guardada tramo a tramo.»</p>
+        <p class="auth__lema-sub">絵巻 · emaki, el rollo ilustrado</p>
+      </div>
+    </aside>
+
+    <section class="auth__formulario">
+      <form class="auth__caja" action="inicio.html">
+        <h1 class="auth__titulo">Bienvenido de nuevo</h1>
+        <p class="auth__intro">Entra para seguir donde lo dejaste.</p>
+        <div class="auth__espacio"></div>
+
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" placeholder="nombre@correo.com" autocomplete="email" required>
+          <span id="errorCorreo" style="color: red;"></span>
+        </div>
+
+        <div class="campo">
+          <label for="clave">Contraseña</label>
+          <input id="contra" name="clave" type="password" placeholder="••••••••" autocomplete="current-password" required>
+          <span id="errorContra" style="color: red;"></span>
+        </div>
+
+        <div class="fila-entre">
+          <label class="casilla">
+            <input type="checkbox" name="recordarme" checked>
+            <span>Recordarme</span>
+          </label>
+          <a class="enlace" href="recuperarContra.html">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button class="btn btn--primario" type="submit" id="enviar">Entrar</button>
+        <span id="mensajeServidor" style="color: red;"></span>
+
+        <div class="separador">o continúa con</div>
+
+        <div class="fila-botones">
+          <a class="btn btn--secundario" href="dashboard.html">Google</a>
+          <a class="btn btn--secundario" href="dashboard.html">Discord</a>
+        </div>
+
+        <div class="pie-formulario">
+          <span>¿Aún no tienes cuenta?</span>
+          <a class="enlace" href="registrarse.html">Crear cuenta</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
