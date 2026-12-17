@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crear partida · Bosque Hueco · Emaki</title>
-  <link rel="stylesheet" href="css/emaki.css">
+  <link rel="stylesheet" href="../css/emaki.css">
 </head>
 <body>
 <div class="app">
@@ -51,7 +51,7 @@
           <label class="field grow" style="gap:6px"><span class="label">Hora de inicio</span><span class="ico-input"><img src="assets/0e0b04bb118fb160.svg" width="18" height="18" alt=""><input class="input" type="time" id="f-hora" value="17:00" required></span></label>
           <label class="field grow" style="gap:6px"><span class="label">Hora de fin (opcional)</span><span class="ico-input"><img src="assets/0e0b04bb118fb160.svg" width="18" height="18" alt=""><input class="input" type="time" value="21:00"></span></label>
         </div>
-        <div class="field"><span class="label" id="lugar-t">Lugar</span><div class="seg-solid" style="width:320px" role="radiogroup" aria-labelledby="lugar-t" id="f-modo"><button type="button" role="radio" aria-checked="true">Presencial</button><button type="button" role="radio" aria-checked="false">En línea</button></div></div>
+        <div class="field"><span class="label" id="lugar-t">Lugar</span><div class="fx seg-solid" style="width:320px" role="radiogroup" aria-labelledby="lugar-t" id="f-modo"><button type="button" role="radio" aria-checked="true">Presencial</button><button type="button" role="radio" aria-checked="false">En línea</button></div></div>
         <label class="field" style="gap:6px"><span class="label" id="sitio-l">Dirección o sitio</span><span class="ico-input"><img src="assets/cf1f6ff115119075.svg" width="18" height="18" alt=""><input class="input" id="f-sitio" value="Casa de Robinson · C/ Mayor 12, Madrid"></span></label>
         <label class="field" style="gap:6px"><span class="label">Nota para el grupo (opcional)</span><textarea class="textarea" style="min-height:96px">Traed los dados; empezamos puntuales.</textarea></label>
         <label class="check"><input type="checkbox" checked>Avisar al grupo con un comunicado</label>
@@ -60,7 +60,7 @@
           <a class="btn btn-plain btn-r10" href="partidas-campana.html">Cancelar</a>
         </div>
       </form>
-      <aside class="col g24" style="width:360px; flex-shrink:0">
+      <aside class="fx col g24" style="width:360px; flex-shrink:0">
         <section class="card" style="gap:12px; border-radius:16px">
           <h2 class="h2">Así se verá en el calendario</h2>
           <div class="cal-prev" aria-live="polite"><i></i><div class="col g2"><b class="semibold" style="font-size:15px" id="p-cuando"></b><span class="sm">Bosque Hueco · Partida 5</span><span class="small muted" id="p-sitio">Casa de Robinson</span></div></div>
