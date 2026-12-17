@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", (e) => {
         try {
             console.log(datosJSON);
             //ESTO TOCARÁ CAMBIARLO
-            const respuesta = await fetch("../../../app/procesarLogin.php", {
+            const respuesta = await fetch("../../backend/api/login.php", {
                 method: "POST",
                 headers: {
                     "Content-Type": "aplication/json",

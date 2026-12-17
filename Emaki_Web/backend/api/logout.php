@@ -5,8 +5,8 @@
  * POST -> cierra la sesión actual y comunica el resultado.
  */
 
-require_once __DIR__ . '/../../APP/respuestas.php';
-require_once __DIR__ . '/../../APP/sesiones.php';
+require_once __DIR__ . '/../helpers/respuestas.php';
+require_once __DIR__ . '/../helpers/sesiones.php';
 
 exigir_metodo('POST');
 

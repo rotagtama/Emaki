@@ -20,12 +20,12 @@
  *   Si se usa formulario, medicamentos y derivacion se envían como texto JSON.
  */
 
-require_once __DIR__ . '/../../APP/respuestas.php';
-require_once __DIR__ . '/../../APP/conexion.php';
-require_once __DIR__ . '/../../APP/sesiones.php';
-require_once __DIR__ . '/../../APP/consultas.php';
-require_once __DIR__ . '/../../APP/medicos.php';
-require_once __DIR__ . '/../../APP/medicamentos.php';
+require_once __DIR__ . '/../helpers/respuestas.php';
+require_once __DIR__ . '/../config/conexion.php';
+require_once __DIR__ . '/../helpers/sesiones.php';
+require_once __DIR__ . '/../helpers/consultas.php';
+require_once __DIR__ . '/../helpers/medicos.php';
+require_once __DIR__ . '/../helpers/medicamentos.php';
 
 // Sesión y rol obligatorios
 $usuario  = exigir_sesion('medico');
