@@ -6,20 +6,21 @@
   <title>Modo partida · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
 </head>
-<body>
+<body class="pg-modo-partida m-interior m-sin-pie">
 <div class="app">
+  <header class="m-bar" aria-label="Barra superior"><a class="m-back" href="ficha-personaje.html" aria-label="Volver a Ficha del personaje"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p class="m-title">Modo partida</p></header>
   <span class="bg-kanji" style="font-size:420px; right:40px; bottom:40px" aria-hidden="true">戦</span>
 
   <nav class="nav" aria-label="Navegación principal">
     <a class="nav-brand" href="inicio.html">
-      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <img src="../img/marca/logo-emaki.svg" width="40" height="40" alt="">
       <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
     </a>
-    <a class="nav-item" href="mis-partidas.html"><span class="seal">遊</span>Mis partidas</a>
-    <a class="nav-item" href="mis-personajes.html" aria-current="page"><span class="seal">人</span>Mis personajes</a>
-    <a class="nav-item" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
-    <a class="nav-item" href="calendario.html"><span class="seal">暦</span>Calendario</a>
-    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+    <a class="nav-item" href="mis-partidas.html" data-corto="Partidas"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html" data-corto="Personajes" aria-current="page"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item" href="mesa-gm.html" data-corto="Mesa GM"><span class="seal">卓</span>Mesa del GM</a>
+    <a class="nav-item" href="calendario.html" data-corto="Calendario"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html" data-corto="Perfil"><span class="seal">私</span>Perfil</a>
   </nav>
 
   <main class="main">
@@ -31,9 +32,9 @@
         <p class="lead">Aiko, la errante · Las Cenizas de Kōya · Partida 8 en curso</p>
       </div>
       <div class="head-actions">
-        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
-        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
-        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="../img/iconos/icono-perfil-granate-22.svg" alt=""></a>
       </div>
     </header>
 
@@ -45,25 +46,25 @@
     <div class="row start g24 w-full">
       <div class="col g24 grow">
         <section class="card" style="gap:14px; border-radius:16px">
-          <div class="row between"><h2 class="h2">Características</h2><span class="row g6 small muted"><img src="assets/69fe555a9400fd0d.svg" width="14" height="14" alt="">Base fija · modificadores editables</span></div>
+          <div class="row between"><h2 class="h2">Características</h2><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base fija · modificadores editables</span></div>
           <div class="row start g12" id="attrs">
-            <div class="attr-mod" data-base="10"><span class="sm medium">Fuerza</span><span class="row g6 small muted"><img src="assets/69fe555a9400fd0d.svg" width="14" height="14" alt="">Base 10</span><label class="mod-in"><span class="sr-only">Modificador de Fuerza</span><input value="+0" inputmode="numeric"><img src="assets/9e053b6e1f671244.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
-            <div class="attr-mod" data-base="16"><span class="sm medium">Destreza</span><span class="row g6 small muted"><img src="assets/69fe555a9400fd0d.svg" width="14" height="14" alt="">Base 16</span><label class="mod-in"><span class="sr-only">Modificador de Destreza</span><input value="+2" inputmode="numeric"><img src="assets/9e053b6e1f671244.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
-            <div class="attr-mod" data-base="13"><span class="sm medium">Mente</span><span class="row g6 small muted"><img src="assets/69fe555a9400fd0d.svg" width="14" height="14" alt="">Base 13</span><label class="mod-in"><span class="sr-only">Modificador de Mente</span><input value="+0" inputmode="numeric"><img src="assets/9e053b6e1f671244.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
-            <div class="attr-mod" data-base="12"><span class="sm medium">Espíritu</span><span class="row g6 small muted"><img src="assets/69fe555a9400fd0d.svg" width="14" height="14" alt="">Base 12</span><label class="mod-in"><span class="sr-only">Modificador de Espíritu</span><input value="−1" inputmode="numeric"><img src="assets/9e053b6e1f671244.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
+            <div class="attr-mod" data-base="10"><span class="sm medium">Fuerza</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 10</span><label class="mod-in"><span class="sr-only">Modificador de Fuerza</span><input value="+0" inputmode="numeric"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
+            <div class="attr-mod" data-base="16"><span class="sm medium">Destreza</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 16</span><label class="mod-in"><span class="sr-only">Modificador de Destreza</span><input value="+2" inputmode="numeric"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
+            <div class="attr-mod" data-base="13"><span class="sm medium">Mente</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 13</span><label class="mod-in"><span class="sr-only">Modificador de Mente</span><input value="+0" inputmode="numeric"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
+            <div class="attr-mod" data-base="12"><span class="sm medium">Espíritu</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 12</span><label class="mod-in"><span class="sr-only">Modificador de Espíritu</span><input value="−1" inputmode="numeric"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
           </div>
         </section>
         <section class="card" style="gap:0; border-radius:16px">
-          <div class="row between"><h2 class="h2">Modificadores activos</h2><button class="row g6 granate sm medium" style="background:none; border:0; min-height:44px; cursor:pointer" type="button" id="mod-add"><img src="assets/6328f1fafdad66fb.svg" width="16" height="16" alt="">Añadir</button></div>
+          <div class="row between"><h2 class="h2">Modificadores activos</h2><button class="row g6 granate sm medium" style="background:none; border:0; min-height:44px; cursor:pointer" type="button" id="mod-add"><img src="../img/iconos/icono-mas-granate-16.svg" width="16" height="16" alt="">Añadir</button></div>
           <div id="mods">
-            <div class="mod-row"><div class="col g2 grow"><span class="medium" style="font-size:15px">+2 Destreza · Bendición de la brisa</span><span class="small muted">Hasta el final de la escena</span></div><button class="mini-btn" type="button" aria-label="Quitar modificador"><img src="assets/10b4ac300d354069.svg" width="18" height="18" alt=""></button></div>
-            <div class="mod-row"><div class="col g2 grow"><span class="medium" style="font-size:15px">−1 Espíritu · Cansancio del viaje</span><span class="small muted">Hasta descansar</span></div><button class="mini-btn" type="button" aria-label="Quitar modificador"><img src="assets/10b4ac300d354069.svg" width="18" height="18" alt=""></button></div>
+            <div class="mod-row"><div class="col g2 grow"><span class="medium" style="font-size:15px">+2 Destreza · Bendición de la brisa</span><span class="small muted">Hasta el final de la escena</span></div><button class="mini-btn" type="button" aria-label="Quitar modificador"><img src="../img/iconos/icono-cerrar-gris-18.svg" width="18" height="18" alt=""></button></div>
+            <div class="mod-row"><div class="col g2 grow"><span class="medium" style="font-size:15px">−1 Espíritu · Cansancio del viaje</span><span class="small muted">Hasta descansar</span></div><button class="mini-btn" type="button" aria-label="Quitar modificador"><img src="../img/iconos/icono-cerrar-gris-18.svg" width="18" height="18" alt=""></button></div>
           </div>
         </section>
       </div>
       <aside class="fx col g24" style="width:400px; flex-shrink:0">
         <section class="card" style="gap:12px; border-radius:16px">
-          <div class="row between"><h2 class="h2">Notas de esta partida</h2><a class="row g6 granate sm medium" style="min-height:44px" href="notas-campana.html"><img src="assets/a55de47032f702ac.svg" width="16" height="16" alt="">Abrir notas</a></div>
+          <div class="row between"><h2 class="h2">Notas de esta partida</h2><a class="row g6 granate sm medium" style="min-height:44px" href="notas-campana.html"><img src="../img/iconos/icono-libro-granate-16.svg" width="16" height="16" alt="">Abrir notas</a></div>
           <label class="field" style="gap:6px"><span class="label">Añadir nota rápida</span><textarea class="textarea" id="nota" style="min-height:96px">El farolero tenía el mismo sello que la carta…</textarea></label>
           <button class="btn btn-secondary btn-sm btn-r10" style="align-self:flex-start" type="button" id="nota-ok">Guardar nota</button>
           <div class="col g12" id="notas" style="border-top:1px solid var(--linea); padding-top:12px">

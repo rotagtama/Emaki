@@ -6,24 +6,25 @@
   <title>Crear campaña · paso 1 de 3 · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
 </head>
-<body>
+<body class="pg-crear-campana m-interior m-sin-pie">
 <div class="app">
+  <header class="m-bar" aria-label="Barra superior"><a class="m-back" href="mesa-gm.html" aria-label="Volver a Mesa del GM"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p class="m-title">Crear campaña</p></header>
   <span class="bg-kanji" style="font-size:420px; right:40px; bottom:40px" aria-hidden="true">名</span>
 
   <nav class="nav" aria-label="Navegación principal">
     <a class="nav-brand" href="inicio.html">
-      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <img src="../img/marca/logo-emaki.svg" width="40" height="40" alt="">
       <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
     </a>
-    <a class="nav-item" href="mis-partidas.html"><span class="seal">遊</span>Mis partidas</a>
-    <a class="nav-item" href="mis-personajes.html"><span class="seal">人</span>Mis personajes</a>
-    <a class="nav-item is-parent" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
+    <a class="nav-item" href="mis-partidas.html" data-corto="Partidas"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html" data-corto="Personajes"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item is-parent" href="mesa-gm.html" data-corto="Mesa GM"><span class="seal">卓</span>Mesa del GM</a>
     <div class="subnav"><div class="rail">
       <a href="campanas-diriges.html" aria-current="page"><span class="k">巻</span>Campañas</a>
       <a href="partidas-diriges.html"><span class="k ai">局</span>Partidas</a>
     </div></div>
-    <a class="nav-item" href="calendario.html"><span class="seal">暦</span>Calendario</a>
-    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+    <a class="nav-item" href="calendario.html" data-corto="Calendario"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html" data-corto="Perfil"><span class="seal">私</span>Perfil</a>
   </nav>
 
   <main class="main">
@@ -36,9 +37,9 @@
         <p class="lead">Paso 1 de 3 · Nombre</p>
       </div>
       <div class="head-actions">
-        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
-        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
-        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="../img/iconos/icono-perfil-granate-22.svg" alt=""></a>
       </div>
     </header>
 
@@ -50,7 +51,7 @@
         <label class="field" style="gap:6px"><span class="label">Lema (opcional)</span><input class="input" value="Nadie cruza el bosque dos veces por el mismo camino."></label>
         <fieldset class="field" style="border:0; padding:0; margin:0"><legend class="label" style="margin-bottom:8px">¿Cuánto durará?</legend><div class="opts c3"><label class="opt"><input type="radio" name="dur" value="Partida única"><span class="grow"><b>Partida única</b><small>One-shot: una sola noche.</small></span></label><label class="opt"><input type="radio" name="dur" value="Campaña corta"><span class="grow"><b>Campaña corta</b><small>De 2 a 6 partidas.</small></span></label><label class="opt"><input type="radio" name="dur" value="Campaña larga" checked><span class="grow"><b>Campaña larga</b><small>Meses o años, 1–2 partidas al mes.</small></span></label></div></fieldset>
         <label class="field" style="gap:6px"><span class="label">Descripción corta</span><textarea class="textarea" id="f-desc" style="min-height:88px">Un bosque que cambia de sitio cada luna y los viajeros que intentan cruzarlo.</textarea></label>
-        <div class="field"><span class="label" id="portada-t">Portada (opcional)</span><label class="drop" aria-labelledby="portada-t"><img src="assets/c85b220c80b688a3.svg" width="22" height="22" alt=""><span id="portada-n">Arrastra una imagen o pulsa para subirla · JPG o PNG</span><input type="file" accept="image/jpeg,image/png" hidden id="f-portada"></label></div>
+        <div class="field"><span class="label" id="portada-t">Portada (opcional)</span><label class="drop" aria-labelledby="portada-t"><img src="../img/iconos/icono-subir-archivo-gris-22.svg" width="22" height="22" alt=""><span id="portada-n">Arrastra una imagen o pulsa para subirla · JPG o PNG</span><input type="file" accept="image/jpeg,image/png" hidden id="f-portada"></label></div>
         <hr class="sep">
         <div class="row g12"><a class="btn btn-plain granate" href="mesa-gm.html">Cancelar</a><span class="grow"></span><a class="granate sm medium" style="text-decoration:underline; min-height:44px; display:inline-flex; align-items:center" href="mesa-gm.html">Guardar borrador</a><button class="btn btn-primary btn-r10" type="submit">Continuar · Ambientación</button></div>
       </form>
@@ -62,7 +63,7 @@
           <div class="row wrap g8" id="pv-tags"><span class="pv-tag" id="pv-dur">Campaña larga</span></div>
           <p class="small muted" id="pv-desc">La descripción aparecerá aquí.</p>
         </section>
-        <p class="info"><img src="assets/b87cb968a554a02a.svg" width="18" height="18" alt="">Solo el título es obligatorio en este paso. Podrás cambiar todo después en Ajustes.</p>
+        <p class="info"><img src="../img/iconos/icono-info-indigo-18.svg" width="18" height="18" alt="">Solo el título es obligatorio en este paso. Podrás cambiar todo después en Ajustes.</p>
       </aside>
     </div>
   </main>

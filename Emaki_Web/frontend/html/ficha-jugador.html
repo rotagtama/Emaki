@@ -6,24 +6,25 @@
   <title>Mizu · Ficha del jugador · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
 </head>
-<body>
+<body class="pg-ficha-jugador m-interior">
 <div class="app">
+  <header class="m-bar" aria-label="Barra superior"><a class="m-back" href="grupo-visibilidad.html" aria-label="Volver a Grupo y visibilidad"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p class="m-title">Mizu</p><div class="m-acts"><a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a><a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a></div></header>
   <span class="bg-kanji" style="font-size:420px; right:40px; bottom:40px" aria-hidden="true">札</span>
 
   <nav class="nav" aria-label="Navegación principal">
     <a class="nav-brand" href="inicio.html">
-      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <img src="../img/marca/logo-emaki.svg" width="40" height="40" alt="">
       <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
     </a>
-    <a class="nav-item" href="mis-partidas.html"><span class="seal">遊</span>Mis partidas</a>
-    <a class="nav-item" href="mis-personajes.html"><span class="seal">人</span>Mis personajes</a>
-    <a class="nav-item is-parent" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
+    <a class="nav-item" href="mis-partidas.html" data-corto="Partidas"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html" data-corto="Personajes"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item is-parent" href="mesa-gm.html" data-corto="Mesa GM"><span class="seal">卓</span>Mesa del GM</a>
     <div class="subnav"><div class="rail">
       <a href="campanas-diriges.html" aria-current="page"><span class="k">巻</span>Campañas</a>
       <a href="partidas-diriges.html"><span class="k ai">局</span>Partidas</a>
     </div></div>
-    <a class="nav-item" href="calendario.html"><span class="seal">暦</span>Calendario</a>
-    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+    <a class="nav-item" href="calendario.html" data-corto="Calendario"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html" data-corto="Perfil"><span class="seal">私</span>Perfil</a>
   </nav>
 
   <main class="main">
@@ -36,15 +37,15 @@
         <p class="lead">Personaje de Héctor · Mercader errante · Nivel 3</p>
       </div>
       <div class="head-actions">
-        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
-        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
-        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="../img/iconos/icono-perfil-granate-22.svg" alt=""></a>
       </div>
     </header>
 
     <div class="row g16 w-full">
-      <p class="ro-box grow" style="height:auto; padding:12px 14px; font-size:14px"><img src="assets/7b8a5ded27272975.svg" width="18" height="18" alt="">Solo lectura. Solo Héctor puede editar la ficha de Mizu.</p>
-      <a class="btn btn-secondary btn-r10" href="imprimir-ficha.html"><img src="assets/ea38cd9d1e498bfd.svg" width="18" height="18" alt="">Imprimir (PDF)</a>
+      <p class="ro-box grow" style="height:auto; padding:12px 14px; font-size:14px"><img src="../img/iconos/icono-candado-gris-18.svg" width="18" height="18" alt="">Solo lectura. Solo Héctor puede editar la ficha de Mizu.</p>
+      <a class="btn btn-secondary btn-r10" href="imprimir-ficha.html"><img src="../img/iconos/icono-imprimir-granate-18.svg" width="18" height="18" alt="">Imprimir (PDF)</a>
     </div>
     <div class="row start g24 w-full">
       <div class="col g24 grow">
@@ -57,7 +58,7 @@
           <section class="card grow" style="gap:8px; padding:24px; border-radius:16px"><div class="row between"><span class="xs semibold granate">Resistencia</span><b class="serif" style="font-size:20px">9 / 12</b></div><div class="hp" style="height:8px" role="progressbar" aria-label="Resistencia" aria-valuenow="9" aria-valuemax="12"><span style="width:75%; background:var(--bero-ai)"></span></div></section>
         </div>
         <section class="card" style="gap:14px; border-radius:16px">
-          <div class="row between"><h2 class="h2">Características</h2><span class="row g6 small muted"><img src="assets/69fe555a9400fd0d.svg" width="14" height="14" alt="">Fijas</span></div>
+          <div class="row between"><h2 class="h2">Características</h2><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Fijas</span></div>
           <div class="row start g12"><div class="kpi"><b>10</b><span>Fuerza</span></div><div class="kpi"><b>14</b><span>Destreza</span></div><div class="kpi"><b>15</b><span>Mente</span></div><div class="kpi"><b>12</b><span>Espíritu</span></div></div>
         </section>
         <section class="card" style="gap:14px; border-radius:16px">
@@ -78,7 +79,7 @@
         </section>
         <section class="card" style="gap:10px; border-radius:16px">
           <h2 class="h2">Notas de campaña</h2>
-          <p class="ro-box" style="height:auto; padding:12px 14px; font-size:14px; align-items:flex-start"><img src="assets/7b8a5ded27272975.svg" width="18" height="18" alt="">Las notas de campaña son privadas de cada jugador; el GM no puede verlas.</p>
+          <p class="ro-box" style="height:auto; padding:12px 14px; font-size:14px; align-items:flex-start"><img src="../img/iconos/icono-candado-gris-18.svg" width="18" height="18" alt="">Las notas de campaña son privadas de cada jugador; el GM no puede verlas.</p>
         </section>
       </aside>
     </div>
