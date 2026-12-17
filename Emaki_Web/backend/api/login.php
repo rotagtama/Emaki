@@ -7,7 +7,7 @@
  *              | { autenticado: true, id, nombre_visible, correo, avatar_url }
  *
  * POST -> iniciar sesión. Cuerpo JSON o formulario:
- *         { correo, contrasena }
+ *         { correo, contra }
  *         200 datos: { id, nombre_visible, correo, avatar_url }
  *         401 credenciales incorrectas · 422 datos mal formados
  */

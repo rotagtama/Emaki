@@ -45,9 +45,13 @@ document.addEventListener("DOMContentLoaded", (e) => {
             console.log("Fetch enviado");
 
             const resultado = await respuesta.json();
+            console.log(resultado);
+            const datos = resultado.datos;
             
-            if (resultado.exito) {
+            if (resultado.ok) {
                 //ESTO TOCARÁ CAMBIARLO
+                sessionStorage.setItem("nombre", datos.nombre_visible);
+                console.log(sessionStorage.getItem("nombre"));
                 window.location.href = "../html/inicio.html";
             } else {
                 mensajeServidor.innerText = resultado.mensaje;
