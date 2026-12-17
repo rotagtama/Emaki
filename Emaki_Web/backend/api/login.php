@@ -30,7 +30,7 @@ if ($metodo === 'GET') {
 // ---- POST: iniciar sesión ----
 $datos  = leer_datos();
 $correo = mb_strtolower(trim(campo_texto($datos, 'correo')));
-$clave  = campo_texto($datos, 'contrasena');
+$clave  = campo_texto($datos, 'contra');
 
 $errores = [];
 if ($correo === '') {

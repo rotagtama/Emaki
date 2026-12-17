@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", (e) => {
             
             if (resultado.exito) {
                 //ESTO TOCARÁ CAMBIARLO
-                window.location.href = "../html/dashboard.html";
+                window.location.href = "../html/inicio.html";
             } else {
                 mensajeServidor.innerText = resultado.mensaje;
             }
