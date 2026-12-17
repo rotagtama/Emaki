@@ -485,11 +485,11 @@ JOIN partidas p ON p.id = x.partida_id
 WHERE p.estado = 'cerrada' AND p.fin_real IS NOT NULL
 GROUP BY x.usuario_id, DATE_FORMAT(p.inicio_real, '%Y-%m');
 INSERT INTO usuarios (id, nombre_visible, nombre_completo, correo, clave_hash, correo_confirmado_en) VALUES
- (1, 'Robinson', 'Robinson Tamayo', 'robinson@correo.com', '$2y$10$REEMPLAZAR_CON_password_hash', NOW()),
- (2, 'Sara', 'Sara', 'sara@correo.com', '$2y$10$REEMPLAZAR_CON_password_hash', NOW()),
- (3, 'Breixo', 'Breixo', 'breixo@correo.com', '$2y$10$REEMPLAZAR_CON_password_hash', NOW()),
- (4, 'Héctor', 'Héctor', 'hector@correo.com', '$2y$10$REEMPLAZAR_CON_password_hash', NOW()),
- (5, 'Alba', 'Alba', 'alba@correo.com', '$2y$10$REEMPLAZAR_CON_password_hash', NOW());
+ (1, 'Robinson', 'Robinson Tamayo', 'robinson@correo.com', '$2y$10$GrlQLl6zUAbgUr06ruvnzuqWJB7dJMnb4F7T7buA7fr4qXPj4Fm2.', NOW()),
+ (2, 'Sara', 'Sara', 'sara@correo.com', '$2y$10$QnCOZvufBGTgXFpd8or..ufNB/Es1BxbRRbkxzZ946kxZqb7xD14S', NOW()),
+ (3, 'Breixo', 'Breixo', 'breixo@correo.com', '$2y$10$NPa2zSr5LfgRq988N6U.T.chHYPTj6J8NJ2907BZvo1vFD5XNffPy', NOW()),
+ (4, 'Héctor', 'Héctor', 'hector@correo.com', '$2y$10$oYLBlCIwi7cGTZdDC1FAEuCDBX3bYe8spbtSVt7r2au7RfkaKlmwK', NOW()),
+ (5, 'Alba', 'Alba', 'alba@correo.com', '$2y$10$LzvQP6YjvyQCdVeHa2SbNOGgQeX0wB22m7bvTfiwlILfRXJt5O8Kq', NOW());
 INSERT INTO sistemas_juego (id, nombre, descripcion) VALUES
  (1, 'Ryuutama', 'Viajes y estaciones; ideal para campañas largas.'),
  (2, 'La Leyenda de los Cinco Anillos', 'Honor, clanes y duelos.'),

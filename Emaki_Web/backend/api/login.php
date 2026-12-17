@@ -1,5 +1,5 @@
 <?php
-
+/* 
 // 1. Avisar al navegador de que la respuesta será en formato JSON
 header('Content-Type: application/json; charset=utf-8');
 
@@ -23,7 +23,7 @@ echo json_encode([
     'exito' => true,
     'mensaje' => 'Login de prueba correcto',
     'datosRecibidos' => $datos // Te los devuelvo para que veas que llegaron bien
-]);
+]); */
 
 
 
@@ -42,7 +42,7 @@ echo json_encode([
  * GET  -> comprueba si hay una sesión activa.
  */
 
-/* 
+
 require_once __DIR__ . '/../helpers/respuestas.php';
 require_once __DIR__ . '/../config/conexion.php';
 require_once __DIR__ . '/../helpers/sesiones.php';
@@ -98,4 +98,3 @@ responder_exito([
     'nombre' => $usuario['nombre'],
     'rol' => $rol,
 ], 'Sesión iniciada correctamente');
- */
