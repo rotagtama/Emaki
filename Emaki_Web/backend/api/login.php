@@ -1,100 +1,56 @@
 <?php
-/* 
-// 1. Avisar al navegador de que la respuesta será en formato JSON
-header('Content-Type: application/json; charset=utf-8');
-
-// 2. Comprobar que la petición viene por POST
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode([
-        'exito' => false,
-        'mensaje' => 'Método no permitido'
-    ]);
-    exit;
-}
-
-// 3. Leer el JSON que envió JavaScript
-$jsonRecibido = file_get_contents('php://input');
-$datos = json_decode($jsonRecibido, true);
-
-// 4. Responder con código 200 OK y devolver datos de prueba
-http_response_code(200);
-echo json_encode([
-    'exito' => true,
-    'mensaje' => 'Login de prueba correcto',
-    'datosRecibidos' => $datos // Te los devuelvo para que veas que llegaron bien
-]); */
-
-
-
-
-
-
-
-
-
 /**
- * PUBLIC/API/login.php
+ * backend/api/login.php
  * --------------------------------------------------------------
- * POST -> inicia sesión.
- *         Campos: identificador, contrasena, rol ("medico" | "paciente")
- *         (paciente: identificador = DNI; médico: identificador = su ID)
- * GET  -> comprueba si hay una sesión activa.
+ * GET  -> ¿hay sesión abierta?
+ *         datos: { autenticado: false }
+ *              | { autenticado: true, id, nombre_visible, correo, avatar_url }
+ *
+ * POST -> iniciar sesión. Cuerpo JSON o formulario:
+ *         { correo, contrasena }
+ *         200 datos: { id, nombre_visible, correo, avatar_url }
+ *         401 credenciales incorrectas · 422 datos mal formados
  */
 
-
 require_once __DIR__ . '/../helpers/respuestas.php';
-require_once __DIR__ . '/../config/conexion.php';
 require_once __DIR__ . '/../helpers/sesiones.php';
+require_once __DIR__ . '/../config/conexion.php';
 
-
-$metodo = $_SERVER['REQUEST_METHOD'];
+$metodo = exigir_metodo('GET', 'POST');
+$pdo = obtener_conexion();
 
 if ($metodo === 'GET') {
-    // Comprobar la sesión activa
-    $usuario = obtener_usuario_sesion();
+    $usuario = usuario_actual($pdo);
     if ($usuario === null) {
         responder_exito(['autenticado' => false], 'No hay sesión activa');
     }
-    responder_exito([
-        'autenticado' => true,
-        'id' => $usuario['id'],
-        'rol' => $usuario['rol'],
-    ], 'Sesión activa');
+    responder_exito(['autenticado' => true] + $usuario, 'Sesión activa');
 }
 
-exigir_metodo('POST'); // cualquier otro método -> 405
-
-// 1) Recibir y validar los datos
-$datos = obtener_datos_post();
-$identificador = obtener_texto($datos, 'identificador');
-$contrasena = obtener_texto($datos, 'contrasena');
-$rol = obtener_texto($datos, 'rol');
+// ---- POST: iniciar sesión ----
+$datos  = leer_datos();
+$correo = mb_strtolower(trim(campo_texto($datos, 'correo')));
+$clave  = campo_texto($datos, 'contrasena');
 
 $errores = [];
-if ($error = validar_texto($identificador, 'identificador', true, 50)) 
-    { $errores[] = $error; 
+if ($correo === '') {
+    $errores[] = 'El correo electrónico es obligatorio';
+} elseif (mb_strlen($correo) > 150 || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+    $errores[] = 'El correo electrónico no es válido';
 }
-if ($error = validar_texto($contrasena, 'contrasena', true, 100))      
-    { $errores[] = $error; 
-}
-if (!in_array($rol, ROLES_VALIDOS, true)) {
-    $errores[] = 'El rol debe ser "medico" o "paciente"';
+if ($clave === '') {
+    $errores[] = 'La contraseña es obligatoria';
+} elseif (strlen($clave) > 255) {
+    $errores[] = 'La contraseña es demasiado larga';
 }
 if ($errores) {
-    responder_error('Datos de acceso no válidos', 422, $errores);
+    responder_error('Revisa los datos del formulario', 422, $errores);
 }
 
-// 2) Comprobar credenciales en la base de datos
-$usuario = autenticar_usuario($pdo, $identificador, $contrasena, $rol);
+$usuario = autenticar($pdo, $correo, $clave);
 if ($usuario === null) {
-    responder_error('Credenciales incorrectas', 401);
+    responder_error('Correo o contraseña incorrectos', 401);
 }
 
-// 3) Iniciar sesión (se guardan id y rol) y responder
-abrir_sesion($usuario['id'], $rol);
-responder_exito([
-    'id' => $usuario['id'],
-    'nombre' => $usuario['nombre'],
-    'rol' => $rol,
-], 'Sesión iniciada correctamente');
+abrir_sesion($usuario['id']);
+responder_exito($usuario, 'Sesión iniciada correctamente');

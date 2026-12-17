@@ -1,8 +1,8 @@
 <?php
 /**
- * PUBLIC/API/logout.php
+ * backend/api/logout.php
  * --------------------------------------------------------------
- * POST -> cierra la sesión actual y comunica el resultado.
+ * POST -> cierra la sesión actual (si no había ninguna, también responde ok).
  */
 
 require_once __DIR__ . '/../helpers/respuestas.php';
@@ -10,7 +10,7 @@ require_once __DIR__ . '/../helpers/sesiones.php';
 
 exigir_metodo('POST');
 
-if (obtener_usuario_sesion() === null) {
+if (id_sesion() === null) {
     responder_exito(null, 'No había ninguna sesión activa');
 }
 

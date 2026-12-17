@@ -1,131 +1,132 @@
 <?php
 /**
- * sesiones.php
+ * backend/helpers/sesiones.php
  * --------------------------------------------------------------
- * Autentica a los usuarios, gestiona la sesión y comprueba permisos.
- * En $_SESSION se guardan SOLO dos datos: 'id' y 'rol'.
- *
- * Roles válidos: 'medico' y 'paciente'.
- * Este fichero se incluye con require_once; no recibe peticiones.
+ * Autenticación contra la tabla `usuarios` y manejo de la sesión.
+ * En $_SESSION solo se guarda el id del usuario; el resto de datos
+ * se leen de la base de datos cuando hacen falta.
  */
 
 require_once __DIR__ . '/respuestas.php';
 
-/** Roles permitidos en la aplicación. */
-const ROLES_VALIDOS = ['medico', 'paciente'];
-
-/**
- * Inicia (o reanuda) la sesión de PHP con una cookie algo más segura.
- */
-function iniciar_sesion_php(): void
+/** Arranca la sesión de PHP (una sola vez) con una cookie segura. */
+function iniciar_sesion(): void
 {
-    if (session_status() === PHP_SESSION_NONE) {
-        session_set_cookie_params([
-            'lifetime' => 0,        // se borra al cerrar el navegador
-            'path'     => '/',
-            'httponly' => true,     // JavaScript no puede leer la cookie
-            'samesite' => 'Lax',
-        ]);
-        session_start();
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        return;
     }
+    session_set_cookie_params([
+        'lifetime' => 0,                           // dura hasta cerrar el navegador
+        'path'     => '/',
+        'secure'   => !empty($_SERVER['HTTPS']),   // solo por HTTPS cuando lo haya
+        'httponly' => true,                        // JavaScript no puede leerla
+        'samesite' => 'Lax',
+    ]);
+    session_name('EMAKISESION');
+    session_start();
 }
 
 /**
- * Comprueba las credenciales en la base de datos.
- *   - Paciente: el identificador es su DNI.
- *   - Médico:   el identificador es su ID numérico.
- * La contraseña se comprueba con password_verify contra el hash guardado.
- *
- * @return array|null ['id' => int, 'nombre' => string] o null si falla
+ * Comprueba correo y contraseña.
+ * Devuelve los datos públicos del usuario o null si no son válidos.
+ * No distingue entre "no existe" y "contraseña mal" para no revelar
+ * qué correos están registrados.
  */
-function autenticar_usuario(PDO $pdo, string $identificador, string $contrasena, string $rol): ?array
+function autenticar(PDO $pdo, string $correo, string $clave): ?array
 {
-    if ($rol === 'paciente') {
-        $sql = 'SELECT id, nombre_apellido AS nombre, contrasena
-                FROM paciente WHERE dni = :ident';
-        $valor = $identificador;
-    } else {
-        // Un médico se identifica con su id: debe ser numérico
-        $idMedico = entero_positivo($identificador);
-        if ($idMedico === null) {
-            return null;
-        }
-        $sql = 'SELECT id, nombre_apellido AS nombre, contrasena
-                FROM medico WHERE id = :ident';
-        $valor = $idMedico;
-    }
+    $consulta = $pdo->prepare(
+        'SELECT id, nombre_visible, correo, avatar_url, clave_hash
+           FROM usuarios
+          WHERE correo = ? AND eliminado_en IS NULL
+          LIMIT 1'
+    );
+    $consulta->execute([$correo]);
+    $fila = $consulta->fetch();
 
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([':ident' => $valor]);
-    $usuario = $stmt->fetch();
-
-    // Usuario inexistente o contraseña incorrecta: mismo resultado (null)
-    if (!$usuario || !password_verify($contrasena, $usuario['contrasena'])) {
+    // Las cuentas creadas con Google/Discord no tienen clave_hash
+    if (!$fila || $fila['clave_hash'] === null || !password_verify($clave, $fila['clave_hash'])) {
         return null;
     }
 
-    return ['id' => (int) $usuario['id'], 'nombre' => $usuario['nombre']];
+    // Si PHP ha mejorado el algoritmo por defecto, se actualiza el hash
+    if (password_needs_rehash($fila['clave_hash'], PASSWORD_DEFAULT)) {
+        $pdo->prepare('UPDATE usuarios SET clave_hash = ? WHERE id = ?')
+            ->execute([password_hash($clave, PASSWORD_DEFAULT), $fila['id']]);
+    }
+
+    unset($fila['clave_hash']);
+    $fila['id'] = (int) $fila['id'];
+    return $fila;
 }
 
-/**
- * Abre la sesión del usuario autenticado guardando id y rol.
- */
-function abrir_sesion(int $id, string $rol): void
+/** Guarda en la sesión al usuario que acaba de autenticarse. */
+function abrir_sesion(int $idUsuario): void
 {
-    iniciar_sesion_php();
-    session_regenerate_id(true); // evita la fijación de sesión
-    $_SESSION['id']  = $id;
-    $_SESSION['rol'] = $rol;
+    iniciar_sesion();
+    session_regenerate_id(true); // id de sesión nuevo: evita la fijación de sesión
+    $_SESSION['usuario_id'] = $idUsuario;
+}
+
+/** Id del usuario con sesión abierta, o null. */
+function id_sesion(): ?int
+{
+    iniciar_sesion();
+    return isset($_SESSION['usuario_id']) ? (int) $_SESSION['usuario_id'] : null;
 }
 
 /**
- * Cierra la sesión: vacía los datos, borra la cookie y destruye la sesión.
+ * Datos del usuario con sesión abierta, o null.
+ * Si la cuenta se ha borrado mientras tanto, cierra la sesión.
  */
+function usuario_actual(PDO $pdo): ?array
+{
+    $id = id_sesion();
+    if ($id === null) {
+        return null;
+    }
+
+    $consulta = $pdo->prepare(
+        'SELECT id, nombre_visible, correo, avatar_url
+           FROM usuarios
+          WHERE id = ? AND eliminado_en IS NULL'
+    );
+    $consulta->execute([$id]);
+    $fila = $consulta->fetch();
+
+    if (!$fila) {
+        cerrar_sesion();
+        return null;
+    }
+    $fila['id'] = (int) $fila['id'];
+    return $fila;
+}
+
+/** Cierra la sesión y borra la cookie. */
 function cerrar_sesion(): void
 {
-    iniciar_sesion_php();
+    iniciar_sesion();
     $_SESSION = [];
-
-    if (ini_get('session.use_cookies')) {
-        $c = session_get_cookie_params();
-        setcookie(session_name(), '', time() - 42000, $c['path'], $c['domain'], $c['secure'], $c['httponly']);
-    }
+    $c = session_get_cookie_params();
+    setcookie(session_name(), '', [
+        'expires'  => time() - 3600,
+        'path'     => $c['path'],
+        'domain'   => $c['domain'],
+        'secure'   => $c['secure'],
+        'httponly' => $c['httponly'],
+        'samesite' => $c['samesite'],
+    ]);
     session_destroy();
 }
 
 /**
- * Devuelve el usuario de la sesión actual o null si no hay sesión.
- *
- * @return array|null ['id' => int, 'rol' => string]
+ * Para endpoints privados: devuelve el id del usuario o corta con 401.
+ *     $idUsuario = exigir_sesion();
  */
-function obtener_usuario_sesion(): ?array
+function exigir_sesion(): int
 {
-    iniciar_sesion_php();
-
-    if (isset($_SESSION['id'], $_SESSION['rol']) && in_array($_SESSION['rol'], ROLES_VALIDOS, true)) {
-        return ['id' => (int) $_SESSION['id'], 'rol' => $_SESSION['rol']];
+    $id = id_sesion();
+    if ($id === null) {
+        responder_error('Tienes que iniciar sesión', 401);
     }
-    return null;
-}
-
-/**
- * Exige sesión activa (y opcionalmente un rol concreto) antes de
- * realizar operaciones protegidas.
- *   - Sin sesión       -> 401 No autenticado
- *   - Rol incorrecto   -> 403 Sin permisos
- *
- * @param string|null $rolRequerido 'medico', 'paciente' o null (cualquiera)
- * @return array ['id' => int, 'rol' => string] del usuario identificado
- */
-function exigir_sesion(?string $rolRequerido = null): array
-{
-    $usuario = obtener_usuario_sesion();
-
-    if ($usuario === null) {
-        responder_error('No has iniciado sesión', 401);
-    }
-    if ($rolRequerido !== null && $usuario['rol'] !== $rolRequerido) {
-        responder_error('No tienes permisos para esta operación', 403);
-    }
-    return $usuario;
+    return $id;
 }
