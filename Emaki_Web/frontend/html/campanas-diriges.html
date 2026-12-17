@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campañas que diriges · Emaki</title>
+  <link rel="stylesheet" href="css/emaki.css">
+</head>
+<body>
+<div class="app">
+  <span class="bg-kanji" style="font-size:420px; right:40px; bottom:40px" aria-hidden="true">巻</span>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-brand" href="inicio.html">
+      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
+    </a>
+    <a class="nav-item" href="mis-partidas.html"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item is-parent" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
+    <div class="subnav"><div class="rail">
+      <a href="campanas-diriges.html" aria-current="page"><span class="k">巻</span>Campañas</a>
+      <a href="partidas-diriges.html"><span class="k ai">局</span>Partidas</a>
+    </div></div>
+    <a class="nav-item" href="calendario.html"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+  </nav>
+
+  <main class="main">
+    <header class="page-head">
+      <div class="titles">
+        <a class="link link-row" href="mesa-gm.html">← Mesa del GM</a>
+        <div class="ctx"><span class="ctx-pill camp"><span class="s">巻</span>Campaña</span></div>
+        <p class="eyebrow">巻物／</p>
+        <h1 class="h1">Campañas que diriges</h1>
+        <p class="lead">La historia completa de cada campaña: grupo, ajustes, comunicados y PNJ.</p>
+      </div>
+      <div class="head-actions">
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+      </div>
+    </header>
+
+    <section class="cta-dark">
+      <div class="col g10 grow">
+        <p class="semibold" style="font-size:13px; color:var(--ai-tinte)">Un rollo en blanco</p>
+        <h2 class="serif" style="font-size:30px; line-height:1.28">Empieza una campaña nueva</h2>
+        <p style="font-size:16px">Tres pasos tranquilos: nombre, ambientación y sistema de juego. Lo demás lo irás escribiendo partida a partida.</p>
+        <div style="padding:12px 0"><a class="btn btn-sakura" href="crear-campana.html">Crear campaña</a></div>
+      </div>
+      <div class="scroll-blank" aria-hidden="true"><span class="rod"></span><div class="paper"><b>第一話</b>Tramo 1 · por escribir</div><span class="rod"></span></div>
+    </section>
+    <h2 class="serif" style="font-size:22px; line-height:1.35">Todas tus campañas</h2>
+    <div class="row between w-full">
+      <div class="row g8" role="group" aria-label="Filtrar por estado" id="flt">
+        <button class="tag tag-granate" type="button" aria-pressed="true" data-f="activa">Activas (1)</button>
+        <button class="tag tag-outline" type="button" aria-pressed="false" data-f="pausa">En pausa (1)</button>
+        <button class="tag tag-outline" type="button" aria-pressed="false" data-f="terminada">Terminadas (1)</button>
+      </div>
+      <label class="row g10 sm medium">Ocultar terminadas <input class="switch" type="checkbox" id="ocultar" checked></label>
+    </div>
+    <div class="grid-2 w-full" id="lista">
+      <article class="card camp-card" data-st="activa">
+        <div class="cover">Portada</div>
+        <div class="col g6 grow">
+          <div class="row between g8"><h3 class="h2">Bosque Hueco</h3><span class="tag tag-matsuba">Activa</span></div>
+          <p class="sm muted">Ryuutama · 4 jugadores</p>
+          <p class="medium" style="font-size:15px">Próxima: sáb 28 · 17:00 · partida 4</p>
+          <div class="row g8" style="padding-top:8px"><a class="btn btn-primary btn-sm" href="gestionar-campana.html">Gestionar campaña</a><a class="btn btn-secondary btn-sm" href="partidas-campana.html">Ver sus partidas</a></div>
+        </div>
+      </article>
+      <article class="card camp-card" data-st="pausa">
+        <div class="cover">Portada</div>
+        <div class="col g6 grow">
+          <div class="row between g8"><h3 class="h2">Los Nueve Faroles</h3><span class="tag tag-outline">En pausa</span></div>
+          <p class="sm muted">D&amp;D 5e · 5 jugadores</p>
+          <p class="medium" style="font-size:15px">Sin fecha · última partida hace 3 semanas</p>
+          <div class="row g8" style="padding-top:8px"><a class="btn btn-primary btn-sm" href="gestionar-campana.html">Gestionar campaña</a><a class="btn btn-secondary btn-sm" href="partidas-campana.html">Ver sus partidas</a></div>
+        </div>
+      </article>
+      <article class="card camp-card" data-st="terminada">
+        <div class="cover">Portada</div>
+        <div class="col g6 grow">
+          <div class="row between g8"><h3 class="h2">El Templo de las Mareas</h3><span class="tag tag-sakura">Terminada</span></div>
+          <p class="sm muted">Ryuutama · 3 jugadores</p>
+          <p class="medium" style="font-size:15px">Terminada en septiembre · 12 partidas</p>
+          <div class="row g8" style="padding-top:8px"><a class="btn btn-primary btn-sm" href="gestionar-campana.html">Gestionar campaña</a><a class="btn btn-secondary btn-sm" href="partidas-campana.html">Ver sus partidas</a></div>
+        </div>
+      </article>
+    </div>
+    <section class="card card-washi row g16 w-full" id="ocultas" style="box-shadow:none">
+      <span class="seal-light">終</span>
+      <div class="col g2 grow"><b class="semibold" style="font-size:15px">1 campaña terminada oculta · El Templo de las Mareas</b><span class="small muted">Las campañas terminadas guardan su diario y sus partidas, pero no salen en la lista.</span></div>
+      <button class="btn btn-secondary btn-sm btn-r10" type="button" id="mostrar">Mostrar</button>
+    </section>
+  </main>
+</div>
+<script>
+  // Filtros por estado (varios a la vez) + interruptor de terminadas
+  const sw = document.getElementById("ocultar"), on = new Set(["activa", "pausa"]);
+  const pintar = () => {
+    document.querySelectorAll("#flt button").forEach(b => { const a = on.has(b.dataset.f); b.setAttribute("aria-pressed", a); b.className = "tag " + (a ? "tag-granate" : "tag-outline"); });
+    document.querySelectorAll("#lista .camp-card").forEach(c => c.hidden = !on.has(c.dataset.st));
+    document.getElementById("ocultas").hidden = on.has("terminada");
+    sw.checked = !on.has("terminada");
+  };
+  document.getElementById("flt").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; on.has(b.dataset.f) ? on.delete(b.dataset.f) : on.add(b.dataset.f); pintar(); });
+  sw.addEventListener("change", () => { sw.checked ? on.delete("terminada") : on.add("terminada"); pintar(); });
+  document.getElementById("mostrar").addEventListener("click", () => { on.add("terminada"); pintar(); });
+  pintar();
+</script>
+</body>
+</html>

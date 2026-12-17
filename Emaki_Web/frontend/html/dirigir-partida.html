@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dirigir partida · Partida 4 · Emaki</title>
+  <link rel="stylesheet" href="css/emaki.css">
+</head>
+<body>
+<div class="app">
+  <span class="bg-kanji" style="font-size:420px; right:40px; bottom:40px" aria-hidden="true">導</span>
+
+
+  <main class="main">
+    <header class="page-head">
+      <div class="titles">
+        <a class="link link-row" href="preparar-partida.html">← Salir del modo dirección</a>
+        <div class="ctx"><span class="ctx-pill"><span class="s">局</span>Partida 4</span>de<a class="ctx-pill camp" href="gestionar-campana.html"><span class="s">巻</span>Campaña: Bosque Hueco</a></div>
+        <p class="eyebrow">進行／</p>
+        <h1 class="h1">Partida 4 · Bosque Hueco</h1>
+        <p class="lead">Sáb 28 nov · 17:00 – 21:00 · Casa de Robinson · 3 de 4 confirmados</p>
+        <a class="row g6" style="height:32px; font-size:14px; font-weight:500; color:var(--granate); text-decoration:none" href="editar-partida.html"><img src="assets/9e053b6e1f671244.svg" width="16" height="16" alt="">Editar día, hora o sitio</a>
+      </div>
+      <div class="head-actions">
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+      </div>
+    </header>
+
+    <nav class="phases" aria-label="Fases de la partida">
+      <a class="phase done" href="preparar-partida.html"><span class="n">✓</span><span><b>Preparar</b><small>Escenas, recursos y reparto</small></span></a>
+      <span class="phase-join done" aria-hidden="true"></span>
+      <a class="phase" href="dirigir-partida.html" aria-current="step"><span class="n">2</span><span><b>Dirigir</b><small>Durante la noche de juego</small></span></a>
+      <span class="phase-join" aria-hidden="true"></span>
+      <a class="phase" href="cerrar-partida.html"><span class="n">3</span><span><b>Cerrar</b><small>Resumen y experiencia</small></span></a>
+    </nav>
+    <div class="live-bar" role="status">
+      <span class="pulse" aria-hidden="true"></span>
+      <div class="col grow"><p class="semibold">Partida 4 en curso</p><p class="sm">Lleváis <span id="reloj">1 h 12 min</span> · siguiente punto: el zorro del camino</p></div>
+      <button class="btn btn-sm btn-white" type="button" id="pausar">Pausar</button>
+      <a class="btn btn-sm btn-sakura-ai" href="cerrar-partida.html">Terminar y cerrar</a>
+    </div>
+    <div class="row start g24 w-full">
+      <section class="card" style="flex:1 1 0; min-width:280px; gap:0">
+        <h2 class="h2">Revelar</h2>
+        <p class="sm muted">Lo que reveles aparece al momento para los jugadores</p>
+        <div style="height:8px"></div>
+        <div class="row g12" style="padding:10px 0"><span class="col grow"><span class="medium">Mapa del mercado</span><span class="small muted">Mapa</span></span><span class="tag tag-matsuba">✓ Revelado</span></div>
+        <div class="row g12" style="padding:10px 0"><span class="col grow"><span class="medium">Retrato del zorro</span><span class="small muted">Imagen</span></span><button class="btn btn-primary btn-sm" type="button" data-revelar>Revelar</button></div>
+        <div class="row g12" style="padding:10px 0"><span class="col grow"><span class="medium">Pista: quién apagó los faroles</span><span class="small muted">Pista</span></span><button class="btn btn-primary btn-sm" type="button" data-revelar>Revelar</button></div>
+      </section>
+      <section class="card" style="flex:1 1 0; min-width:280px; gap:8px">
+        <h2 class="h2">Registrar</h2>
+        <form class="row g8" style="align-items:flex-end" id="anotar">
+          <label class="field grow"><span class="label">¿Qué acaba de pasar?</span><input class="input" name="m" placeholder="Anota un momento…"></label>
+          <button class="btn btn-secondary" type="submit">Anotar</button>
+        </form>
+        <div class="col" id="momentos">
+        <div class="row g12" style="padding:6px 0"><span class="col g2 grow"><span style="font-size:15px">Mizu regatea con la vendedora de faroles</span><span class="xs muted">01:05</span></span><button class="tag tag-outline" type="button" aria-pressed="false">☆ Destacar</button></div>
+        <div class="row g12" style="padding:6px 0"><span class="col g2 grow"><span style="font-size:15px">El grupo llega al mercado flotante</span><span class="xs muted">00:48</span></span><button class="tag tag-sakura-ai" type="button" aria-pressed="true">★ Destacado</button></div>
+        <div class="row g12" style="padding:6px 0"><span class="col g2 grow"><span style="font-size:15px">Resumen de la partida anterior</span><span class="xs muted">00:10</span></span><button class="tag tag-outline" type="button" aria-pressed="false">☆ Destacar</button></div>
+        </div>
+      </section>
+      <section class="card" style="width:304px; flex-shrink:0; gap:16px">
+        <h2 class="h2">Estado del grupo</h2>
+        <div class="col g8">
+          <div class="row g10"><span class="avatar" style="color:var(--bero-ai)">SC</span><span class="medium sm grow">Sara · Hana</span><span class="tag tag-matsuba">Bien</span></div>
+          <div class="col g6"><div class="row between sm"><span class="medium">PV</span><span class="muted">18 / 22</span></div>
+          <div class="hp" role="progressbar" aria-label="Puntos de vida de Sara · Hana" aria-valuenow="18" aria-valuemax="22"><span style="width:81%"></span></div></div>
+        </div>
+        <div class="col g8">
+          <div class="row g10"><span class="avatar" style="color:var(--bero-ai)">BR</span><span class="medium sm grow">Breixo · Ren</span><span class="tag tag-kurenai">Herido</span></div>
+          <div class="col g6"><div class="row between sm"><span class="medium">PV</span><span class="muted">9 / 20</span></div>
+          <div class="hp" role="progressbar" aria-label="Puntos de vida de Breixo · Ren" aria-valuenow="9" aria-valuemax="20"><span style="width:45%"></span></div></div>
+        </div>
+        <div class="col g8">
+          <div class="row g10"><span class="avatar" style="color:var(--bero-ai)">HC</span><span class="medium sm grow">Héctor · Mizu</span><span class="tag tag-matsuba">Bien</span></div>
+          <div class="col g6"><div class="row between sm"><span class="medium">PV</span><span class="muted">16 / 16</span></div>
+          <div class="hp" role="progressbar" aria-label="Puntos de vida de Héctor · Mizu" aria-valuenow="16" aria-valuemax="16"><span style="width:100%"></span></div></div>
+        </div>
+        <div class="col g8">
+          <div class="row g10"><span class="avatar" style="color:var(--bero-ai)">AL</span><span class="medium sm grow">Alba · Kiri</span><span class="tag tag-sakura-ai">Cansada</span></div>
+          <div class="col g6"><div class="row between sm"><span class="medium">PV</span><span class="muted">12 / 18</span></div>
+          <div class="hp" role="progressbar" aria-label="Puntos de vida de Alba · Kiri" aria-valuenow="12" aria-valuemax="18"><span style="width:66%"></span></div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<script>
+  // Revelar recursos
+  document.querySelectorAll('[data-revelar]').forEach(b => b.addEventListener('click', () => {
+    const t = document.createElement('span'); t.className = 'tag tag-matsuba'; t.textContent = '✓ Revelado'; b.replaceWith(t);
+  }));
+  // Destacar momentos
+  document.getElementById('momentos').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on); b.className = 'tag ' + (on ? 'tag-sakura-ai' : 'tag-outline'); b.textContent = on ? '★ Destacado' : '☆ Destacar';
+  });
+  // Anotar un momento nuevo arriba de la lista
+  document.getElementById('anotar').addEventListener('submit', e => {
+    e.preventDefault(); const i = e.target.m; if (!i.value.trim()) return;
+    const row = document.querySelector('#momentos > div').cloneNode(true);
+    row.querySelector('span span').textContent = i.value; row.querySelector('.xs').textContent = '01:12';
+    const b = row.querySelector('button'); b.className = 'tag tag-outline'; b.setAttribute('aria-pressed', 'false'); b.textContent = '☆ Destacar';
+    document.getElementById('momentos').prepend(row); i.value = '';
+  });
+  // Pausar / reanudar
+  const p = document.getElementById('pausar');
+  p.addEventListener('click', () => { p.textContent = p.textContent === 'Pausar' ? 'Reanudar' : 'Pausar'; document.querySelector('.pulse').style.animationPlayState = p.textContent === 'Pausar' ? 'running' : 'paused'; });
+</script>
+</body>
+</html>

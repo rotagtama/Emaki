@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendario · Emaki</title>
+  <link rel="stylesheet" href="css/emaki.css">
+</head>
+<body>
+<div class="app">
+  <span class="bg-kanji" style="font-size:420px; right:-90px; bottom:-40px" aria-hidden="true">暦</span>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-brand" href="inicio.html">
+      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
+    </a>
+    <a class="nav-item" href="mis-partidas.html"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
+    <a class="nav-item" href="calendario.html" aria-current="page"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+  </nav>
+
+  <main class="main">
+    <header class="page-head">
+      <div class="titles">
+        <p class="eyebrow">カレンダー／</p>
+        <h1 class="h1">Calendario</h1>
+        <p class="lead">Todas tus partidas, de todas tus campañas.</p>
+      </div>
+      <div class="head-actions">
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+      </div>
+    </header>
+
+    <div class="row between">
+      <div class="row g12">
+        <button class="btn btn-secondary btn-sm" aria-label="Mes anterior">‹</button>
+        <h2 class="h2">Noviembre de 2026</h2>
+        <button class="btn btn-secondary btn-sm" aria-label="Mes siguiente">›</button>
+      </div>
+      <div class="row g8">
+        <button class="tag tag-granate" aria-pressed="true">Mes</button>
+        <button class="tag tag-outline" aria-pressed="false">Semana</button>
+        <span style="width:8px"></span>
+        <button class="btn btn-secondary btn-sm">Exportar (.ics)</button>
+      </div>
+    </div>
+
+    <div class="row g20 sm">
+      <span class="muted">Cada campaña tiene su color:</span>
+      <span class="row g8"><span class="swatch" style="background:var(--ai)"></span>Las Cenizas de Kōya</span>
+      <span class="row g8"><span class="swatch" style="background:var(--bermellon)"></span>La Costa de Sal</span>
+      <span class="row g8"><span class="swatch" style="background:var(--matsuba)"></span>Bosque Hueco (diriges)</span>
+      <span class="row g8"><span class="swatch" style="background:var(--sakura)"></span>Votación abierta</span>
+    </div>
+
+    <div class="row start g24">
+      <section class="cal grow" aria-label="Noviembre de 2026">
+        <div class="cal-head"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+        <div class="cal-grid">
+          <div class="cal-day out"></div><div class="cal-day out"></div><div class="cal-day out"></div><div class="cal-day out"></div><div class="cal-day out"></div>
+          <div class="cal-day">1</div><div class="cal-day">2</div>
+          <div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div>
+          <div class="cal-day">7<a class="cal-event ev-ai" href="mis-partidas.html">Partida 7 · Kōya</a></div>
+          <div class="cal-day">8</div><div class="cal-day">9</div>
+          <div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div>
+          <div class="cal-day">14<a class="cal-event ev-bermellon" href="mis-partidas.html">Costa de Sal · 17:00</a></div>
+          <div class="cal-day">15</div><div class="cal-day">16</div>
+          <div class="cal-day">17</div><div class="cal-day">18</div>
+          <div class="cal-day"><span class="row g6"><span class="today">19</span><span class="xs muted">Hoy</span></span></div>
+          <div class="cal-day">20</div>
+          <div class="cal-day">21<a class="cal-event ev-ai" href="campana.html">Partida 8 · 18:00</a></div>
+          <div class="cal-day">22</div><div class="cal-day">23</div>
+          <div class="cal-day">24</div><div class="cal-day">25</div>
+          <div class="cal-day">26<span class="cal-event ev-sakura">Votación abierta</span></div>
+          <div class="cal-day">27</div>
+          <div class="cal-day">28<a class="cal-event ev-matsuba" href="mesa-gm.html">Dirijo · Bosque Hueco</a></div>
+          <div class="cal-day">29</div><div class="cal-day">30</div>
+        </div>
+      </section>
+
+      <div class="col g24" style="width:304px; flex-shrink:0">
+        <form class="card card-washi">
+          <p class="xs semibold granate">Votación abierta</p>
+          <p class="semibold" style="font-size:17px; line-height:1.45">¿Cuándo jugamos la partida 9?</p>
+          <p class="sm muted">Las Cenizas de Kōya · cierra el jueves</p>
+          <label class="check"><input type="checkbox" checked> Sáb 28 · 18:00</label>
+          <label class="check"><input type="checkbox"> Dom 29 · 17:00</label>
+          <label class="check"><input type="checkbox" checked> Sáb 5 dic · 18:00</label>
+          <div style="height:8px"></div>
+          <button class="btn btn-primary btn-block" type="submit">Enviar mi voto</button>
+        </form>
+        <section class="card">
+          <p class="semibold" style="font-size:17px; line-height:1.45">Próximas</p>
+          <a class="list-item" href="campana.html"><span class="col g2"><span class="title medium">Sáb 21 · 18:00</span><span class="small muted">Partida 8 · Kōya</span></span></a>
+          <a class="list-item" href="mesa-gm.html"><span class="col g2"><span class="title medium">Sáb 28 · 17:00</span><span class="small muted">Dirijo · Bosque Hueco</span></span></a>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

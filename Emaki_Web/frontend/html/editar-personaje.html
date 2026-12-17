@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editar personaje · Emaki</title>
+  <link rel="stylesheet" href="css/emaki.css">
+</head>
+<body>
+<div class="app">
+  <span class="bg-kanji" style="font-size:420px; right:-90px; top:520px" aria-hidden="true">編</span>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-brand" href="inicio.html">
+      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
+    </a>
+    <a class="nav-item" href="mis-partidas.html"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html" aria-current="page"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
+    <a class="nav-item" href="calendario.html"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+  </nav>
+
+  <main class="main">
+    <header class="page-head">
+      <div class="titles">
+        <a class="link link-row" href="mis-personajes.html">← Mis personajes</a>
+        <p class="eyebrow">編集／</p>
+        <h1 class="h1">Editar personaje</h1>
+        <p class="lead">Aiko, la errante · Las Cenizas de Kōya</p>
+      </div>
+      <div class="head-actions">
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+      </div>
+    </header>
+
+    <form class="row start g32" action="mis-personajes.html">
+      <aside class="card" style="width:320px; flex-shrink:0; gap:12px">
+        <div class="portrait" style="width:100%; height:240px; background:var(--ai-tinte)">Retrato del personaje</div>
+        <label class="btn btn-secondary btn-block">Cambiar retrato<input type="file" accept="image/png,image/jpeg" hidden></label>
+        <p class="sm muted">JPG o PNG · máximo 2 MB</p>
+        <hr class="sep">
+        <p class="semibold" style="font-size:17px; line-height:1.45">Estado</p>
+        <div class="row g8" role="radiogroup" aria-label="Estado">
+          <button type="button" class="tag tag-granate" role="radio" aria-checked="true">Activo</button>
+          <button type="button" class="tag tag-outline" role="radio" aria-checked="false">En pausa</button>
+          <button type="button" class="tag tag-outline" role="radio" aria-checked="false">Retirado</button>
+        </div>
+        <p class="sm muted">Un personaje retirado se conserva, pero no aparece en la mesa.</p>
+      </aside>
+
+      <div class="col g24 grow">
+        <section class="card" style="gap:16px">
+          <h2 class="h2">Datos básicos</h2>
+          <div class="row start g16">
+            <label class="field grow"><span class="label">Nombre</span><input class="input" value="Aiko, la errante"></label>
+            <label class="field grow"><span class="label">Clase o arquetipo</span><input class="input" value="Exploradora"></label>
+          </div>
+          <div class="row start g16">
+            <label class="field grow"><span class="label">Nivel</span><input class="input" type="number" min="1" value="4"></label>
+            <label class="field grow"><span class="label">Campaña</span>
+              <select class="select"><option>Las Cenizas de Kōya</option><option>La Costa de Sal</option><option>El Valle Dormido</option></select>
+            </label>
+          </div>
+        </section>
+
+        <section class="card" style="gap:16px">
+          <h2 class="h2">Atributos</h2>
+          <div class="row start g12" id="atributos">
+            <div class="attr"><span class="k">FUE</span><output class="v">10</output><span class="row g6"><button type="button" class="step-btn" data-d="-1" aria-label="Bajar FUE">−</button><button type="button" class="step-btn" data-d="1" aria-label="Subir FUE">＋</button></span></div>
+            <div class="attr"><span class="k">DES</span><output class="v">16</output><span class="row g6"><button type="button" class="step-btn" data-d="-1" aria-label="Bajar DES">−</button><button type="button" class="step-btn" data-d="1" aria-label="Subir DES">＋</button></span></div>
+            <div class="attr"><span class="k">CON</span><output class="v">13</output><span class="row g6"><button type="button" class="step-btn" data-d="-1" aria-label="Bajar CON">−</button><button type="button" class="step-btn" data-d="1" aria-label="Subir CON">＋</button></span></div>
+            <div class="attr"><span class="k">INT</span><output class="v">12</output><span class="row g6"><button type="button" class="step-btn" data-d="-1" aria-label="Bajar INT">−</button><button type="button" class="step-btn" data-d="1" aria-label="Subir INT">＋</button></span></div>
+            <div class="attr"><span class="k">SAB</span><output class="v">15</output><span class="row g6"><button type="button" class="step-btn" data-d="-1" aria-label="Bajar SAB">−</button><button type="button" class="step-btn" data-d="1" aria-label="Subir SAB">＋</button></span></div>
+            <div class="attr"><span class="k">CAR</span><output class="v">9</output><span class="row g6"><button type="button" class="step-btn" data-d="-1" aria-label="Bajar CAR">−</button><button type="button" class="step-btn" data-d="1" aria-label="Subir CAR">＋</button></span></div>
+          </div>
+        </section>
+
+        <section class="card" style="gap:16px">
+          <h2 class="h2">Vida y experiencia</h2>
+          <div class="row start g16">
+            <label class="field grow"><span class="label">Puntos de vida actuales</span><input class="input" type="number" value="24"></label>
+            <label class="field grow"><span class="label">Puntos de vida máximos</span><input class="input" type="number" value="31"></label>
+            <label class="field grow"><span class="label">Experiencia</span><input class="input" type="number" value="1800"></label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="h2">Inventario</h2>
+            <button type="button" class="btn btn-secondary btn-sm">Añadir objeto</button>
+          </div>
+          <div class="row g16" style="padding:8px 0">
+            <span class="col grow"><span class="medium">Arco corto</span><span class="small muted">Arma · 1d6</span></span>
+            <input class="qty" type="number" min="0" value="1" aria-label="Cantidad de Arco corto">
+            <button type="button" class="link-danger">Quitar</button>
+          </div>
+          <div class="row g16" style="padding:8px 0">
+            <span class="col grow"><span class="medium">Cuerda de cáñamo</span><span class="small muted">15 m</span></span>
+            <input class="qty" type="number" min="0" value="1" aria-label="Cantidad de Cuerda de cáñamo">
+            <button type="button" class="link-danger">Quitar</button>
+          </div>
+          <div class="row g16" style="padding:8px 0">
+            <span class="col grow"><span class="medium">Raciones de viaje</span><span class="small muted">Se gastan una al día</span></span>
+            <input class="qty" type="number" min="0" value="6" aria-label="Cantidad de Raciones de viaje">
+            <button type="button" class="link-danger">Quitar</button>
+          </div>
+        </section>
+
+        <section class="card" style="gap:16px">
+          <h2 class="h2">Trasfondo</h2>
+          <label class="field"><span class="label">Historia y notas</span>
+            <textarea class="textarea" style="min-height:96px">Creció entre caravanas. Busca al monje que la enseñó a leer los mapas.</textarea>
+          </label>
+        </section>
+
+        <div class="row end g12">
+          <a class="btn btn-plain" href="mis-personajes.html">Descartar cambios</a>
+          <button class="btn btn-primary" type="submit">Guardar cambios</button>
+        </div>
+      </div>
+    </form>
+  </main>
+</div>
+<script>
+  document.getElementById('atributos').addEventListener('click', function (e) {
+    var b = e.target.closest('.step-btn'); if (!b) return;
+    var out = b.closest('.attr').querySelector('.v');
+    out.value = Math.max(1, Math.min(20, Number(out.value) + Number(b.dataset.d)));
+  });
+  document.querySelectorAll('[role="radiogroup"]').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var r = e.target.closest('[role="radio"]'); if (!r) return;
+      g.querySelectorAll('[role="radio"]').forEach(function (x) {
+        var on = x === r; x.setAttribute('aria-checked', on);
+        x.classList.toggle('tag-granate', on); x.classList.toggle('tag-outline', !on);
+      });
+    });
+  });
+</script>
+</body>
+</html>

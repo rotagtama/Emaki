@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear campaña · paso 3 de 3 · Emaki</title>
+  <link rel="stylesheet" href="css/emaki.css">
+</head>
+<body>
+<div class="app">
+  <span class="bg-kanji" style="font-size:420px; right:40px; bottom:40px" aria-hidden="true">式</span>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-brand" href="inicio.html">
+      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
+    </a>
+    <a class="nav-item" href="mis-partidas.html"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item is-parent" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
+    <div class="subnav"><div class="rail">
+      <a href="campanas-diriges.html" aria-current="page"><span class="k">巻</span>Campañas</a>
+      <a href="partidas-diriges.html"><span class="k ai">局</span>Partidas</a>
+    </div></div>
+    <a class="nav-item" href="calendario.html"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+  </nav>
+
+  <main class="main">
+    <header class="page-head">
+      <div class="titles">
+        <a class="link link-row" href="mesa-gm.html">← Mesa del GM</a>
+        <div class="ctx"><span class="ctx-pill camp"><span class="s">巻</span>Campaña nueva</span></div>
+        <p class="eyebrow">新しい巻物／</p>
+        <h1 class="h1">Crear campaña</h1>
+        <p class="lead">Paso 3 de 3 · Sistema y jugadores</p>
+      </div>
+      <div class="head-actions">
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+      </div>
+    </header>
+
+    <nav class="wiz" aria-label="Pasos"><a class="st done" href="crear-campana.html"><span class="n"><img src="assets/34548c5367570ce9.svg" width="16" height="16" alt="Hecho"></span>Nombre</a><i class="done"></i><a class="st done" href="crear-campana-2.html"><span class="n"><img src="assets/34548c5367570ce9.svg" width="16" height="16" alt="Hecho"></span>Ambientación</a><i class="done"></i><span class="st" aria-current="step"><span class="n">3</span>Sistema y jugadores</span></nav>
+    <div class="row start g24 w-full">
+      <form class="card grow" style="padding:32px; gap:20px; border-radius:16px" action="gestionar-campana.html">
+        <h2 class="serif" style="font-size:24px; line-height:1.25">Sistema de juego y jugadores</h2>
+        <fieldset class="field" style="border:0; padding:0; margin:0"><legend class="label" style="margin-bottom:8px">Sistema de juego</legend><div class="opts"><label class="opt"><input type="radio" name="sis" value="Ryuutama" checked><span class="grow"><b>Ryuutama</b><small>Viajes y estaciones; ideal para campañas largas.</small></span></label><label class="opt"><input type="radio" name="sis" value="La Leyenda de los Cinco Anillos"><span class="grow"><b>La Leyenda de los Cinco Anillos</b><small>Honor, clanes y duelos.</small></span></label><label class="opt"><input type="radio" name="sis" value="D&amp;D 5e"><span class="grow"><b>D&amp;D 5e</b><small>Fantasía clásica adaptable.</small></span></label><label class="opt"><input type="radio" name="sis" value="Otro o propio"><span class="grow"><b>Otro o propio</b><small>Escribe el nombre de tu sistema.</small></span></label></div></fieldset>
+        <hr class="sep">
+        <div class="row between"><div class="col g2"><span class="label" id="plazas-t">Plazas de jugador</span><span class="hint">Sin contarte a ti como GM.</span></div>
+          <div class="counter" role="group" aria-labelledby="plazas-t"><button type="button" id="menos" aria-label="Una plaza menos">−</button><output id="plazas" aria-live="polite">5</output><button type="button" id="mas" aria-label="Una plaza más">+</button></div></div>
+        <div class="field"><label class="label" for="f-buscar">Invitar jugadores</label>
+          <span class="ico-input"><img src="assets/b3a022b04f804c8c.svg" width="18" height="18" alt=""><input class="input" id="f-buscar" placeholder="Busca por nombre de usuario o correo" autocomplete="off"></span>
+          <div class="row wrap g8" id="invitados"><span class="inv"><span class="avatar avatar-xs">SC</span>Sara<button type="button" aria-label="Quitar a Sara"><img src="assets/497715eb59d1384b.svg" width="14" height="14" alt=""></button></span><span class="inv"><span class="avatar avatar-xs">BR</span>Breixo<button type="button" aria-label="Quitar a Breixo"><img src="assets/497715eb59d1384b.svg" width="14" height="14" alt=""></button></span><span class="inv"><span class="avatar avatar-xs">HC</span>Héctor<button type="button" aria-label="Quitar a Héctor"><img src="assets/497715eb59d1384b.svg" width="14" height="14" alt=""></button></span><span class="inv"><span class="avatar avatar-xs">AL</span>Alba<button type="button" aria-label="Quitar a Alba"><img src="assets/497715eb59d1384b.svg" width="14" height="14" alt=""></button></span></div>
+          <p class="hint">Cada persona recibirá una invitación en sus avisos y podrá aceptarla o rechazarla. Te avisaremos de su respuesta.</p></div>
+        <div class="field"><span class="label" id="frec-t">¿Cada cuánto jugaréis?</span><div class="seg-solid" style="width:560px" role="radiogroup" aria-labelledby="frec-t"><button type="button" role="radio" aria-checked="false">Semanal</button><button type="button" role="radio" aria-checked="true">Quincenal</button><button type="button" role="radio" aria-checked="false">Mensual</button><button type="button" role="radio" aria-checked="false">Sin fijar</button></div></div>
+        <hr class="sep">
+        <div class="row g12"><a class="btn btn-secondary btn-r10" href="crear-campana-2.html"><img src="assets/815bbf885d5e0a63.svg" width="18" height="18" alt="">Atrás</a><span class="grow"></span><a class="granate sm medium" style="text-decoration:underline; min-height:44px; display:inline-flex; align-items:center" href="mesa-gm.html">Guardar borrador</a><button class="btn btn-primary btn-r10" type="submit"><img src="assets/56135d16017987d6.svg" width="18" height="18" alt="">Crear campaña</button></div>
+      </form>
+      <aside class="col g24" style="width:360px; flex-shrink:0">
+        <section class="card" style="gap:12px; border-radius:16px">
+          <h2 class="h2">Vista previa</h2>
+          <div class="media-ph" style="height:120px; border-radius:12px; background:var(--sakura-tinte); border:1px dashed var(--nezumi)">Portada · <span data-pv="titulo">Bosque Hueco</span></div>
+          <h3 class="serif" style="font-size:20px; line-height:1.3" data-pv="titulo">Bosque Hueco</h3>
+          <div class="row wrap g8" id="pv-tags"><span class="pv-tag">Campaña larga</span><span class="pv-tag ai">Japón feudal mítico</span><span class="pv-tag sk">Misterio</span><span class="pv-tag sk">Viaje</span><span class="pv-tag" data-pv="sis">Ryuutama</span><span class="pv-tag ok"><span data-pv="ninv">4</span>&nbsp;invitados</span></div>
+          <p class="small muted" id="pv-desc">Un bosque que cambia de sitio cada luna y los viajeros que intentan cruzarlo.</p>
+        </section>
+        <section class="card" style="gap:2px; border-radius:16px">
+          <h2 class="h2">Resumen</h2>
+          <dl style="margin:0"><div class="dato"><dt style="width:110px">Título</dt><dd>Bosque Hueco</dd></div><div class="dato"><dt style="width:110px">Duración</dt><dd>Campaña larga</dd></div><div class="dato"><dt style="width:110px">Ambientación</dt><dd>Japón feudal mítico</dd></div><div class="dato"><dt style="width:110px">Temática</dt><dd>Misterio, viaje</dd></div><div class="dato"><dt style="width:110px">Sistema</dt><dd data-pv="sis">Ryuutama</dd></div><div class="dato"><dt style="width:110px">Jugadores</dt><dd><span data-pv="ninv">4</span> invitados · <span data-pv="nplz">5</span> plazas</dd></div></dl>
+          <a class="granate sm medium" style="text-decoration:underline; min-height:44px; display:inline-flex; align-items:center" href="crear-campana.html">Revisar pasos anteriores</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+<script>
+  // Vista previa en vivo y etiquetas conmutables
+  const pv = (sel, v) => document.querySelectorAll(sel).forEach(e => e.textContent = v);
+  document.querySelectorAll(".chip-t").forEach(c => c.addEventListener("click", () => { c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") !== "true"); window.refresh && refresh(); }));
+  document.querySelectorAll(".seg-solid").forEach(g => g.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; g.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); }));
+  document.querySelector("form.card").addEventListener("change", () => window.refresh && refresh());
+  document.querySelector("form.card").addEventListener("input", () => window.refresh && refresh());
+  let plazas = 5;
+  const inv = document.getElementById("invitados");
+  window.refresh = () => {
+    pv('[data-pv="sis"]', document.querySelector('input[name="sis"]:checked').value);
+    pv('[data-pv="ninv"]', inv.children.length); pv('[data-pv="nplz"]', plazas); pv("#plazas", plazas);
+  }; refresh();
+  document.getElementById("menos").onclick = () => { plazas = Math.max(1, plazas - 1); refresh(); };
+  document.getElementById("mas").onclick = () => { plazas = Math.min(12, plazas + 1); refresh(); };
+  inv.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { b.parentElement.remove(); refresh(); } });
+  document.getElementById("f-buscar").addEventListener("keydown", e => {
+    if (e.key !== "Enter" || !e.target.value.trim()) return;
+    e.preventDefault(); const n = e.target.value.trim(), s = document.createElement("span"); s.className = "inv";
+    s.innerHTML = `<span class="avatar avatar-xs"></span><span></span><button type="button" aria-label="Quitar"><img src="assets/497715eb59d1384b.svg" width="14" height="14" alt=""></button>`;
+    s.children[0].textContent = n.slice(0, 2).toUpperCase(); s.children[1].textContent = n;
+    inv.append(s); e.target.value = ""; refresh();
+  });
+</script>
+</body>
+</html>

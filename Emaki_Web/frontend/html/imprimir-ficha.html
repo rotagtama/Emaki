@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imprimir ficha · Emaki</title>
+  <link rel="stylesheet" href="css/emaki.css">
+</head>
+<body>
+<div class="app">
+  <span class="bg-kanji" style="font-size:420px; right:40px; bottom:40px" aria-hidden="true">印</span>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-brand" href="inicio.html">
+      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
+    </a>
+    <a class="nav-item" href="mis-partidas.html"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html" aria-current="page"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
+    <a class="nav-item" href="calendario.html"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+  </nav>
+
+  <main class="main">
+    <header class="page-head">
+      <div class="titles">
+        <a class="link link-row" href="mis-personajes.html">← Mis personajes</a>
+        <p class="eyebrow">印刷／</p>
+        <h1 class="h1">Imprimir ficha</h1>
+        <p class="lead">Aiko, la errante · se descargará como PDF</p>
+      </div>
+      <div class="head-actions">
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+      </div>
+    </header>
+
+    <div class="row start g24 w-full">
+      <div class="print-stage" aria-label="Vista previa">
+        <div class="a4" id="hoja">
+          <div class="row start g16">
+            <div class="retrato" data-opt="retrato">Retrato</div>
+            <div class="col g4 grow"><b class="serif" style="font-size:20px; line-height:1.25">Aiko, la errante</b><span class="small muted">Exploradora · Nivel 4 · Las Cenizas de Kōya</span><span class="row g6" style="font-size:12px; color:var(--sumi-suave)"><span class="seal" style="width:20px; height:20px; font-size:12px; border-radius:4px">巻</span>Emaki · ficha de personaje</span></div>
+          </div>
+          <div style="height:1px; background:var(--linea)"></div>
+          <div class="row start g8"><div class="d"><b>10</b>FUE</div><div class="d"><b>16</b>DES</div><div class="d"><b>13</b>MEN</div><div class="d"><b>12</b>ESP</div></div>
+          <div class="row start g8"><div class="d o"><b>31</b>Vida máx.</div><div class="d o"><b>18</b>Resistencia máx.</div></div>
+          <div class="col g14" data-opt="hab" style="gap:14px">
+            <b class="semibold" style="font-size:13px">Habilidades</b><p class="small muted">Supervivencia +3 · Percepción +2 · Sigilo +2 · Medicina +1</p>
+            <b class="semibold" style="font-size:13px">Inventario</b><p class="small muted">Cuerda de cáñamo ×1 · Raciones de viaje ×4 · Farol de papel ×1</p>
+          </div>
+          <div data-opt="notas" hidden><b class="semibold" style="font-size:13px">Notas de campaña</b><p class="small muted" style="margin-top:8px">El sello roto aparece en el puente y en el monasterio. La vendedora de faroles lleva el sello de Ren.</p></div>
+          <div data-opt="lineas"><b class="semibold" style="font-size:13px">Notas de campaña</b><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div><div class="rule"></div></div>
+        </div>
+      </div>
+      <aside class="card" style="width:360px; flex-shrink:0; gap:4px; border-radius:16px">
+        <h2 class="h2">Opciones</h2>
+        <label class="check"><input type="checkbox" data-t="hab" checked> Incluir habilidades e inventario</label>
+        <label class="check"><input type="checkbox" data-t="notas"> Incluir notas de campaña</label>
+        <label class="check"><input type="checkbox" data-t="retrato" checked> Incluir el retrato</label>
+        <label class="check"><input type="checkbox" data-t="bn"> Versión para imprimir en blanco y negro</label>
+        <div class="col g8" style="padding:12px 0 8px"><span class="label">Tamaño</span><div class="seg-solid" role="radiogroup" aria-label="Tamaño de página" id="size"><button type="button" role="radio" aria-checked="true">A4</button><button type="button" role="radio" aria-checked="false">Carta</button></div></div>
+        <button class="btn btn-primary btn-block btn-r10" type="button" onclick="print()"><img src="assets/a9d1becf6c517aa0.svg" width="18" height="18" alt="">Descargar PDF</button>
+        <a class="btn btn-plain btn-block btn-r10 granate" href="mis-personajes.html">Cancelar</a>
+      </aside>
+    </div>
+  </main>
+</div>
+<script>
+  const hoja = document.getElementById("hoja"), q = s => hoja.querySelector(`[data-opt="${s}"]`);
+  document.querySelectorAll("[data-t]").forEach(c => c.addEventListener("change", () => {
+    const t = c.dataset.t;
+    if (t === "bn") return hoja.classList.toggle("bn", c.checked);
+    if (t === "notas") { q("notas").hidden = !c.checked; q("lineas").hidden = c.checked; return; }
+    q(t).style.visibility = c.checked ? "" : "hidden";
+    if (t === "hab") q(t).hidden = !c.checked;
+  }));
+  document.getElementById("size").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b));
+    hoja.classList.toggle("carta", b.textContent === "Carta");
+  });
+</script>
+</body>
+</html>

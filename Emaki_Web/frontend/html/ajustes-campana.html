@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajustes · Bosque Hueco · Emaki</title>
+  <link rel="stylesheet" href="css/emaki.css">
+</head>
+<body>
+<div class="app">
+  <span class="bg-kanji" style="font-size:420px; right:40px; bottom:0" aria-hidden="true">設</span>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-brand" href="inicio.html">
+      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
+    </a>
+    <a class="nav-item" href="mis-partidas.html"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item is-parent" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
+    <div class="subnav"><div class="rail">
+      <a href="campanas-diriges.html" aria-current="page"><span class="k">巻</span>Campañas</a>
+      <a href="partidas-diriges.html"><span class="k ai">局</span>Partidas</a>
+    </div></div>
+    <a class="nav-item" href="calendario.html"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+  </nav>
+
+  <main class="main">
+    <header class="page-head">
+      <div class="titles">
+        <a class="link link-row" href="campanas-diriges.html">← Campañas que diriges</a>
+        <div class="ctx"><a class="ctx-pill camp" href="gestionar-campana.html"><span class="s">巻</span>Campaña: Bosque Hueco</a></div>
+        <p class="eyebrow">設定／</p>
+        <h1 class="h1">Bosque Hueco</h1>
+        <p class="lead">Gestionar campaña · Eres el GM · Ryuutama · 4 jugadores</p>
+      </div>
+      <div class="head-actions">
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Secciones">
+      <a class="tab" href="gestionar-campana.html">Resumen</a>
+      <a class="tab" href="partidas-campana.html">Partidas</a>
+      <a class="tab" href="grupo-visibilidad.html">Jugadores</a>
+      <a class="tab" href="comunicados.html">Comunicados</a>
+      <a class="tab is-active" href="ajustes-campana.html" aria-current="page">Ajustes</a>
+    </nav>
+
+    <div class="row start g32 w-full">
+      <form class="card grow" style="gap:16px" action="gestionar-campana.html">
+        <h2 class="h2">Datos</h2>
+        <label class="field"><span class="label">Nombre de la campaña</span><input class="input" value="Bosque Hueco"></label>
+        <label class="field"><span class="label">Descripción</span><textarea class="textarea" style="height:80px">Un viaje tranquilo entre aldeas que han perdido la luz.</textarea></label>
+        <div class="row start g16">
+          <label class="field grow"><span class="label">Ambientación</span><select class="select"><option>Japón feudal</option><option>Fantasía clásica</option><option>Ciencia ficción</option></select></label>
+          <label class="field grow"><span class="label">Sistema de juego</span><select class="select"><option>Ryuutama</option><option>D&amp;D 5e</option><option>Otro</option></select></label>
+        </div>
+        <label class="media-ph" style="height:120px; border-radius:12px; background:var(--ai-tinte); cursor:pointer">Portada · cambiar imagen<input type="file" accept="image/*" hidden></label>
+        <div class="row end g12">
+          <button class="btn btn-plain" type="reset">Descartar</button>
+          <button class="btn btn-primary" type="submit">Guardar cambios</button>
+        </div>
+      </form>
+      <div class="col g24" style="width:400px; flex-shrink:0">
+        <section class="card" style="gap:12px">
+          <h2 class="h2">Archivar</h2>
+          <p class="muted" style="font-size:15px">La campaña pasa a solo lectura. Nadie pierde nada y puedes recuperarla cuando quieras.</p>
+          <div><a class="btn btn-secondary btn-sm" href="mesa-gm.html">Archivar campaña</a></div>
+        </section>
+        <section class="card" style="gap:12px">
+          <h2 class="h2">Transferir</h2>
+          <p class="muted" style="font-size:15px">Cede el papel de GM a otra persona del grupo. Tú pasarás a ser jugador.</p>
+          <label class="field"><span class="label">Nuevo GM</span><select class="select"><option value="">Elige a alguien del grupo</option><option>Sara</option><option>Breixo</option><option>Héctor</option><option>Alba</option></select></label>
+          <div><button class="btn btn-secondary btn-sm" type="button">Transferir campaña</button></div>
+        </section>
+        <section class="card" style="gap:12px; border:1.5px solid var(--kurenai)">
+          <h2 class="h2">Eliminar</h2>
+          <p style="font-size:15px">Esta acción no se puede deshacer. Te pediremos que escribas el nombre de la campaña para confirmar.</p>
+          <div><a class="btn btn-danger-outline btn-sm" href="borrar-campana.html">Eliminar campaña…</a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

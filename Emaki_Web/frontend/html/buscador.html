@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscador global · Emaki</title>
+  <link rel="stylesheet" href="css/emaki.css">
+</head>
+<body>
+<div class="app">
+  <span class="bg-kanji" style="font-size:420px; right:-90px; bottom:-40px" aria-hidden="true">探</span>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-brand" href="inicio.html">
+      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
+    </a>
+    <a class="nav-item" href="mis-partidas.html"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
+    <a class="nav-item" href="calendario.html"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+  </nav>
+
+  <main class="main">
+    <header class="page-head">
+      <div class="titles">
+        <a class="link link-row" href="inicio.html">← Inicio</a>
+        <p class="eyebrow">検索／</p>
+        <h1 class="h1">Buscador global</h1>
+        <p class="lead">Encuentra cualquier cosa de cualquier campaña.</p>
+      </div>
+      <div class="head-actions">
+        <span class="icon-btn" aria-current="page"><img class="icon" src="assets/e8d44d41970521e7.svg" alt=""></span>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+      </div>
+    </header>
+
+    <form class="row g16" style="align-items:flex-end" role="search">
+      <label class="field grow">
+        <span class="label">¿Qué buscas?</span>
+        <input class="input" type="search" name="q" value="monje">
+      </label>
+      <button class="btn btn-primary" type="submit">Buscar</button>
+    </form>
+
+    <div class="row g8" role="group" aria-label="Filtros rápidos">
+      <button class="tag tag-granate" aria-pressed="true">Todo</button>
+      <button class="tag tag-outline" aria-pressed="false">Partidas</button>
+      <button class="tag tag-outline" aria-pressed="false">Personajes</button>
+      <button class="tag tag-outline" aria-pressed="false">Misiones</button>
+      <button class="tag tag-outline" aria-pressed="false">Recursos</button>
+      <button class="tag tag-outline" aria-pressed="false">Diario</button>
+    </div>
+
+    <div class="row start g32">
+      <aside class="card" style="width:288px; flex-shrink:0" aria-label="Filtros">
+        <p class="semibold" style="font-size:17px; line-height:1.45">Campaña</p>
+        <label class="check"><input type="checkbox" checked> Las Cenizas de Kōya</label>
+        <label class="check"><input type="checkbox" checked> La Costa de Sal</label>
+        <label class="check"><input type="checkbox"> Bosque Hueco</label>
+        <div style="height:8px"></div>
+        <p class="semibold" style="font-size:17px; line-height:1.45">Etiquetas</p>
+        <div class="row g8" style="padding:4px 0">
+          <span class="tag tag-sakura">PNJ</span><span class="tag tag-sakura">Templo</span><span class="tag tag-sakura">Sello</span>
+        </div>
+        <div style="height:8px"></div>
+        <p class="semibold" style="font-size:17px; line-height:1.45">Historial</p>
+        <a class="list-item medium" href="?q=sello+roto">sello roto</a>
+        <a class="list-item medium" href="?q=mapa+del+templo">mapa del templo</a>
+        <a class="list-item medium" href="?q=Aiko">Aiko</a>
+      </aside>
+
+      <section class="col g16 grow" aria-label="Resultados">
+        <p class="sm muted">4 resultados para «monje»</p>
+        <a class="card row g20" href="misiones-pistas.html">
+          <span style="width:88px"><span class="tag tag-granate">Misión</span></span>
+          <span class="col g2 grow"><span class="md semibold">Encontrar al monje perdido</span><span class="sm muted">Las Cenizas de Kōya · Activa · actualizada en la partida 7</span></span>
+        </a>
+        <a class="card row g20" href="diarios-partida.html">
+          <span style="width:88px"><span class="tag tag-sakura">Diario</span></span>
+          <span class="col g2 grow"><span class="md semibold">La noche del puente</span><span class="sm muted">«…el monje nos esperaba al otro lado, sin decir palabra…»</span></span>
+        </a>
+        <a class="card row g20" href="recursos-revelados.html">
+          <span style="width:88px"><span class="tag tag-ai-dark">Recurso</span></span>
+          <span class="col g2 grow"><span class="md semibold">Carta del monje Ren</span><span class="sm muted">Las Cenizas de Kōya · Revelado en la partida 6</span></span>
+        </a>
+        <a class="card row g20" href="campana.html">
+          <span style="width:88px"><span class="tag tag-outline">Sesión</span></span>
+          <span class="col g2 grow"><span class="md semibold">Partida 5 · El monasterio vacío</span><span class="sm muted">Las Cenizas de Kōya · 24 de octubre</span></span>
+        </a>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

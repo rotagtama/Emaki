@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diario · Las Cenizas de Kōya · Emaki</title>
+  <link rel="stylesheet" href="css/emaki.css">
+</head>
+<body>
+<div class="app">
+  <span class="bg-kanji" style="font-size:420px; right:40px; bottom:120px" aria-hidden="true">記</span>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-brand" href="inicio.html">
+      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
+    </a>
+    <a class="nav-item" href="mis-partidas.html" aria-current="page"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
+    <a class="nav-item" href="calendario.html"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+  </nav>
+
+  <main class="main">
+    <header class="page-head">
+      <div class="titles">
+        <a class="link link-row" href="mis-partidas.html">← Mis partidas</a>
+        <p class="eyebrow">日記／</p>
+        <h1 class="h1">Las Cenizas de Kōya</h1>
+        <p class="lead">GM: Sara · D&amp;D 5e · 5 jugadores</p>
+      </div>
+      <div class="head-actions">
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Secciones de la campaña">
+      <a class="tab" href="campana.html">Campaña</a>
+      <a class="tab" href="ficha-personaje.html">Mi personaje</a>
+      <a class="tab is-active" href="diarios-partida.html" aria-current="page">Diario</a>
+      <a class="tab" href="misiones-pistas.html">Misiones y pistas</a>
+      <a class="tab" href="recursos-revelados.html">Recursos</a>
+    </nav>
+
+    <div class="row start g32">
+      <div class="col g16 grow">
+        <div class="row between">
+          <div class="row g8" role="radiogroup" aria-label="Filtrar entradas" id="filtros">
+            <button class="tag tag-granate" role="radio" aria-checked="true" data-f="todas">Todas</button>
+            <button class="tag tag-outline" role="radio" aria-checked="false" data-f="mias">Mis entradas</button>
+            <button class="tag tag-outline" role="radio" aria-checked="false" data-f="destacadas">Destacadas</button>
+          </div>
+          <button class="btn btn-primary" type="button">Escribir una entrada</button>
+        </div>
+
+        <article class="card g8" data-mia="false" data-destacada="true" id="partida-7">
+          <div class="row between">
+            <div class="row g10"><span class="avatar" style="width:32px;height:32px;font-size:14px">SC</span><span class="sm muted">Partida 7 · escrito por Sara</span></div>
+            <span class="tag tag-sakura">★ Momento destacado</span>
+          </div>
+          <h2 class="h2">La noche del puente</h2>
+          <p class="lead">Cruzamos con la niebla hasta las rodillas. El monje nos esperaba al otro lado, sin decir palabra, con el sello en la mano.</p>
+          <a class="link link-row" href="#partida-7">Seguir leyendo</a>
+        </article>
+
+        <article class="card g8" data-mia="true" data-destacada="false" id="partida-6">
+          <div class="row g10"><span class="avatar" style="width:32px;height:32px;font-size:14px">RT</span><span class="sm muted">Partida 6 · escrito por Robinson</span></div>
+          <h2 class="h2">La carta</h2>
+          <p class="lead">Aiko encontró la carta bajo las tablas del altar. La tinta estaba corrida, pero el nombre de Ren se leía con claridad.</p>
+          <a class="link link-row" href="#partida-6">Seguir leyendo</a>
+        </article>
+
+        <article class="card g8" data-mia="false" data-destacada="false" id="partida-5">
+          <div class="row g10"><span class="avatar" style="width:32px;height:32px;font-size:14px">BR</span><span class="sm muted">Partida 5 · escrito por Breixo</span></div>
+          <h2 class="h2">El monasterio vacío</h2>
+          <p class="lead">No quedaba nadie. Solo ceniza, y una campana que alguien había descolgado con cuidado.</p>
+          <a class="link link-row" href="#partida-5">Seguir leyendo</a>
+        </article>
+      </div>
+
+      <aside class="col g24" style="width:320px; flex-shrink:0">
+        <section class="card card-washi" style="gap:0">
+          <h2 class="t-card">Momentos destacados</h2>
+          <a class="list-item" href="#partida-7"><span class="col g2"><span class="medium title">El cruce del puente</span><span class="small muted">Partida 7</span></span></a>
+          <a class="list-item" href="#partida-6"><span class="col g2"><span class="medium title">Aiko encuentra la carta</span><span class="small muted">Partida 6</span></span></a>
+          <a class="list-item" href="#partida-5"><span class="col g2"><span class="medium title">La campana descolgada</span><span class="small muted">Partida 5</span></span></a>
+        </section>
+        <section class="card" style="gap:0">
+          <h2 class="t-card">Ir a una sesión</h2>
+          <a class="list-item medium" href="#partida-7"><span class="title">Partida 7</span></a>
+          <a class="list-item medium" href="#partida-6"><span class="title">Partida 6</span></a>
+          <a class="list-item medium" href="#partida-5"><span class="title">Partida 5</span></a>
+          <a class="list-item medium" href="#"><span class="title">Partida 4</span></a>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+<script>
+  // Filtro de entradas del diario
+  const filtros = document.getElementById('filtros');
+  filtros.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    filtros.querySelectorAll('button').forEach(x => {
+      const on = x === b;
+      x.setAttribute('aria-checked', on);
+      x.className = 'tag ' + (on ? 'tag-granate' : 'tag-outline');
+    });
+    document.querySelectorAll('article[data-mia]').forEach(a => {
+      const f = b.dataset.f;
+      a.hidden = (f === 'mias' && a.dataset.mia !== 'true') || (f === 'destacadas' && a.dataset.destacada !== 'true');
+    });
+  });
+</script>
+</body>
+</html>

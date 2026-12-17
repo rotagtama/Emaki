@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear personaje · Emaki</title>
+  <link rel="stylesheet" href="css/emaki.css">
+</head>
+<body>
+<div class="app">
+  <span class="bg-kanji" style="font-size:420px; right:40px; bottom:40px" aria-hidden="true">造</span>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-brand" href="inicio.html">
+      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
+    </a>
+    <a class="nav-item" href="mis-partidas.html"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html" aria-current="page"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
+    <a class="nav-item" href="calendario.html"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+  </nav>
+
+  <main class="main">
+    <header class="page-head">
+      <div class="titles">
+        <a class="link link-row" href="mis-personajes.html">← Mis personajes</a>
+        <p class="eyebrow">人物／</p>
+        <h1 class="h1">Crear personaje</h1>
+        <p class="lead">Rellena lo básico ahora; podrás completar el resto cuando quieras.</p>
+      </div>
+      <div class="head-actions">
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+      </div>
+    </header>
+
+    <form class="row start g24 w-full" action="ficha-personaje.html">
+      <div class="col g24 grow">
+        <section class="card" style="padding:28px; gap:16px; border-radius:16px">
+          <h2 class="sec-h"><span class="n">一</span><span class="h2">Identidad</span></h2>
+          <label class="field" style="gap:6px"><span class="label">Nombre</span><input class="input" value="Aiko, la errante" required></label>
+          <div class="row start g16"><label class="field grow" style="gap:6px"><span class="label">Clase u oficio</span><input class="input" value="Exploradora"></label><label class="field" style="gap:6px; width:120px"><span class="label">Nivel</span><input class="input" type="number" min="1" max="20" value="4"></label></div>
+          <label class="field" style="gap:6px"><span class="label">Campaña (opcional)</span><select class="select input"><option>Las Cenizas de Kōya</option><option>Bosque Hueco</option><option>La Costa de Sal</option><option value="">Sin campaña</option></select><span class="hint">Puedes crearla sin campaña y unirla más tarde.</span></label>
+          <label class="field" style="gap:6px"><span class="label">Trasfondo</span><textarea class="textarea" style="min-height:88px">Creció en un monasterio de montaña y busca a su maestro desaparecido.</textarea></label>
+        </section>
+        <section class="card" style="padding:28px; gap:16px; border-radius:16px">
+          <h2 class="sec-h"><span class="n">二</span><span class="h2">Características</span></h2>
+          <p class="small muted">Son la base del personaje. Durante una partida no cambian; solo sus modificadores.</p>
+          <div class="row start g12">
+            <div class="attr-box"><span class="sm medium">Fuerza</span><div class="counter sm" role="group" aria-label="Fuerza"><button type="button" data-d="-1" aria-label="Restar">−</button><output>10</output><button type="button" data-d="1" aria-label="Sumar">+</button></div></div>
+            <div class="attr-box"><span class="sm medium">Destreza</span><div class="counter sm" role="group" aria-label="Destreza"><button type="button" data-d="-1" aria-label="Restar">−</button><output>16</output><button type="button" data-d="1" aria-label="Sumar">+</button></div></div>
+            <div class="attr-box"><span class="sm medium">Mente</span><div class="counter sm" role="group" aria-label="Mente"><button type="button" data-d="-1" aria-label="Restar">−</button><output>13</output><button type="button" data-d="1" aria-label="Sumar">+</button></div></div>
+            <div class="attr-box"><span class="sm medium">Espíritu</span><div class="counter sm" role="group" aria-label="Espíritu"><button type="button" data-d="-1" aria-label="Restar">−</button><output>12</output><button type="button" data-d="1" aria-label="Sumar">+</button></div></div>
+          </div>
+        </section>
+        <section class="card" style="padding:28px; gap:16px; border-radius:16px">
+          <h2 class="sec-h"><span class="n">三</span><span class="h2">Niveles</span></h2>
+          <div class="row start g16">
+            <div class="lvl-box"><b class="semibold" style="font-size:15px">Vida máxima</b><div class="counter " role="group" aria-label="Vida máxima"><button type="button" data-d="-1" aria-label="Restar">−</button><output>31</output><button type="button" data-d="1" aria-label="Sumar">+</button></div><span class="small muted">Si llega a 0, el personaje cae.</span></div>
+            <div class="lvl-box"><b class="semibold" style="font-size:15px">Resistencia máxima</b><div class="counter " role="group" aria-label="Resistencia máxima"><button type="button" data-d="-1" aria-label="Restar">−</button><output>18</output><button type="button" data-d="1" aria-label="Sumar">+</button></div><span class="small muted">Se gasta al esforzarse o lanzar técnicas.</span></div>
+          </div>
+        </section>
+        <section class="card" style="padding:28px; gap:16px; border-radius:16px">
+          <h2 class="sec-h"><span class="n">四</span><span class="h2">Habilidades</span></h2>
+          <div class="row wrap g8" id="skills"><span class="skill">Supervivencia +3<button type="button" aria-label="Quitar">×</button></span><span class="skill">Percepción +2<button type="button" aria-label="Quitar">×</button></span><span class="skill">Sigilo +2<button type="button" aria-label="Quitar">×</button></span><span class="skill">Medicina +1<button type="button" aria-label="Quitar">×</button></span></div>
+          <div class="row end g12"><label class="field grow" style="gap:6px"><span class="label">Nueva habilidad</span><input class="input" id="sk-n" placeholder="Ej.: Rastrear"></label><label class="field" style="gap:6px; width:120px"><span class="label">Bonificador</span><input class="input" id="sk-b" value="+1"></label><button class="btn btn-secondary btn-r10" type="button" id="sk-add"><img src="assets/36b96662394c8016.svg" width="18" height="18" alt="">Añadir</button></div>
+        </section>
+        <section class="card" style="padding:28px; gap:16px; border-radius:16px">
+          <h2 class="sec-h"><span class="n">五</span><span class="h2">Inventario</span></h2>
+          <div class="col g16" id="inv">
+        <div class="row g12 inv-row"><span class="grow" style="font-size:15px">Cuerda de cáñamo</span><div class="counter xs" role="group" aria-label="Cantidad de Cuerda de cáñamo"><button type="button" data-d="-1" aria-label="Restar">−</button><output>1</output><button type="button" data-d="1" aria-label="Sumar">+</button></div><button class="mini-btn" type="button" aria-label="Quitar Cuerda de cáñamo" data-del><img src="assets/85d3ec39eb303b49.svg" width="18" height="18" alt=""></button></div>
+        <div class="row g12 inv-row"><span class="grow" style="font-size:15px">Raciones de viaje</span><div class="counter xs" role="group" aria-label="Cantidad de Raciones de viaje"><button type="button" data-d="-1" aria-label="Restar">−</button><output>4</output><button type="button" data-d="1" aria-label="Sumar">+</button></div><button class="mini-btn" type="button" aria-label="Quitar Raciones de viaje" data-del><img src="assets/85d3ec39eb303b49.svg" width="18" height="18" alt=""></button></div>
+        <div class="row g12 inv-row"><span class="grow" style="font-size:15px">Farol de papel</span><div class="counter xs" role="group" aria-label="Cantidad de Farol de papel"><button type="button" data-d="-1" aria-label="Restar">−</button><output>1</output><button type="button" data-d="1" aria-label="Sumar">+</button></div><button class="mini-btn" type="button" aria-label="Quitar Farol de papel" data-del><img src="assets/85d3ec39eb303b49.svg" width="18" height="18" alt=""></button></div>
+          </div>
+          <button class="row g6 granate sm medium" style="background:none; border:0; min-height:44px; cursor:pointer; padding:0" type="button" id="inv-add"><img src="assets/6328f1fafdad66fb.svg" width="16" height="16" alt="">Añadir objeto</button>
+        </section>
+      </div>
+      <aside class="col g24" style="width:360px; flex-shrink:0">
+        <section class="card" style="gap:12px; border-radius:16px">
+          <h2 class="h2">Imagen</h2>
+          <label class="drop" style="height:220px"><img src="assets/c85b220c80b688a3.svg" width="22" height="22" alt=""><span id="img-n">Arrastra o pulsa para subir · JPG o PNG</span><input type="file" accept="image/jpeg,image/png" hidden onchange="document.getElementById('img-n').textContent = this.files[0]?.name || ''"></label>
+          <p class="small muted">Recomendado: cuadrada, mínimo 400 px.</p>
+        </section>
+        <section class="card" style="gap:10px; border-radius:16px">
+          <h2 class="h2">Al guardar</h2>
+          <p class="sm muted">Se generará su ficha, que podrás consultar, usar en modo partida o imprimir en PDF.</p>
+          <button class="btn btn-primary btn-block btn-r10" type="submit"><img src="assets/56135d16017987d6.svg" width="18" height="18" alt="">Crear personaje</button>
+          <a class="btn btn-plain btn-block btn-r10 granate" href="mis-personajes.html">Guardar borrador</a>
+        </section>
+      </aside>
+    </form>
+  </main>
+</div>
+<script>
+  // Contadores −/+ (características, niveles, inventario)
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".counter button"); if (!b) return;
+    const o = b.parentElement.querySelector("output");
+    o.textContent = Math.max(0, +o.textContent + +b.dataset.d);
+  });
+  // Habilidades
+  const skills = document.getElementById("skills");
+  skills.addEventListener("click", e => { if (e.target.closest("button")) e.target.closest(".skill").remove(); });
+  document.getElementById("sk-add").addEventListener("click", () => {
+    const n = document.getElementById("sk-n"), bo = document.getElementById("sk-b"); if (!n.value.trim()) return n.focus();
+    const s = document.createElement("span"); s.className = "skill"; s.textContent = `${n.value.trim()} ${bo.value.trim()}`;
+    const x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Quitar"); s.append(x);
+    skills.append(s); n.value = "";
+  });
+  // Inventario
+  const inv = document.getElementById("inv");
+  inv.addEventListener("click", e => { if (e.target.closest("[data-del]")) e.target.closest(".inv-row").remove(); });
+  document.getElementById("inv-add").addEventListener("click", () => {
+    const n = prompt("Nombre del objeto"); if (!n) return;
+    const r = inv.firstElementChild.cloneNode(true); r.querySelector("span").textContent = n; r.querySelector("output").textContent = 1; inv.append(r);
+  });
+</script>
+</body>
+</html>

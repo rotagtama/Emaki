@@ -1,71 +1,50 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Crear cuenta · Emaki</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css">
+  <title>Registrarse · Emaki</title>
+  <link rel="stylesheet" href="css/emaki.css">
 </head>
 <body>
-  <main class="auth">
-    <aside class="auth__marca">
-      <div class="auth__kanji" aria-hidden="true">絵<br>巻</div>
-
-      <a class="auth__logo" href="../index.html">
-        <img src="../img/logo.svg" alt="">
-        <span>Emaki</span>
+  <div class="auth">
+    <aside class="auth-brand" aria-label="Emaki">
+      <div class="bg-kanji-auth" aria-hidden="true">絵<br>巻</div>
+      <a class="brand-link" href="landing.html">
+        <img src="assets/d9548d3a9d1f0a5f.svg" width="44" height="44" alt="">
+        <span class="name">Emaki</span>
       </a>
-
-      <img class="auth__ilustracion" src="../img/ilustracion-registrarse.svg" alt="">
-
-      <div class="auth__lema">
-        <p class="auth__lema-titulo">«La historia de tu mesa, guardada tramo a tramo.»</p>
-        <p class="auth__lema-sub">絵巻 · emaki, el rollo ilustrado</p>
+      <img src="assets/62797a9b7b75d6eb.svg" width="488" height="420" alt="Sapo con un rollo sobre un círculo azul">
+      <div class="col g8">
+        <p class="quote">«La historia de tu mesa, guardada tramo a tramo.»</p>
+        <p class="sm muted">絵巻 · emaki, el rollo ilustrado</p>
       </div>
     </aside>
 
-    <section class="auth__formulario">
-      <form class="auth__caja" action="inicio.html">
-        <h1 class="auth__titulo">Crea tu cuenta</h1>
-        <p class="auth__intro">Un minuto y tendrás tu primer rollo listo.</p>
-        <div class="auth__espacio"></div>
-
-        <div class="campo">
-          <label for="nombre">Nombre visible</label>
-          <input id="nombre" name="nombre" type="text" placeholder="Cómo te verá tu mesa" autocomplete="nickname">
-        </div>
-
-        <div class="campo">
-          <label for="correo">Correo electrónico</label>
-          <input id="correo" name="correo" type="email" placeholder="nombre@correo.com" autocomplete="email">
-        </div>
-
-        <div class="campo">
-          <label for="clave">Contraseña</label>
-          <input id="clave" name="clave" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" minlength="8">
-          <p class="campo__ayuda">Usa al menos 8 caracteres, con una letra y un número.</p>
-        </div>
-
-        <label class="casilla">
-          <input type="checkbox" name="terminos">
-          <span>Acepto los términos y la política de privacidad</span>
+    <main class="auth-form">
+      <form action="inicio.html" method="get">
+        <h1 class="h1-lg">Crea tu cuenta</h1>
+        <p class="lead">Un minuto y tendrás tu primer rollo listo.</p>
+        <div style="height:4px"></div>
+        <label class="field">
+          <span class="label">Nombre visible</span>
+          <input class="input" type="text" name="nombre" placeholder="Cómo te verá tu mesa" autocomplete="nickname">
         </label>
-
-        <button class="btn btn--primario" type="submit">Crear cuenta</button>
-
-        <div class="aviso">
-          <p>Te enviaremos un correo para confirmar tu cuenta.</p>
-        </div>
-
-        <div class="pie-formulario">
-          <span>¿Ya tienes cuenta?</span>
-          <a class="enlace" href="inicioSesion.html">Iniciar sesión</a>
-        </div>
+        <label class="field">
+          <span class="label">Correo electrónico</span>
+          <input class="input" type="email" name="email" placeholder="nombre@correo.com" autocomplete="email">
+        </label>
+        <label class="field">
+          <span class="label">Contraseña</span>
+          <input class="input" type="password" name="password" placeholder="Mínimo 8 caracteres" minlength="8" autocomplete="new-password">
+          <span class="hint">Usa al menos 8 caracteres, con una letra y un número.</span>
+        </label>
+        <label class="check"><input type="checkbox" required> Acepto los términos y la política de privacidad</label>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Crear cuenta</button>
+        <p class="notice">Te enviaremos un correo para confirmar tu cuenta.</p>
+        <p class="row g8">¿Ya tienes cuenta? <a class="link link-row" href="iniciar-sesion.html">Iniciar sesión</a></p>
       </form>
-    </section>
-  </main>
+    </main>
+  </div>
 </body>
 </html>

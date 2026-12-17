@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis partidas · Emaki</title>
+  <link rel="stylesheet" href="css/emaki.css">
+</head>
+<body>
+<div class="app">
+  <span class="bg-kanji" style="font-size:420px; right:-90px; bottom:-40px" aria-hidden="true">遊</span>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-brand" href="inicio.html">
+      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
+    </a>
+    <a class="nav-item" href="mis-partidas.html" aria-current="page"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
+    <a class="nav-item" href="calendario.html"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+  </nav>
+
+  <main class="main">
+    <header class="page-head">
+      <div class="titles">
+        <p class="eyebrow">プレイ／</p>
+        <h1 class="h1">Mis partidas</h1>
+        <p class="lead">Las campañas en las que juegas.</p>
+      </div>
+      <div class="head-actions">
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+      </div>
+    </header>
+
+    <form class="banner-dark" action="campana.html" aria-label="Unirse a una campaña">
+      <div class="col g4 grow">
+        <h2 class="h2" style="color:var(--sakura)">¿Te han invitado a una mesa?</h2>
+        <p class="md">Escribe el código que te ha pasado tu GM y entra en la campaña.</p>
+      </div>
+      <label class="field" style="width:280px">
+        <span class="label">Código de la mesa</span>
+        <input class="input" style="color:var(--sumi)" name="codigo" value="KOYA-4821">
+      </label>
+      <button class="btn btn-sakura" type="submit">Unirme</button>
+    </form>
+
+    <div class="row between">
+      <div class="row g8" role="group" aria-label="Filtrar por estado">
+        <button class="tag tag-granate" style="height:36px; padding:0 12px" aria-pressed="true">Activas (2)</button>
+        <button class="tag tag-outline" style="height:36px; padding:0 12px" aria-pressed="false">En pausa (1)</button>
+        <button class="tag tag-outline" style="height:36px; padding:0 12px" aria-pressed="false">Terminadas (2)</button>
+      </div>
+      <label class="row g10 sm medium">Ocultar terminadas <input class="switch" type="checkbox" checked></label>
+    </div>
+
+    <div class="grid-3">
+      <article class="card card-media">
+        <div class="cover">Portada</div>
+        <div class="body">
+          <div class="row between g8"><h2 class="serif" style="font-size:19px; line-height:1.35">Las Cenizas de Kōya</h2><span class="tag tag-matsuba">Activa</span></div>
+          <p class="sm muted">GM: Sara · D&amp;D 5e</p>
+          <p class="medium">Próxima: sáb 21 · 18:00</p>
+          <div style="height:8px"></div>
+          <a class="btn btn-secondary btn-block" href="campana.html">Entrar en la campaña</a>
+        </div>
+      </article>
+      <article class="card card-media">
+        <div class="cover">Portada</div>
+        <div class="body">
+          <div class="row between g8"><h2 class="serif" style="font-size:19px; line-height:1.35">La Costa de Sal</h2><span class="tag tag-matsuba">Activa</span></div>
+          <p class="sm muted">GM: Breixo · Ryuutama</p>
+          <p class="medium">Próxima: sáb 14 · 17:00</p>
+          <div style="height:8px"></div>
+          <a class="btn btn-secondary btn-block" href="campana.html">Entrar en la campaña</a>
+        </div>
+      </article>
+      <article class="card card-media">
+        <div class="cover">Portada</div>
+        <div class="body">
+          <div class="row between g8"><h2 class="serif" style="font-size:19px; line-height:1.35">El Valle Dormido</h2><span class="tag tag-outline">En pausa</span></div>
+          <p class="sm muted">GM: Héctor · Fate</p>
+          <p class="medium">Sin fecha</p>
+          <div style="height:8px"></div>
+          <a class="btn btn-secondary btn-block" href="campana.html">Entrar en la campaña</a>
+        </div>
+      </article>
+    </div>
+
+    <p class="row g8 sm muted">¿Diriges tú? Tus campañas como GM están en la <a class="link link-row" href="mesa-gm.html">Mesa del GM</a></p>
+
+    <section class="card card-washi card-lg row g16" style="box-shadow:none">
+      <span class="seal-light" aria-hidden="true">終</span>
+      <div class="col g2 grow">
+        <p class="semibold">2 campañas terminadas ocultas</p>
+        <p class="small muted">Las campañas terminadas guardan su diario y sus partidas, pero no salen en la lista.</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" type="button" style="border-radius:10px">Mostrar</button>
+    </section>
+  </main>
+</div>
+</body>
+</html>

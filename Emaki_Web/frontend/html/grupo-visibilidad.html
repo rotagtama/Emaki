@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jugadores · Bosque Hueco · Emaki</title>
+  <link rel="stylesheet" href="css/emaki.css">
+</head>
+<body>
+<div class="app">
+  <span class="bg-kanji" style="font-size:420px; right:40px; bottom:40px" aria-hidden="true">仲</span>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-brand" href="inicio.html">
+      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
+    </a>
+    <a class="nav-item" href="mis-partidas.html"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item is-parent" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
+    <div class="subnav"><div class="rail">
+      <a href="campanas-diriges.html" aria-current="page"><span class="k">巻</span>Campañas</a>
+      <a href="partidas-diriges.html"><span class="k ai">局</span>Partidas</a>
+    </div></div>
+    <a class="nav-item" href="calendario.html"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+  </nav>
+
+  <main class="main">
+    <header class="page-head">
+      <div class="titles">
+        <a class="link link-row" href="campanas-diriges.html">← Campañas que diriges</a>
+        <div class="ctx"><a class="ctx-pill camp" href="gestionar-campana.html"><span class="s">巻</span>Campaña: Bosque Hueco</a></div>
+        <p class="eyebrow">仲間／</p>
+        <h1 class="h1">Bosque Hueco</h1>
+        <p class="lead">Gestionar campaña · Eres el GM · Ryuutama · 4 jugadores</p>
+      </div>
+      <div class="head-actions">
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Secciones">
+      <a class="tab" href="gestionar-campana.html">Resumen</a>
+      <a class="tab" href="partidas-campana.html">Partidas</a>
+      <a class="tab is-active" href="grupo-visibilidad.html" aria-current="page">Jugadores</a>
+      <a class="tab" href="comunicados.html">Comunicados</a>
+      <a class="tab" href="ajustes-campana.html">Ajustes</a>
+    </nav>
+
+    <section class="next-step" style="align-items:flex-end; padding:24px 32px" aria-labelledby="t-inv">
+      <div class="col g2 grow"><h2 class="h2" id="t-inv">Invita a tu mesa</h2><p class="sm muted">Comparte el código o envía el enlace por correo.</p></div>
+      <label class="field" style="width:200px"><span class="label">Código de la mesa</span><input class="input" id="codigo" value="HUECO-7310" readonly></label>
+      <button class="btn btn-secondary" type="button" id="copiar">Copiar código</button>
+      <button class="btn btn-primary" type="button">Invitar por usuario o correo</button>
+    </section>
+    <div class="row start g32 w-full">
+      <section class="card grow" style="gap:0">
+        <div class="row between"><h2 class="h2">Grupo y roles</h2><span class="sm muted">5 personas</span></div>
+        <div style="height:8px"></div>
+        <div class="member">
+          <span class="avatar avatar-md" style="color:var(--bero-ai)">RT</span>
+          <span class="col grow" style="line-height:1.35"><span class="medium">Robinson (tú)</span><span class="small muted">Personaje: —</span></span>
+          <select class="select" aria-label="Tu rol" disabled><option>GM</option></select>
+          <span class="small muted w108 row">Eres el GM</span>
+        </div>
+        <div class="member">
+          <span class="avatar avatar-md" style="color:var(--bero-ai)">SC</span>
+          <span class="col grow" style="line-height:1.35"><span class="medium">Sara</span><span class="small muted">Personaje: Hana</span></span>
+          <a class="link" style="font-size:14px" href="ficha-jugador.html">Ver ficha</a>
+          <select class="select" aria-label="Rol de Sara"><option>Jugadora</option><option>Jugador</option><option>Jugadora</option><option>Co-GM</option></select>
+          <a class="btn btn-danger-outline btn-sm w108" href="expulsar-jugador.html">Expulsar</a>
+        </div>
+        <div class="member">
+          <span class="avatar avatar-md" style="color:var(--bero-ai)">BR</span>
+          <span class="col grow" style="line-height:1.35"><span class="medium">Breixo</span><span class="small muted">Personaje: Ren</span></span>
+          <a class="link" style="font-size:14px" href="ficha-jugador.html">Ver ficha</a>
+          <select class="select" aria-label="Rol de Breixo"><option>Co-GM</option><option>Jugador</option><option>Jugadora</option><option>Co-GM</option></select>
+          <a class="btn btn-danger-outline btn-sm w108" href="expulsar-jugador.html">Expulsar</a>
+        </div>
+        <div class="member">
+          <span class="avatar avatar-md" style="color:var(--bero-ai)">HC</span>
+          <span class="col grow" style="line-height:1.35"><span class="medium">Héctor</span><span class="small muted">Personaje: Mizu</span></span>
+          <a class="link" style="font-size:14px" href="ficha-jugador.html">Ver ficha</a>
+          <select class="select" aria-label="Rol de Héctor"><option>Jugador</option><option>Jugador</option><option>Jugadora</option><option>Co-GM</option></select>
+          <a class="btn btn-danger-outline btn-sm w108" href="expulsar-jugador.html">Expulsar</a>
+        </div>
+        <div class="member">
+          <span class="avatar avatar-md" style="color:var(--bero-ai)">AL</span>
+          <span class="col grow" style="line-height:1.35"><span class="medium">Alba</span><span class="small muted">Personaje: Kiri</span></span>
+          <a class="link" style="font-size:14px" href="ficha-jugador.html">Ver ficha</a>
+          <select class="select" aria-label="Rol de Alba"><option>Jugadora</option><option>Jugador</option><option>Jugadora</option><option>Co-GM</option></select>
+          <a class="btn btn-danger-outline btn-sm w108" href="expulsar-jugador.html">Expulsar</a>
+        </div>
+        <div style="height:8px"></div>
+        <p class="sm muted">Quien es expulsado pierde el acceso a la campaña. Su personaje y sus entradas del diario se conservan.</p>
+      </section>
+      <div class="col g24" style="width:380px; flex-shrink:0">
+        <section class="card" style="gap:0">
+          <h2 class="h2">Qué ven los jugadores</h2>
+          <div style="height:8px"></div>
+        <label class="check"><input type="checkbox" checked> Misiones marcadas como visibles</label>
+        <label class="check"><input type="checkbox" checked> Recursos que revelo al dirigir</label>
+        <label class="check"><input type="checkbox"> Fichas de los demás personajes</label>
+        <label class="check"><input type="checkbox" checked> Estado del grupo en directo</label>
+          <div style="height:12px"></div>
+          <div class="gm-only"><b>Solo GM</b><span>Las notas de trama y lo marcado como «Solo GM» nunca se muestran al grupo.</span></div>
+        </section>
+        <section class="card" style="gap:0; border-radius:16px">
+          <h2 class="h2" style="padding-bottom:4px; border-bottom:1px solid var(--linea)">Invitaciones pendientes</h2>
+          <div class="row g12" style="padding:12px 0; border-bottom:1px solid var(--linea)"><span class="avatar" style="font-size:12px">IS</span><span class="col g2 grow"><span class="medium">Iván Soto</span><span class="small muted">Enviada hace 2 días</span></span><button class="mini-link danger" type="button" data-cancelar>Cancelar</button></div>
+          <div class="row g12" style="padding:12px 0"><span class="avatar" style="font-size:12px">LM</span><span class="col g2 grow"><span class="medium">Lucía M.</span><span class="small muted">Enviada hoy</span></span><button class="mini-link danger" type="button" data-cancelar>Cancelar</button></div>
+          <p class="small muted">Cuando acepten o rechacen, te llegará un aviso.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+  // Copiar el código de la mesa
+  document.getElementById('copiar').addEventListener('click', e => {
+    navigator.clipboard?.writeText(document.getElementById('codigo').value);
+    e.target.textContent = 'Copiado ✓'; setTimeout(() => e.target.textContent = 'Copiar código', 1600);
+  });
+  // Cancelar invitación
+  document.querySelectorAll('[data-cancelar]').forEach(b => b.addEventListener('click', () => b.closest('.row').remove()));
+</script>
+</body>
+</html>

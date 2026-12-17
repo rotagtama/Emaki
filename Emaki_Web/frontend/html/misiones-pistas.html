@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Misiones y pistas · Las Cenizas de Kōya · Emaki</title>
+  <link rel="stylesheet" href="css/emaki.css">
+</head>
+<body>
+<div class="app">
+  <span class="bg-kanji" style="font-size:420px; right:40px; bottom:40px" aria-hidden="true">任</span>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-brand" href="inicio.html">
+      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
+    </a>
+    <a class="nav-item" href="mis-partidas.html" aria-current="page"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
+    <a class="nav-item" href="calendario.html"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+  </nav>
+
+  <main class="main">
+    <header class="page-head">
+      <div class="titles">
+        <a class="link link-row" href="mis-partidas.html">← Mis partidas</a>
+        <p class="eyebrow">任務／</p>
+        <h1 class="h1">Las Cenizas de Kōya</h1>
+        <p class="lead">GM: Sara · D&amp;D 5e · 5 jugadores</p>
+      </div>
+      <div class="head-actions">
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Secciones">
+      <a class="tab" href="campana.html">Campaña</a>
+      <a class="tab" href="ficha-personaje.html">Mi personaje</a>
+      <a class="tab" href="diarios-partida.html">Diario</a>
+      <a class="tab is-active" href="misiones-pistas.html" aria-current="page">Misiones y pistas</a>
+      <a class="tab" href="recursos-revelados.html">Recursos</a>
+    </nav>
+
+    <div class="row g8" role="radiogroup" aria-label="Estado de las misiones" id="estado">
+      <button class="tag tag-granate" role="radio" aria-checked="true">Activas (3)</button>
+      <button class="tag tag-outline" role="radio" aria-checked="false">Completadas (5)</button>
+    </div>
+
+    <div class="row start g32">
+      <section class="col g16 grow" style="flex-basis:0">
+        <h2 class="h2">Misiones</h2>
+        <article class="card" style="gap:0">
+          <div class="row between"><h3 class="t-card">Encontrar al monje perdido</h3><span class="tag tag-granate">Principal</span></div>
+          <p class="sm muted" data-progreso>2 de 3 pasos completados</p>
+          <div style="height:8px"></div>
+          <label class="check"><input type="checkbox" checked> Seguir el rastro hasta el monasterio</label>
+          <label class="check"><input type="checkbox" checked> Cruzar el puente</label>
+          <label class="check"><input type="checkbox"> Llegar al templo de la ladera</label>
+        </article>
+        <article class="card" style="gap:0">
+          <div class="row between"><h3 class="t-card">Reunir provisiones</h3><span class="tag tag-outline">Secundaria</span></div>
+          <p class="sm muted" data-progreso>1 de 2 pasos completados</p>
+          <div style="height:8px"></div>
+          <label class="check"><input type="checkbox" checked> Comprar raciones</label>
+          <label class="check"><input type="checkbox"> Conseguir abrigo para la montaña</label>
+        </article>
+      </section>
+
+      <section class="col g16 grow" style="flex-basis:0">
+        <h2 class="h2">Pistas</h2>
+        <article class="card row g16" style="align-items:center">
+          <div class="pista-img" style="background:var(--sakura-tinte)">Pista</div>
+          <div class="col g2 grow"><h3 class="t-card">El sello roto</h3><p class="sm muted">Media pieza de cera con un carácter que nadie reconoce.</p><p class="small muted">Relacionada con: Encontrar al monje perdido</p></div>
+        </article>
+        <article class="card row g16" style="align-items:center">
+          <div class="pista-img" style="background:var(--ai-tinte)">Pista</div>
+          <div class="col g2 grow"><h3 class="t-card">Carta del monje Ren</h3><p class="sm muted">«No me busquéis en el valle. Subid.»</p><p class="small muted">Relacionada con: Encontrar al monje perdido</p></div>
+        </article>
+        <article class="card row g16" style="align-items:center">
+          <div class="pista-img" style="background:var(--washi)">Pista</div>
+          <div class="col g2 grow"><h3 class="t-card">Huellas en la ceniza</h3><p class="sm muted">Dos pares de pies; uno descalzo.</p><p class="small muted">Relacionada con: Sin relacionar</p></div>
+        </article>
+      </section>
+    </div>
+  </main>
+</div>
+<script>
+  // Pestañas de estado
+  const est = document.getElementById('estado');
+  est.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    est.querySelectorAll('button').forEach(x => { x.setAttribute('aria-checked', x === b); x.className = 'tag ' + (x === b ? 'tag-granate' : 'tag-outline'); });
+  });
+  // Recuento de pasos al marcar casillas
+  document.querySelectorAll('article').forEach(a => {
+    const p = a.querySelector('[data-progreso]'); if (!p) return;
+    a.addEventListener('change', () => {
+      const c = a.querySelectorAll('input'), n = [...c].filter(i => i.checked).length;
+      p.textContent = `${n} de ${c.length} pasos completados`;
+    });
+  });
+</script>
+</body>
+</html>

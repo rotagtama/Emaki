@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi personaje · Las Cenizas de Kōya · Emaki</title>
+  <link rel="stylesheet" href="css/emaki.css">
+</head>
+<body>
+<div class="app">
+  <span class="bg-kanji" style="font-size:420px; right:-90px; bottom:60px" aria-hidden="true">札</span>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-brand" href="inicio.html">
+      <img src="assets/9acaed3d7cf7c821.svg" width="40" height="40" alt="">
+      <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
+    </a>
+    <a class="nav-item" href="mis-partidas.html" aria-current="page"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item" href="mesa-gm.html"><span class="seal">卓</span>Mesa del GM</a>
+    <a class="nav-item" href="calendario.html"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html"><span class="seal">私</span>Perfil</a>
+  </nav>
+
+  <main class="main">
+    <header class="page-head">
+      <div class="titles">
+        <a class="link link-row" href="mis-partidas.html">← Mis partidas</a>
+        <p class="eyebrow">人物／</p>
+        <h1 class="h1">Las Cenizas de Kōya</h1>
+        <p class="lead">GM: Sara · D&amp;D 5e · 5 jugadores</p>
+      </div>
+      <div class="head-actions">
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="assets/3dcce52872c96e12.svg" alt=""></a>
+        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="assets/6dc8799cf9a3c594.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="assets/240e3e7af9fc4050.svg" alt=""></a>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Secciones de la campaña">
+      <a class="tab" href="campana.html">Campaña</a>
+      <a class="tab is-active" href="ficha-personaje.html" aria-current="page">Mi personaje</a>
+      <a class="tab" href="diarios-partida.html">Diario</a>
+      <a class="tab" href="misiones-pistas.html">Misiones y pistas</a>
+      <a class="tab" href="recursos-revelados.html">Recursos</a>
+    </nav>
+
+    <div class="row g12 w-full">
+      <a class="btn btn-primary btn-r10" href="modo-partida.html"><img class="icon-md" src="assets/bf021f79654e9263.svg" alt="">Modo partida</a>
+      <a class="btn btn-secondary btn-r10" href="notas-campana.html"><img class="icon-md" src="assets/ae92b8218c2cf91c.svg" alt="">Notas de campaña</a>
+      <a class="btn btn-secondary btn-r10" href="imprimir-ficha.html"><img class="icon-md" src="assets/ea38cd9d1e498bfd.svg" alt="">Imprimir PDF</a>
+      <span class="grow"></span>
+      <p class="small muted" style="width:360px; line-height:1.45">El modo partida bloquea las características y deja editar vida, resistencia y modificadores.</p>
+    </div>
+
+    <div class="row start g32">
+      <aside class="card" style="width:320px; flex-shrink:0; gap:12px">
+        <div class="portrait" style="width:100%; height:240px; background:var(--ai-tinte)">Retrato del personaje</div>
+        <h2 class="h2">Aiko, la errante</h2>
+        <p class="sm muted">Exploradora · Nivel 4</p>
+        <div style="height:4px"></div>
+        <div class="col g6">
+          <div class="row between sm"><span class="medium">Puntos de vida</span><span class="muted">24 / 31</span></div>
+          <div class="hp" role="progressbar" aria-valuenow="24" aria-valuemax="31" aria-label="Puntos de vida"><span style="width:77%"></span></div>
+        </div>
+        <div class="col g6">
+          <div class="row between sm"><span class="medium">Experiencia</span><span class="muted">1800 / 2700</span></div>
+          <div class="hp" role="progressbar" aria-valuenow="1800" aria-valuemax="2700" aria-label="Experiencia"><span style="width:67%"></span></div>
+        </div>
+        <div style="height:4px"></div>
+        <a class="btn btn-secondary btn-block" href="editar-personaje.html">Editar ficha</a>
+      </aside>
+
+      <div class="col g24 grow">
+        <section class="card" style="gap:16px">
+          <h2 class="h2">Ficha</h2>
+          <div class="row start g12">
+            <div class="attr-ro"><span class="v">10</span><span class="k">FUE</span></div>
+            <div class="attr-ro"><span class="v">16</span><span class="k">DES</span></div>
+            <div class="attr-ro"><span class="v">13</span><span class="k">CON</span></div>
+            <div class="attr-ro"><span class="v">12</span><span class="k">INT</span></div>
+            <div class="attr-ro"><span class="v">15</span><span class="k">SAB</span></div>
+            <div class="attr-ro"><span class="v">9</span><span class="k">CAR</span></div>
+          </div>
+        </section>
+
+        <section class="card" style="gap:0">
+          <div class="card-head">
+            <h2 class="h2">Inventario</h2>
+            <a class="btn btn-secondary btn-sm" href="editar-personaje.html">Añadir objeto</a>
+          </div>
+          <div class="list-item"><span class="col g2 grow"><span class="medium">Arco corto</span><span class="small muted">Arma · 1d6</span></span><span class="tag tag-outline">×1</span></div>
+          <div class="list-item"><span class="col g2 grow"><span class="medium">Cuerda de cáñamo</span><span class="small muted">15 m</span></span><span class="tag tag-outline">×1</span></div>
+          <div class="list-item"><span class="col g2 grow"><span class="medium">Raciones de viaje</span><span class="small muted">Se gastan una al día</span></span><span class="tag tag-outline">×6</span></div>
+          <div class="list-item"><span class="col g2 grow"><span class="medium">Sello roto</span><span class="small muted">Objeto de misión</span></span><span class="tag tag-sakura">×1</span></div>
+        </section>
+
+        <section class="card" style="gap:16px">
+          <h2 class="h2">Mis notas</h2>
+          <label class="field"><span class="label">Notas privadas</span>
+            <textarea class="textarea" style="min-height:80px" placeholder="Solo tú ves estas notas…"></textarea>
+          </label>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
