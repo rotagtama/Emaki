@@ -50,6 +50,14 @@ document.addEventListener("DOMContentLoaded", (e) => {
         });
 
         if (nombreok && claseok && nivelok && trasfondook && caracteristicasok && nivelesok && inventariook && imagenok) {
+            window.location.href = "../html/mis-personajes.html";
+        }else{
+            mensajeServidor.innerText = "Revisa los campos marcados en rojo";
+        }
+
+        
+
+        /* if (nombreok && claseok && nivelok && trasfondook && caracteristicasok && nivelesok && inventariook && imagenok) {
             const datosJSON = {
                 nombre: nombre.value.replace(/\s+/g, " ").trim(),
                 clase_oficio: clase.value.replace(/\s+/g, " ").trim(),
@@ -93,7 +101,7 @@ document.addEventListener("DOMContentLoaded", (e) => {
             }
         } else {
             mensajeServidor.innerText = "Revisa los campos marcados en rojo";
-        }
+        } */
     });
 });
 
