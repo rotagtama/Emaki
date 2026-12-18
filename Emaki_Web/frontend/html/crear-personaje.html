@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crear personaje · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/formularioCrearPersonaje.js"></script>
 </head>
 <body class="pg-crear-personaje m-interior m-sin-pie">
 <div class="app">
@@ -42,7 +43,7 @@
       <div class="col g24 grow">
         <section class="card" style="padding:28px; gap:16px; border-radius:16px">
           <h2 class="sec-h"><span class="n">一</span><span class="h2">Identidad</span></h2>
-          <label class="field" style="gap:6px"><span class="label">Nombre</span><input class="input" value="Aiko, la errante" required></label>
+          <label class="field" style="gap:6px"><span class="label">Nombre</span><input class="input" value="Aiko, la errante" required id="nombre"></label>
           <div class="row start g16"><label class="field grow" style="gap:6px"><span class="label">Clase u oficio</span><input class="input" value="Exploradora"></label><label class="field" style="gap:6px; width:120px"><span class="label">Nivel</span><input class="input" type="number" min="1" max="20" value="4"></label></div>
           <label class="field" style="gap:6px"><span class="label">Campaña (opcional)</span><select class="select input"><option>Las Cenizas de Kōya</option><option>Bosque Hueco</option><option>La Costa de Sal</option><option value="">Sin campaña</option></select><span class="hint">Puedes crearla sin campaña y unirla más tarde.</span></label>
           <label class="field" style="gap:6px"><span class="label">Trasfondo</span><textarea class="textarea" style="min-height:88px">Creció en un monasterio de montaña y busca a su maestro desaparecido.</textarea></label>
