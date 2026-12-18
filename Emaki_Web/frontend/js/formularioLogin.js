@@ -70,11 +70,11 @@ const validarContra = () => {
         if (valor === "") {
             errorContra.innerText = "La contraseña es obligatoria";
             mensajeServidor.innerText = "La contraseña es obligatoria";
-            errorContra.style.border = "2px solid red";
+            errorContra.style.border = "2px solid var(--error)";
         } else if (valor.length < 8) {
             errorContra.innerText = "La contraseña tiene que tener al menos 8 caracteres";
             mensajeServidor.innerText = "La contraseña tiene que tener al menos 8 caracteres";
-            errorContra.style.border = "2px solid red";
+            errorContra.style.border = "2px solid var(--error)";
         } else {
             errorContra.innerText = "";
             errorContra.style.border = "";
@@ -90,11 +90,11 @@ function validarCorreo(){
         if (valor === "") {
             errorCorreo.innerText = "El correo electrónico es obligatorio";
             mensajeServidor.innerText = "El correo electrónico es obligatorio"
-            errorCorreo.style.border = "2px solid red";
+            errorCorreo.style.border = "2px solid var(--error)";
         } else if (!formatoCorreo.test(valor)) {
             errorCorreo.innerText = "El correo electrónico no es válido";
             mensajeServidor.innerText = "El correo electrónico no es válido";
-            errorCorreo.style.border = "2px solid red";
+            errorCorreo.style.border = "2px solid var(--error)";
         } else {
             errorCorreo.innerText = "";
             mensajeServidor.innerText = "";
