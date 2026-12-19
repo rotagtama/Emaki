@@ -2,10 +2,10 @@ document.addEventListener("DOMContentLoaded", ()=>{
     const asistire = document.getElementById("asistire");
     const noAsistire = document.getElementById("noAsistire");
     const confirmarAsistencia = document.getElementById("confirmarAsistencia");
+    const abandonarCampana = document.getElementById("abandonarCampana");
 
     asistire.addEventListener("click", ()=>{
-        confirmarAsistencia.innerText = "Has confrimado tu asistencia";
-        confirmarAsistencia.style.border = "2px solid var(--error)";
+        confirmarAsistencia.innerHTML = '<strong>Has confirmado tu asistencia</strong>';
         noAsistire.style.display = "none"
         asistire.style.display = "none"
 
@@ -20,18 +20,33 @@ document.addEventListener("DOMContentLoaded", ()=>{
 
 
     noAsistire.addEventListener("click", ()=>{
-        confirmarAsistencia.innerText = "Has denegado tu asistencia";
-        confirmarAsistencia.style = "2px solid var(--error)";
+        confirmarAsistencia.innerHTML = '<strong>Has denegado tu asistencia</strong>';
         noAsistire.style.display = "none"
         asistire.style.display = "none"
 
 
         const datosJSON ={
             idPartida: 3,
-            asistencai: false,
+            asistencia: false,
         };
 
-        alert(datosJSON);
+        alert(JSON.stringify(datosJSON));
+    })
+
+    abandonarCampana.addEventListener("click", ()=>{
+        const confirmar = confirm("¿Estás seguro que quieres abandonar la campaña?")
+
+        if(confirmar){
+            const datosJSON ={
+                "accion" : "eliminar",
+                "campanaId" : 15,
+                "confirmado" : true
+            };
+            alert(JSON.stringify(datosJSON))
+
+            window.location.href = "../html/mis-partidas.html";
+
+        }
     })
 
 
