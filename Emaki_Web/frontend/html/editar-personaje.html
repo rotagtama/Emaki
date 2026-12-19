@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Editar personaje · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/editar-personaje.js"></script>
 </head>
 <body class="pg-editar-personaje m-interior m-sin-pie">
 <div class="app">
@@ -43,6 +44,7 @@
         <div class="portrait" style="width:100%; height:240px; background:var(--ai-tinte)">Retrato del personaje</div>
         <label class="btn btn-secondary btn-block">Cambiar retrato<input type="file" accept="image/png,image/jpeg" hidden></label>
         <p class="sm muted">JPG o PNG · máximo 2 MB</p>
+        <small id="errorRetrato" class="error-campo" aria-live="polite" style="color: var(--error);"></small>
         <hr class="sep">
         <p class="semibold" style="font-size:17px; line-height:1.45">Estado</p>
         <div class="row g8" role="radiogroup" aria-label="Estado">
@@ -57,13 +59,14 @@
         <section class="card" style="gap:16px">
           <h2 class="h2">Datos básicos</h2>
           <div class="row start g16">
-            <label class="field grow"><span class="label">Nombre</span><input class="input" value="Aiko, la errante"></label>
-            <label class="field grow"><span class="label">Clase o arquetipo</span><input class="input" value="Exploradora"></label>
+            <label class="field grow"><span class="label">Nombre</span><input id="nombre" class="input" value="Aiko, la errante"><small id="errorNombre" class="error-campo" aria-live="polite" style="color: var(--error);"></small></label>
+            <label class="field grow"><span class="label">Clase o arquetipo</span><input id="clase" class="input" value="Exploradora"><small id="errorClase" class="error-campo" aria-live="polite" style="color: var(--error);"></small></label>
           </div>
           <div class="row start g16">
-            <label class="field grow"><span class="label">Nivel</span><input class="input" type="number" min="1" value="4"></label>
+            <label class="field grow"><span class="label">Nivel</span><input id="nivel" class="input" type="number" min="1" value="4"><small id="errorNivel" class="error-campo" aria-live="polite" style="color: var(--error);"></small></label>
             <label class="field grow"><span class="label">Campaña</span>
               <select class="select"><option>Las Cenizas de Kōya</option><option>La Costa de Sal</option><option>El Valle Dormido</option></select>
+              <small id="errorCampana" class="error-campo" aria-live="polite" style="color: var(--error);"></small>
             </label>
           </div>
         </section>
@@ -83,9 +86,9 @@
         <section class="card" style="gap:16px">
           <h2 class="h2">Vida y experiencia</h2>
           <div class="row start g16">
-            <label class="field grow"><span class="label">Puntos de vida actuales</span><input class="input" type="number" value="24"></label>
-            <label class="field grow"><span class="label">Puntos de vida máximos</span><input class="input" type="number" value="31"></label>
-            <label class="field grow"><span class="label">Experiencia</span><input class="input" type="number" value="1800"></label>
+            <label class="field grow"><span class="label">Puntos de vida actuales</span><input id="vida" class="input" type="number" value="24"><small id="errorVida" class="error-campo" aria-live="polite" style="color: var(--error);"></small></label>
+            <label class="field grow"><span class="label">Puntos de vida máximos</span><input id="vidaMax" class="input" type="number" value="31"><small id="errorVidaMax" class="error-campo" aria-live="polite" style="color: var(--error);"></small></label>
+            <label class="field grow"><span class="label">Experiencia</span><input id="xp" class="input" type="number" value="1800"><small id="errorXp" class="error-campo" aria-live="polite" style="color: var(--error);"></small></label>
           </div>
         </section>
 
@@ -109,14 +112,18 @@
             <input class="qty" type="number" min="0" value="6" aria-label="Cantidad de Raciones de viaje">
             <button type="button" class="link-danger">Quitar</button>
           </div>
+          <small id="errorInventario" class="error-campo" aria-live="polite" style="color: var(--error);"></small>
         </section>
 
         <section class="card" style="gap:16px">
           <h2 class="h2">Trasfondo</h2>
           <label class="field"><span class="label">Historia y notas</span>
             <textarea class="textarea" style="min-height:96px">Creció entre caravanas. Busca al monje que la enseñó a leer los mapas.</textarea>
+            <small id="errorHistoria" class="error-campo" aria-live="polite" style="color: var(--error);"></small>
           </label>
         </section>
+
+        <p id="mensajeServidor" aria-live="polite" style="color: var(--error);"></p>
 
         <div class="row end g12">
           <a class="btn btn-plain" href="mis-personajes.html">Descartar cambios</a>
@@ -142,5 +149,6 @@
     });
   });
 </script>
+<script src="../js/editar-personaje.js" defer></script>
 </body>
 </html>
