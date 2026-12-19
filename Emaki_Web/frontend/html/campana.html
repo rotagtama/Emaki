@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Las Cenizas de Kōya · Campaña · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/campana.js"></script>
 </head>
 <body class="pg-campana m-interior">
 <div class="app">
@@ -77,10 +78,10 @@
           <p class="semibold" style="font-size:17px; line-height:1.45">Sábado 21 de noviembre · 18:00</p>
           <p class="sm muted">En línea · Partida 8</p>
           <div style="height:4px"></div>
-          <p class="sm">¿Vas a venir?</p>
+          <p class="sm" id="confirmarAsistencia">¿Vas a venir?</p>
           <div class="row g8" role="group" aria-label="Confirmar asistencia">
-            <button class="btn btn-primary grow" type="button" aria-pressed="true">Asistiré</button>
-            <button class="btn btn-secondary grow" type="button" aria-pressed="false">No puedo</button>
+            <button class="btn btn-primary grow" type="button" aria-pressed="true" id="asistire">Asistiré</button>
+            <button class="btn btn-secondary grow" type="button" aria-pressed="false" id="noAsistire">No puedo</button>
           </div>
         </section>
         <section class="card">
