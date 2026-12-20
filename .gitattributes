@@ -1,0 +1,7 @@
+# Finales de línea LF en el repositorio; Git los convierte en cada equipo.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.svg text
+*.docx binary
+*.pdf binary

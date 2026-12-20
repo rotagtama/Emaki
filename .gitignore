@@ -1,0 +1,15 @@
+# Credenciales locales de la base de datos (cada equipo tiene la suya)
+Emaki_Web/backend/config/conexion.local.php
+
+# Archivos temporales de Word y del sistema
+~$*
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+.antigravity/
+
+# Grafo de Graphify 
+graphify-out/
