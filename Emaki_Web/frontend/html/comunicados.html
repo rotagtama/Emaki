@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Comunicados · Bosque Hueco · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/validacion.js"></script>
 </head>
 <body class="pg-comunicados m-interior">
 <div class="app">
@@ -52,7 +53,8 @@
     </nav>
 
     <div class="row start g24 w-full">
-      <form class="card grow" style="padding:32px; gap:18px; border-radius:16px" id="f-com">
+      <form class="card grow" style="padding:32px; gap:18px; border-radius:16px" id="f-com" novalidate>
+          <input type="hidden" name="campana_id" value="2" data-numero>
         <h2 class="h2">Nuevo comunicado</h2>
         <div class="field"><span class="label" id="para-t">Para</span>
           <div class="row g8" role="group" aria-labelledby="para-t" id="para">
@@ -60,11 +62,11 @@
             <button class="av-tog" type="button" aria-pressed="true" title="Sara C.">SC</button><button class="av-tog" type="button" aria-pressed="true" title="Breixo R.">BR</button><button class="av-tog" type="button" aria-pressed="true" title="Hugo C.">HC</button><button class="av-tog" type="button" aria-pressed="true" title="Alba L.">AL</button>
           </div>
         </div>
-        <label class="field" style="gap:6px"><span class="label">Asunto</span><input class="input" id="f-asunto" value="La partida 4 pasa a las 18:00" required></label>
-        <label class="field" style="gap:6px"><span class="label">Mensaje</span><textarea class="textarea" style="min-height:140px" required>Hola, mesa: Breixo llega más tarde el sábado, así que empezamos a las 18:00 en casa de Robinson. Si alguien no puede, avisad por aquí.</textarea></label>
-        <label class="field" style="gap:6px"><span class="label">Relacionado con (opcional)</span><span class="ico-input"><img src="../img/iconos/icono-calendario-granate-18.svg" width="18" height="18" alt=""><select class="select input"><option>Partida 4 · sáb 28 nov</option><option>Partida 5 · sáb 12 dic</option><option value="">Ninguna</option></select></span><p class="hint">Si eliges una partida, el comunicado aparece también en su ficha y en el calendario.</p></label>
-        <label class="check"><input type="checkbox" checked>Enviar también por correo</label>
-        <label class="check"><input type="checkbox">Fijarlo en el resumen de la campaña hasta la partida</label>
+        <label class="field" style="gap:6px"><span class="label">Asunto</span><input class="input" id="f-asunto" name="asunto" value="La partida 4 pasa a las 18:00" required minlength="3" maxlength="120" data-msg-required="Escribe un asunto"></label>
+        <label class="field" style="gap:6px"><span class="label">Mensaje</span><textarea class="textarea" name="mensaje" style="min-height:140px" required minlength="10" maxlength="2000" data-msg-required="Escribe el mensaje para tu mesa">Hola, mesa: Breixo llega más tarde el sábado, así que empezamos a las 18:00 en casa de Robinson. Si alguien no puede, avisad por aquí.</textarea></label>
+        <label class="field" style="gap:6px"><span class="label">Relacionado con (opcional)</span><span class="ico-input"><img src="../img/iconos/icono-calendario-granate-18.svg" width="18" height="18" alt=""><select class="select input" name="partida_id"><option value="4">Partida 4 · sáb 28 nov</option><option value="5">Partida 5 · sáb 12 dic</option><option value="">Ninguna</option></select></span><p class="hint">Si eliges una partida, el comunicado aparece también en su ficha y en el calendario.</p></label>
+        <label class="check"><input type="checkbox" name="enviar_correo" checked>Enviar también por correo</label>
+        <label class="check"><input type="checkbox" name="fijar_en_resumen">Fijarlo en el resumen de la campaña hasta la partida</label>
         <div class="row g16"><button class="btn btn-primary btn-r10" type="submit"><img src="../img/iconos/icono-enviar-blanco-18.svg" width="18" height="18" alt="">Enviar comunicado</button><span class="sm muted" id="f-estado" aria-live="polite">Les llegará al momento a sus avisos.</span></div>
       </form>
       <section class="fx card" style="width:400px; flex-shrink:0; gap:0; border-radius:16px" aria-labelledby="env-t">
@@ -92,6 +94,13 @@
     d.querySelector("b").textContent = document.getElementById("f-asunto").value;
     document.getElementById("enviados").prepend(d);
     document.getElementById("f-estado").textContent = "Enviado. Ya está en sus avisos.";
+  });
+</script>
+<script>
+  // Validación en vivo + JSON del comunicado (destinatarios incluidos)
+  Validacion.formulario(document.getElementById("f-com"), {
+    datos: (f) => ({ ...Validacion.leerDatos(f),
+      destinatarios: [...document.querySelectorAll('#para .av-tog[aria-pressed="true"]')].map((a) => a.getAttribute("aria-label") || a.textContent.trim()) }),
   });
 </script>
 </body>

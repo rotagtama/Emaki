@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Recuperar contraseña · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/validacion.js"></script>
 </head>
 <body class="pg-recuperar-contrasena">
   <div class="auth">
@@ -22,13 +23,13 @@
     </aside>
 
     <main class="auth-form">
-      <form action="iniciar-sesion.html" method="get">
+      <form action="iniciar-sesion.html" method="get" data-validar novalidate>
         <h1 class="h1-lg">Recupera tu contraseña</h1>
         <p class="lead">Escribe tu correo y te enviaremos un enlace para crear una nueva.</p>
         <div style="height:4px"></div>
         <label class="field">
           <span class="label">Correo electrónico</span>
-          <input class="input" type="email" name="email" placeholder="nombre@correo.com" autocomplete="email">
+          <input class="input" type="email" name="correo" placeholder="nombre@correo.com" autocomplete="email" required maxlength="120" data-msg-required="Escribe el correo con el que te registraste">
         </label>
         <button class="btn btn-primary btn-lg btn-block" type="submit">Enviar enlace</button>
         <p class="notice">Si no lo ves en unos minutos, revisa la carpeta de correo no deseado.</p>

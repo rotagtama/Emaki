@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Modo partida · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/validacion.js"></script>
 </head>
 <body class="pg-modo-partida m-interior m-sin-pie">
 <div class="app">
@@ -38,7 +39,8 @@
       </div>
     </header>
 
-    <div class="play-bar" role="status"><span class="dot" aria-hidden="true"></span><span class="grow">Jugando ahora · los cambios se guardan solos</span><a class="btn btn-sm btn-r10" href="ficha-personaje.html">Salir del modo partida</a></div>
+    <form id="f-jugar" class="col g24 w-full" action="campana.html" novalidate>
+    <div class="play-bar" role="status"><span class="dot" aria-hidden="true"></span><span class="grow">Jugando ahora · guarda la partida al terminar</span><button class="btn btn-sm btn-r10" type="button" id="salir-sin-guardar">Salir sin guardar</button><button class="btn btn-primary btn-sm btn-r10" type="submit">Guardar partida</button></div>
     <div class="row start g24 w-full">
         <section class="vstat" data-max="31"><div class="row between"><h2 class="xs semibold granate">Vida</h2><span class="small muted">Herida leve</span></div><div class="row between"><span class="big"><span data-v>24</span> / 31</span><div class="counter lg" role="group" aria-label="Vida"><button type="button" data-d="-1" aria-label="Restar 1">−</button><output>24</output><button type="button" data-d="1" aria-label="Sumar 1">+</button></div></div><div class="bar" role="progressbar" aria-label="Vida" aria-valuemin="0" aria-valuemax="31" aria-valuenow="24"><i style="background:var(--ai)"></i></div><div class="row g8"><button class="tag tag-outline" type="button" data-d="-5">−5</button><button class="tag tag-outline" type="button" data-d="-1">−1</button><button class="tag tag-outline" type="button" data-d="1">+1</button><button class="tag tag-outline" type="button" data-d="5">+5</button></div></section>
         <section class="vstat" data-max="18"><div class="row between"><h2 class="xs semibold granate">Resistencia</h2><span class="small muted">Gastaste 6 en la técnica del viento</span></div><div class="row between"><span class="big"><span data-v>12</span> / 18</span><div class="counter lg" role="group" aria-label="Resistencia"><button type="button" data-d="-1" aria-label="Restar 1">−</button><output>12</output><button type="button" data-d="1" aria-label="Sumar 1">+</button></div></div><div class="bar" role="progressbar" aria-label="Resistencia" aria-valuemin="0" aria-valuemax="18" aria-valuenow="12"><i style="background:var(--bero-ai)"></i></div><div class="row g8"><button class="tag tag-outline" type="button" data-d="-5">−5</button><button class="tag tag-outline" type="button" data-d="-1">−1</button><button class="tag tag-outline" type="button" data-d="1">+1</button><button class="tag tag-outline" type="button" data-d="5">+5</button></div></section>
@@ -48,10 +50,10 @@
         <section class="card" style="gap:14px; border-radius:16px">
           <div class="row between"><h2 class="h2">Características</h2><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base fija · modificadores editables</span></div>
           <div class="row start g12" id="attrs">
-            <div class="attr-mod" data-base="10"><span class="sm medium">Fuerza</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 10</span><label class="mod-in"><span class="sr-only">Modificador de Fuerza</span><input value="+0" inputmode="numeric"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
-            <div class="attr-mod" data-base="16"><span class="sm medium">Destreza</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 16</span><label class="mod-in"><span class="sr-only">Modificador de Destreza</span><input value="+2" inputmode="numeric"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
-            <div class="attr-mod" data-base="13"><span class="sm medium">Mente</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 13</span><label class="mod-in"><span class="sr-only">Modificador de Mente</span><input value="+0" inputmode="numeric"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
-            <div class="attr-mod" data-base="12"><span class="sm medium">Espíritu</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 12</span><label class="mod-in"><span class="sr-only">Modificador de Espíritu</span><input value="−1" inputmode="numeric"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
+            <div class="attr-mod" data-base="10"><span class="sm medium">Fuerza</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 10</span><label class="mod-in"><span class="sr-only">Modificador de Fuerza</span><input name="mod_fuerza" value="+0" inputmode="numeric" aria-label="Modificador de Fuerza" required pattern="[+\-−]?[0-9]" data-msg-required="Escribe un modificador (+0 si no hay)" data-msg-pattern="Escribe un número entre −9 y +9, como +2 o −1"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
+            <div class="attr-mod" data-base="16"><span class="sm medium">Destreza</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 16</span><label class="mod-in"><span class="sr-only">Modificador de Destreza</span><input name="mod_destreza" value="+2" inputmode="numeric" aria-label="Modificador de Destreza" required pattern="[+\-−]?[0-9]" data-msg-required="Escribe un modificador (+0 si no hay)" data-msg-pattern="Escribe un número entre −9 y +9, como +2 o −1"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
+            <div class="attr-mod" data-base="13"><span class="sm medium">Mente</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 13</span><label class="mod-in"><span class="sr-only">Modificador de Mente</span><input name="mod_mente" value="+0" inputmode="numeric" aria-label="Modificador de Mente" required pattern="[+\-−]?[0-9]" data-msg-required="Escribe un modificador (+0 si no hay)" data-msg-pattern="Escribe un número entre −9 y +9, como +2 o −1"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
+            <div class="attr-mod" data-base="12"><span class="sm medium">Espíritu</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 12</span><label class="mod-in"><span class="sr-only">Modificador de Espíritu</span><input name="mod_espiritu" value="−1" inputmode="numeric" aria-label="Modificador de Espíritu" required pattern="[+\-−]?[0-9]" data-msg-required="Escribe un modificador (+0 si no hay)" data-msg-pattern="Escribe un número entre −9 y +9, como +2 o −1"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
           </div>
         </section>
         <section class="card" style="gap:0; border-radius:16px">
@@ -65,7 +67,7 @@
       <aside class="fx col g24" style="width:400px; flex-shrink:0">
         <section class="card" style="gap:12px; border-radius:16px">
           <div class="row between"><h2 class="h2">Notas de esta partida</h2><a class="row g6 granate sm medium" style="min-height:44px" href="notas-campana.html"><img src="../img/iconos/icono-libro-granate-16.svg" width="16" height="16" alt="">Abrir notas</a></div>
-          <label class="field" style="gap:6px"><span class="label">Añadir nota rápida</span><textarea class="textarea" id="nota" style="min-height:96px">El farolero tenía el mismo sello que la carta…</textarea></label>
+          <label class="field" style="gap:6px"><span class="label">Añadir nota rápida</span><textarea class="textarea" id="nota" name="nota_rapida" style="min-height:96px" maxlength="500">El farolero tenía el mismo sello que la carta…</textarea></label>
           <button class="btn btn-secondary btn-sm btn-r10" style="align-self:flex-start" type="button" id="nota-ok">Guardar nota</button>
           <div class="col g12" id="notas" style="border-top:1px solid var(--linea); padding-top:12px">
             <p class="sm muted">19:20 · Ren estuvo en el mercado hace tres días.</p>
@@ -79,6 +81,7 @@
         </section>
       </aside>
     </div>
+    </form>
   </main>
 </div>
 <script>
@@ -114,6 +117,33 @@
     const d = new Date(), p = document.createElement("p"); p.className = "sm muted";
     p.textContent = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} · ${ta.value.trim()}`;
     document.getElementById("notas").prepend(p); ta.value = "";
+  });
+</script>
+<script>
+  // Jugar partida: validación en vivo, JSON al guardar y salida con confirmación
+  const leerSalud = (i) => Number(document.querySelectorAll(".vstat output")[i].textContent);
+  Validacion.formulario(document.getElementById("f-jugar"), {
+    datos: (f) => ({
+      partida_id: 8,
+      personaje_id: 1,
+      estado: "jugada",
+      vida_actual: leerSalud(0),
+      resistencia_actual: leerSalud(1),
+      modificadores: [...document.querySelectorAll(".attr-mod")].map((a) => ({
+        caracteristica: a.querySelector(".sm").textContent.trim(),
+        modificador: parseInt(a.querySelector("input").value.replace("−", "-"), 10),
+      })),
+      modificadores_activos: [...document.querySelectorAll("#mods .mod-row .medium")].map((m) => m.textContent.trim()),
+      inventario: [...document.querySelectorAll("aside .counter")].map((c) => ({
+        nombre: c.getAttribute("aria-label"), cantidad: Number(c.querySelector("output").textContent),
+      })),
+      notas: [...document.querySelectorAll("#notas p")].map((p) => p.textContent.trim()),
+      nota_rapida: document.getElementById("nota").value.trim(),
+    }),
+    alEnviar: () => { location.href = "campana.html"; },
+  });
+  document.getElementById("salir-sin-guardar").addEventListener("click", () => {
+    if (confirm("¿Salir sin guardar? Se perderán los cambios de esta partida.")) location.href = "campana.html";
   });
 </script>
 </body>

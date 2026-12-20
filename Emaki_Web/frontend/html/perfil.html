@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Perfil · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/validacion.js"></script>
 </head>
 <body class="pg-perfil m-interior">
 <div class="app">
@@ -48,19 +49,19 @@
         <a class="btn btn-plain btn-block" href="../index.html">Cerrar sesión</a>
       </section>
 
-      <form class="col g24 grow" action="perfil.html">
+      <form class="col g24 grow" action="perfil.html" data-validar novalidate>
         <section class="card" style="gap:16px">
           <h2 class="h2">Datos</h2>
           <div class="row start g16">
-            <label class="field grow"><span class="label">Nombre visible</span><input class="input" value="Robinson"></label>
-            <label class="field grow"><span class="label">Correo electrónico</span><input class="input" type="email" value="robinson@correo.com"></label>
+            <label class="field grow"><span class="label">Nombre visible</span><input class="input" name="nombre_visible" value="Robinson" required minlength="2" maxlength="40" autocomplete="nickname"></label>
+            <label class="field grow"><span class="label">Correo electrónico</span><input class="input" type="email" name="correo" value="robinson@correo.com" required maxlength="120" autocomplete="email"></label>
           </div>
           <div class="row start g16">
             <label class="field grow"><span class="label">Zona horaria</span>
-              <select class="select"><option>Europa / Madrid</option><option>Europa / Londres</option><option>América / Bogotá</option><option>América / Ciudad de México</option></select>
+              <select class="select" name="zona_horaria" required><option>Europa / Madrid</option><option>Europa / Londres</option><option>América / Bogotá</option><option>América / Ciudad de México</option></select>
             </label>
             <label class="field grow"><span class="label">Idioma</span>
-              <select class="select"><option>Español</option><option>English</option><option>日本語</option></select>
+              <select class="select" name="idioma" required><option>Español</option><option>English</option><option>日本語</option></select>
             </label>
           </div>
         </section>
@@ -68,18 +69,18 @@
         <section class="card" style="gap:0">
           <h2 class="h2">Notificaciones</h2>
           <div style="height:8px"></div>
-          <label class="check"><input type="checkbox" checked> Recordatorio el día antes de cada sesión</label>
-          <label class="check"><input type="checkbox" checked> Votaciones de fecha abiertas</label>
-          <label class="check"><input type="checkbox" checked> Nuevos recursos revelados por el GM</label>
-          <label class="check"><input type="checkbox"> Resumen semanal por correo</label>
+          <label class="check"><input type="checkbox" name="aviso_recordatorio" checked> Recordatorio el día antes de cada sesión</label>
+          <label class="check"><input type="checkbox" name="aviso_votaciones" checked> Votaciones de fecha abiertas</label>
+          <label class="check"><input type="checkbox" name="aviso_recursos" checked> Nuevos recursos revelados por el GM</label>
+          <label class="check"><input type="checkbox" name="resumen_semanal"> Resumen semanal por correo</label>
         </section>
 
         <section class="card" style="gap:0">
           <h2 class="h2">Ajustes de la cuenta</h2>
           <div style="height:8px"></div>
-          <label class="check"><input type="checkbox"> Reducir animaciones</label>
-          <label class="check"><input type="checkbox"> Texto más grande</label>
-          <label class="check"><input type="checkbox"> Alto contraste</label>
+          <label class="check"><input type="checkbox" name="reducir_animaciones"> Reducir animaciones</label>
+          <label class="check"><input type="checkbox" name="texto_grande"> Texto más grande</label>
+          <label class="check"><input type="checkbox" name="alto_contraste"> Alto contraste</label>
           <div class="row g12" style="padding:12px 0">
             <a class="btn btn-secondary" href="recuperar-contrasena.html">Cambiar contraseña</a>
             <button class="btn btn-danger-outline" type="button">Eliminar cuenta…</button>

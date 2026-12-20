@@ -5,20 +5,37 @@ document.addEventListener("DOMContentLoaded", (e) => {
 
     const mensajeServidor = document.getElementById("mensajeServidor");
 
+    // Validación en tiempo real (js/validacion.js): al salir del campo y,
+    // desde entonces, en cada tecla. El error desaparece en cuanto se corrige.
     const nombre = document.getElementById("nombre");
-    nombre.addEventListener("blur", validarNombre);
+    Validacion.enVivo(nombre, validarNombre, errorNombre);
 
     const clase = document.getElementById("clase");
-    clase.addEventListener("blur", validarClase);
+    Validacion.enVivo(clase, validarClase, errorClase);
 
     const nivel = document.getElementById("nivel");
-    nivel.addEventListener("blur", validarNivel);
+    Validacion.enVivo(nivel, validarNivel, errorNivel);
 
     const trasfondo = document.getElementById("trasfondo");
-    trasfondo.addEventListener("blur", validarTrasfondo);
+    Validacion.enVivo(trasfondo, validarTrasfondo, errorTrasfondo);
 
     const imagen = document.getElementById("imagen");
-    imagen.addEventListener("change", validarImagen);
+    Validacion.enVivo(imagen, validarImagen, errorImagen);
+
+    const campana = document.getElementById("campana");
+
+    Validacion.enVivo(document.getElementById("sk-n"), validarNuevaHabilidad, errorHabilidad);
+    Validacion.enVivo(document.getElementById("sk-b"), validarNuevaHabilidad, errorHabilidad);
+
+    // Contadores −/+ e inventario: se revalida después de que el contador cambie
+    document.querySelector("main form").addEventListener("click", (e) => {
+        if (!e.target.closest(".counter button, [data-del], #inv-add")) return;
+        setTimeout(() => {
+            validarCaracteristicas();
+            validarNiveles();
+            validarInventario();
+        }, 0);
+    });
 
     // Al pulsar "Añadir" con la habilidad vacía o mal sale el mensaje y no se añade
     // (el "true" hace que esto se ejecute antes que el script que ya tiene el HTML)
@@ -49,59 +66,52 @@ document.addEventListener("DOMContentLoaded", (e) => {
             nombreok, claseok, nivelok, trasfondook, caracteristicasok, nivelesok, inventariook, imagenok
         });
 
-        if (nombreok && claseok && nivelok && trasfondook && caracteristicasok && nivelesok && inventariook && imagenok) {
-            window.location.href = "../html/mis-personajes.html";
-        }else{
+        if (!(nombreok && claseok && nivelok && trasfondook && caracteristicasok && nivelesok && inventariook && imagenok)) {
             mensajeServidor.innerText = "Revisa los campos marcados en rojo";
+            document.querySelector('[aria-invalid="true"]')?.focus();
+            return;
         }
 
-        
+        // Mismos nombres que las columnas de la base de datos
+        const datosJSON = {
+            nombre: nombre.value.replace(/\s+/g, " ").trim(),
+            clase_oficio: clase.value.replace(/\s+/g, " ").trim(),
+            nivel: Number(nivel.value),
+            campana_id: Number(campana.value) || null,
+            trasfondo: trasfondo.value.trim(),
+            caracteristicas: leerCaracteristicas(),
+            vida_max: leerNivel("Vida máxima"),
+            resistencia_max: leerNivel("Resistencia máxima"),
+            habilidades: leerHabilidades(),
+            inventario: leerInventario(),
+            imagen: imagen.files[0] ? imagen.files[0].name : null,
+        };
 
-        /* if (nombreok && claseok && nivelok && trasfondook && caracteristicasok && nivelesok && inventariook && imagenok) {
-            const datosJSON = {
-                nombre: nombre.value.replace(/\s+/g, " ").trim(),
-                clase_oficio: clase.value.replace(/\s+/g, " ").trim(),
-                nivel: Number(nivel.value),
-                campana: document.getElementById("campana").value,
-                trasfondo: trasfondo.value.trim(),
-                caracteristicas: leerCaracteristicas(),
-                vida_max: leerNivel("Vida máxima"),
-                resistencia_max: leerNivel("Resistencia máxima"),
-                habilidades: leerHabilidades(),
-                inventario: leerInventario(),
-            };
+        // Sprint 1: se muestra el JSON que se enviará al servidor
+        alert(JSON.stringify(datosJSON, null, 2));
+        mensajeServidor.innerText = "";
 
-            try {
-                console.log(datosJSON);
-                const respuesta = await fetch("../../backend/api/personajes.php", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(datosJSON),
-                });
-                console.log("Fetch enviado");
+        try {
+            const respuesta = await fetch("../../backend/api/personajes.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(datosJSON),
+            });
+            const resultado = await respuesta.json();
 
-                const resultado = await respuesta.json();
-                console.log(resultado);
-                const datos = resultado.datos;
-
-                if (resultado.ok) {
-                    mensajeServidor.innerText = "";
-                    window.location.href = "../html/ficha-personaje.html?id=" + datos.id;
-                } else if (respuesta.status === 401) {
-                    // Sin sesión: al login
-                    window.location.href = "../html/iniciar-sesion.html";
-                } else {
-                    // El servidor manda el motivo y, si hay, la lista de errores
-                    mensajeServidor.innerText = [resultado.mensaje, ...resultado.errores].join("\n");
-                }
-            } catch (error) {
-                mensajeServidor.innerText = "Error de conexión con el servidor";
+            if (resultado.ok) {
+                window.location.href = "../html/mis-personajes.html";
+            } else if (respuesta.status === 401) {
+                // Sin sesión: al login
+                window.location.href = "../html/iniciar-sesion.html";
+            } else {
+                // El servidor manda el motivo y, si hay, la lista de errores
+                mensajeServidor.innerText = [resultado.mensaje, ...(resultado.errores || [])].join("\n");
             }
-        } else {
-            mensajeServidor.innerText = "Revisa los campos marcados en rojo";
-        } */
+        } catch (error) {
+            // Sin servidor (por ejemplo, abriendo el HTML suelto) se sigue como en el prototipo
+            window.location.href = "../html/mis-personajes.html";
+        }
     });
 });
 
@@ -111,16 +121,12 @@ const validarNombre = () => {
     let nombreCorrecto = false;
     if (valor === "") {
         errorNombre.innerText = "El nombre es obligatorio";
-        errorNombre.style.border = "2px solid var(--error)";
     } else if (valor.length < 2) {
         errorNombre.innerText = "El nombre tiene que tener al menos 2 caracteres";
-        errorNombre.style.border = "2px solid var(--error)";
     } else if (valor.length > 80) {
         errorNombre.innerText = "El nombre no puede tener más de 80 caracteres";
-        errorNombre.style.border = "2px solid var(--error)";
     } else {
         errorNombre.innerText = "";
-        errorNombre.style.border = "";
         nombreCorrecto = true;
     }
     return nombreCorrecto;
@@ -131,13 +137,10 @@ function validarClase() {
     let claseCorrecta = false;
     if (valor === "") {
         errorClase.innerText = "La clase u oficio es obligatoria";
-        errorClase.style.border = "2px solid var(--error)";
     } else if (valor.length > 60) {
         errorClase.innerText = "La clase u oficio no puede tener más de 60 caracteres";
-        errorClase.style.border = "2px solid var(--error)";
     } else {
         errorClase.innerText = "";
-        errorClase.style.border = "";
         claseCorrecta = true;
     }
     return claseCorrecta;
@@ -148,13 +151,10 @@ function validarNivel() {
     let nivelCorrecto = false;
     if (valor === "") {
         errorNivel.innerText = "El nivel es obligatorio";
-        errorNivel.style.border = "2px solid var(--error)";
     } else if (!/^\d+$/.test(valor) || Number(valor) < 1 || Number(valor) > 20) {
         errorNivel.innerText = "El nivel tiene que ser un número entre 1 y 20";
-        errorNivel.style.border = "2px solid var(--error)";
     } else {
         errorNivel.innerText = "";
-        errorNivel.style.border = "";
         nivelCorrecto = true;
     }
     return nivelCorrecto;
@@ -165,13 +165,10 @@ function validarTrasfondo() {
     let trasfondoCorrecto = false;
     if (valor === "") {
         errorTrasfondo.innerText = "El trasfondo es obligatorio";
-        errorTrasfondo.style.border = "2px solid var(--error)";
     } else if (valor.length > 2000) {
         errorTrasfondo.innerText = "El trasfondo no puede tener más de 2000 caracteres";
-        errorTrasfondo.style.border = "2px solid var(--error)";
     } else {
         errorTrasfondo.innerText = "";
-        errorTrasfondo.style.border = "";
         trasfondoCorrecto = true;
     }
     return trasfondoCorrecto;
@@ -182,13 +179,11 @@ function validarCaracteristicas() {
     leerCaracteristicas().forEach((c) => {
         if (caracteristicasCorrectas && (c.valor_base < 1 || c.valor_base > 20)) {
             errorCaracteristicas.innerText = c.nombre + " tiene que estar entre 1 y 20";
-            errorCaracteristicas.style.border = "2px solid var(--error)";
             caracteristicasCorrectas = false;
         }
     });
     if (caracteristicasCorrectas) {
         errorCaracteristicas.innerText = "";
-        errorCaracteristicas.style.border = "";
     }
     return caracteristicasCorrectas;
 }
@@ -197,13 +192,10 @@ function validarNiveles() {
     let nivelesCorrectos = false;
     if (leerNivel("Vida máxima") < 1) {
         errorNiveles.innerText = "La vida máxima tiene que ser al menos 1";
-        errorNiveles.style.border = "2px solid var(--error)";
     } else if (leerNivel("Vida máxima") > 999 || leerNivel("Resistencia máxima") > 999) {
         errorNiveles.innerText = "La vida y la resistencia no pueden pasar de 999";
-        errorNiveles.style.border = "2px solid var(--error)";
     } else {
         errorNiveles.innerText = "";
-        errorNiveles.style.border = "";
         nivelesCorrectos = true;
     }
     return nivelesCorrectos;
@@ -215,16 +207,12 @@ function validarNuevaHabilidad() {
     let habilidadCorrecta = false;
     if (valor === "") {
         errorHabilidad.innerText = "El nombre de la habilidad es obligatorio";
-        errorHabilidad.style.border = "2px solid var(--error)";
     } else if (valor.length > 60) {
         errorHabilidad.innerText = "La habilidad no puede tener más de 60 caracteres";
-        errorHabilidad.style.border = "2px solid var(--error)";
     } else if (!/^[+-]?\d{1,2}$/.test(bonificador)) {
         errorHabilidad.innerText = "El bonificador tiene que ser un número, por ejemplo +2";
-        errorHabilidad.style.border = "2px solid var(--error)";
     } else {
         errorHabilidad.innerText = "";
-        errorHabilidad.style.border = "";
         habilidadCorrecta = true;
     }
     return habilidadCorrecta;
@@ -235,13 +223,11 @@ function validarInventario() {
     leerInventario().forEach((o) => {
         if (inventarioCorrecto && o.cantidad < 1) {
             errorInventario.innerText = "La cantidad de " + o.nombre + " tiene que ser al menos 1 (si no, quítalo)";
-            errorInventario.style.border = "2px solid var(--error)";
             inventarioCorrecto = false;
         }
     });
     if (inventarioCorrecto) {
         errorInventario.innerText = "";
-        errorInventario.style.border = "";
     }
     return inventarioCorrecto;
 }
@@ -251,14 +237,11 @@ function validarImagen() {
     let imagenCorrecta = false;
     if (archivo && !["image/jpeg", "image/png"].includes(archivo.type)) {
         errorImagen.innerText = "La imagen tiene que ser JPG o PNG";
-        errorImagen.style.border = "2px solid var(--error)";
     } else if (archivo && archivo.size > 2 * 1024 * 1024) {
         errorImagen.innerText = "La imagen no puede pesar más de 2 MB";
-        errorImagen.style.border = "2px solid var(--error)";
     } else {
         // La imagen es opcional
         errorImagen.innerText = "";
-        errorImagen.style.border = "";
         imagenCorrecta = true;
     }
     return imagenCorrecta;

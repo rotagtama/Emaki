@@ -1,4 +1,11 @@
 <?php
+/**
+ * backend/api/personajes.php
+ * --------------------------------------------------------------
+ * POST: crea un personaje del usuario con sesión abierta.
+ * La campaña es opcional y se recibe por id (campana_id); el usuario
+ * tiene que ser su GM o estar dentro como jugador o co-GM.
+ */
 
 require_once __DIR__ . '/../helpers/respuestas.php';
 require_once __DIR__ . '/../helpers/sesiones.php';
@@ -12,7 +19,7 @@ $datos     = leer_datos();
 $nombre    = trim(preg_replace('/\s+/u', ' ', campo_texto($datos, 'nombre')));
 $clase     = trim(preg_replace('/\s+/u', ' ', campo_texto($datos, 'clase_oficio')));
 $nivel     = campo_texto($datos, 'nivel');
-$campana   = trim(campo_texto($datos, 'campana'));
+$campana   = trim(campo_texto($datos, 'campana_id'));
 $trasfondo = trim(campo_texto($datos, 'trasfondo'));
 $vidaMax   = campo_texto($datos, 'vida_max');
 $resistMax = campo_texto($datos, 'resistencia_max');
@@ -97,30 +104,23 @@ foreach ($inventario as $o) {
     }
 }
 
+if ($campana !== '' && !entero_entre($campana, 1, PHP_INT_MAX >> 1)) {
+    $errores[] = 'La campaña elegida no es válida';
+}
+
 if ($errores) {
     responder_error('Revisa los datos del formulario', 422, array_values(array_unique($errores)));
 }
 
 $pdo = obtener_conexion();
 
-// ---- Campaña: tiene que ser tuya (GM) o estar dentro como jugador ----
+// ---- Campaña: tiene que ser tuya (GM) o estar dentro como jugador o co-GM ----
 $idCampana = null;
 if ($campana !== '') {
-    $consulta = $pdo->prepare(
-        'SELECT c.id
-           FROM campanas c
-      LEFT JOIN miembros_campana m
-             ON m.campana_id = c.id AND m.usuario_id = ? AND m.estado = \'activo\'
-          WHERE c.titulo = ? AND (c.gm_id = ? OR m.usuario_id IS NOT NULL)
-          LIMIT 1'
-    );
-    $consulta->execute([$idUsuario, $campana, $idUsuario]);
-    $idCampana = $consulta->fetchColumn();
-
-    if ($idCampana === false) {
+    $idCampana = (int) $campana;
+    if (rol_en_campana($pdo, $idUsuario, $idCampana) === null) {
         responder_error('Revisa los datos del formulario', 422, ['La campaña no existe o no perteneces a ella']);
     }
-    $idCampana = (int) $idCampana;
 
     // Solo un personaje por campaña (uq_personaje_campana)
     $consulta = $pdo->prepare('SELECT 1 FROM personajes WHERE campana_id = ? AND usuario_id = ?');

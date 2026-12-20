@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mis partidas · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/validacion.js"></script>
 </head>
 <body class="pg-mis-partidas m-raiz">
 <div class="app">
@@ -37,14 +38,14 @@
       </div>
     </header>
 
-    <form class="banner-dark" action="campana.html" aria-label="Unirse a una campaña">
+    <form class="banner-dark" action="campana.html" aria-label="Unirse a una campaña" data-validar novalidate>
       <div class="col g4 grow">
         <h2 class="h2" style="color:var(--sakura)">¿Te han invitado a una mesa?</h2>
         <p class="md">Escribe el código que te ha pasado tu GM y entra en la campaña.</p>
       </div>
       <label class="fx field" style="width:280px">
         <span class="label">Código de la mesa</span>
-        <input class="input" style="color:var(--sumi)" name="codigo" value="KOYA-4821">
+        <input class="input" style="color:var(--sumi)" name="codigo_mesa" value="KOYA-4821" required pattern="[A-Za-z]{3,8}-[0-9]{4}" autocomplete="off" data-msg-required="Escribe el código que te ha pasado tu GM" data-msg-pattern="El código tiene este formato: KOYA-4821">
       </label>
       <button class="btn btn-sakura" type="submit">Unirme</button>
     </form>

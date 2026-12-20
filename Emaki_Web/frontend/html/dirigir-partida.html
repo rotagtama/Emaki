@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dirigir partida · Partida 4 · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/validacion.js"></script>
 </head>
 <body class="pg-dirigir-partida m-interior m-sin-pie m-direccion">
 <div class="app">
@@ -53,8 +54,9 @@
       </section>
       <section class="card" style="flex:1 1 0; min-width:280px; gap:8px">
         <h2 class="h2">Registrar</h2>
-        <form class="row g8" style="align-items:flex-end" id="anotar">
-          <label class="field grow"><span class="label">¿Qué acaba de pasar?</span><input class="input" name="m" placeholder="Anota un momento…"></label>
+        <form class="row g8" style="align-items:flex-end" id="anotar" data-validar novalidate>
+          <input type="hidden" name="partida_id" value="4" data-numero>
+          <label class="field grow"><span class="label">¿Qué acaba de pasar?</span><input class="input" name="m" placeholder="Anota un momento…" required maxlength="280" data-msg-required="Escribe qué ha pasado antes de anotarlo"></label>
           <button class="btn btn-secondary" type="submit">Anotar</button>
         </form>
         <div class="col" id="momentos">

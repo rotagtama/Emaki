@@ -6,6 +6,7 @@
   <title>Crear personaje · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
 
+  <script src="../js/validacion.js"></script>
   <script src="../js/formularioPersonaje.js"></script>
 
 </head>
@@ -41,7 +42,7 @@
       </div>
     </header>
 
-    <form class="row start g24 w-full" action="ficha-personaje.html">
+    <form class="row start g24 w-full" action="ficha-personaje.html" novalidate>
       <div class="col g24 grow">
         <section class="card" style="padding:28px; gap:16px; border-radius:16px">
           <h2 class="sec-h"><span class="n">一</span><span class="h2">Identidad</span></h2>
@@ -49,7 +50,7 @@
 
           <label class="field" style="gap:6px"><span class="label">Nombre</span><input class="input" placeholder="Ej.: Aiko, la errante" id="nombre"><span id="errorNombre" style="color: var(--error);"></span></label>
           <div class="row start g16"><label class="field grow" style="gap:6px"><span class="label">Clase u oficio</span><input class="input" placeholder="Ej.: Exploradora" id="clase"><span id="errorClase" style="color: var(--error);"></span></label><label class="field" style="gap:6px; width:120px"><span class="label">Nivel</span><input class="input" type="number" min="1" max="20" value="1" id="nivel"><span id="errorNivel" style="color: var(--error);"></span></label></div>
-          <label class="field" style="gap:6px"><span class="label">Campaña (opcional)</span><select class="select input" id="campana"><option>Las Cenizas de Kōya</option><option>Bosque Hueco</option><option>La Costa de Sal</option><option value="">Sin campaña</option></select><span id="errorCampana" style="color: var(--error);"></span><span class="hint">Puedes crearla sin campaña y unirla más tarde.</span></label>
+          <label class="field" style="gap:6px"><span class="label">Campaña (opcional)</span><select class="select input" id="campana"><option value="1">Las Cenizas de Kōya</option><option value="2">Bosque Hueco</option><option value="3">La Costa de Sal</option><option value="">Sin campaña</option></select><span id="errorCampana" style="color: var(--error);"></span><span class="hint">Puedes crearla sin campaña y unirla más tarde.</span></label>
           <label class="field" style="gap:6px"><span class="label">Trasfondo</span><textarea class="textarea" style="min-height:88px" placeholder="Ej.: Creció en un monasterio de montaña y busca a su maestro desaparecido." id="trasfondo"></textarea><span id="errorTrasfondo" style="color: var(--error);"></span></label>
 
         </section>

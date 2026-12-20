@@ -130,3 +130,58 @@ function exigir_sesion(): int
     }
     return $id;
 }
+
+/* ------------------------------------------------------------------
+ * Roles por campaña
+ * ------------------------------------------------------------------
+ * En Emaki el rol no es de la cuenta sino de cada campaña: la misma
+ * persona puede dirigir una campaña (GM) y jugar en otras. Por eso el
+ * login no devuelve un rol ni redirige según él; cada endpoint que
+ * toca una campaña comprueba aquí qué papel tiene el usuario en ella.
+ */
+
+/**
+ * Papel del usuario en una campaña: 'gm', 'co_gm', 'jugador' o null
+ * si no pertenece a ella (o la campaña no existe o está borrada).
+ */
+function rol_en_campana(PDO $pdo, int $idUsuario, int $idCampana): ?string
+{
+    $consulta = $pdo->prepare(
+        'SELECT CASE WHEN c.gm_id = :usuario_gm THEN \'gm\' ELSE m.rol END AS rol
+           FROM campanas c
+      LEFT JOIN miembros_campana m
+             ON m.campana_id = c.id AND m.usuario_id = :usuario_miembro AND m.estado = \'activo\'
+          WHERE c.id = :campana AND c.eliminada_en IS NULL'
+    );
+    $consulta->execute(['usuario_gm' => $idUsuario, 'usuario_miembro' => $idUsuario, 'campana' => $idCampana]);
+    $rol = $consulta->fetchColumn();
+    return $rol === false || $rol === null ? null : (string) $rol;
+}
+
+/**
+ * Para endpoints de jugadores: corta con 403 si el usuario no está en la campaña.
+ * Devuelve su papel ('gm', 'co_gm' o 'jugador').
+ *     $rol = exigir_miembro($pdo, $idUsuario, $idCampana);
+ */
+function exigir_miembro(PDO $pdo, int $idUsuario, int $idCampana): string
+{
+    $rol = rol_en_campana($pdo, $idUsuario, $idCampana);
+    if ($rol === null) {
+        responder_error('No perteneces a esta campaña', 403);
+    }
+    return $rol;
+}
+
+/**
+ * Para acciones de dirección (editar campaña, crear partidas, expulsar…):
+ * solo el GM o un co-GM activo. Si no, 403.
+ *     exigir_gm($pdo, $idUsuario, $idCampana);
+ */
+function exigir_gm(PDO $pdo, int $idUsuario, int $idCampana): string
+{
+    $rol = exigir_miembro($pdo, $idUsuario, $idCampana);
+    if ($rol !== 'gm' && $rol !== 'co_gm') {
+        responder_error('Solo quien dirige la campaña puede hacer esto', 403);
+    }
+    return $rol;
+}

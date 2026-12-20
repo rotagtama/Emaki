@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Iniciar sesión · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/validacion.js"></script>
   <script src="../js/formularioLogin.js"></script>
 </head>
 <body class="pg-iniciar-sesion">
@@ -23,26 +24,26 @@
     </aside>
 
     <main class="auth-form">
-      <form action="inicio.html" method="get">
+      <form action="inicio.html" method="post" id="formLogin" novalidate>
         <h1 class="h1-lg">Bienvenido de nuevo</h1>
         <p class="lead">Entra para seguir donde lo dejaste.</p>
         <div style="height:4px"></div>
         <label class="field">
           <span class="label">Correo electrónico</span>
-          <input class="input" type="email" name="email" placeholder="nombre@correo.com" autocomplete="email" id="correo">
-          <span id="errorCorreo" style="color: var(--error);"></span>
+          <input class="input" type="email" name="email" placeholder="nombre@correo.com" autocomplete="email" id="correo" required>
+          <span id="errorCorreo" class="error-campo"></span>
         </label>
         <label class="field">
           <span class="label">Contraseña</span>
-          <input class="input" type="password" name="password" placeholder="••••••••" autocomplete="current-password" id="contra">
-          <span id="errorContra" style="color: var(--error);"></span>
+          <input class="input" type="password" name="password" placeholder="••••••••" autocomplete="current-password" id="contra" required minlength="8">
+          <span id="errorContra" class="error-campo"></span>
         </label>
         <div class="row between">
           <label class="check"><input type="checkbox" checked> Recordarme</label>
           <a class="link link-row" href="recuperar-contrasena.html">¿Olvidaste tu contraseña?</a>
         </div>
         <button class="btn btn-primary btn-lg btn-block" type="submit" id="enviar">Entrar</button>
-        <span id="mensajeServidor" style="color: var(--error);"></span>
+        <span id="mensajeServidor" class="resumen-errores" role="alert"></span>
         <div class="divider-text">o continúa con</div>
         <div class="row g16">
           <a class="btn btn-secondary grow" href="inicio.html">Google</a>

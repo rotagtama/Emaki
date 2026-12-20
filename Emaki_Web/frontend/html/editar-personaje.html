@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Editar personaje · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/validacion.js"></script>
   <script src="../js/editar-personaje.js"></script>
 </head>
 <body class="pg-editar-personaje m-interior m-sin-pie">
@@ -39,7 +40,7 @@
       </div>
     </header>
 
-    <form class="row start g32" action="mis-personajes.html">
+    <form class="row start g32" action="mis-personajes.html" novalidate>
       <aside class="fx card" style="width:320px; flex-shrink:0; gap:12px">
         <div class="portrait" style="width:100%; height:240px; background:var(--ai-tinte)">Retrato del personaje</div>
         <label class="btn btn-secondary btn-block">Cambiar retrato<input type="file" accept="image/png,image/jpeg" hidden></label>
@@ -63,9 +64,9 @@
             <label class="field grow"><span class="label">Clase o arquetipo</span><input id="clase" class="input" value="Exploradora"><small id="errorClase" class="error-campo" aria-live="polite" style="color: var(--error);"></small></label>
           </div>
           <div class="row start g16">
-            <label class="field grow"><span class="label">Nivel</span><input id="nivel" class="input" type="number" min="1" value="4"><small id="errorNivel" class="error-campo" aria-live="polite" style="color: var(--error);"></small></label>
+            <label class="field grow"><span class="label">Nivel</span><input id="nivel" class="input" type="number" min="1" max="20" value="4"><small id="errorNivel" class="error-campo" aria-live="polite" style="color: var(--error);"></small></label>
             <label class="field grow"><span class="label">Campaña</span>
-              <select class="select"><option>Las Cenizas de Kōya</option><option>La Costa de Sal</option><option>El Valle Dormido</option></select>
+              <select class="select"><option value="1">Las Cenizas de Kōya</option><option value="3">La Costa de Sal</option></select>
               <small id="errorCampana" class="error-campo" aria-live="polite" style="color: var(--error);"></small>
             </label>
           </div>
@@ -149,6 +150,5 @@
     });
   });
 </script>
-<script src="../js/editar-personaje.js" defer></script>
 </body>
 </html>

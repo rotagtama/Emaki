@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Borrar personaje · Nieve · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/validacion.js"></script>
 </head>
 <body class="pg-borrar-personaje m-raiz">
 <div class="app">
@@ -176,8 +177,10 @@
     <div class="row g14"><span class="alert-ico" aria-hidden="true" style="width:48px; height:48px; border-radius:24px; background:var(--sakura-tinte)"><img src="../img/iconos/icono-papelera-error-22.svg" width="22" height="22" alt=""></span><h2 class="h2 grow" id="modal-t">¿Borrar a Nieve?</h2></div>
     <p class="muted" style="font-size:15px">Se borrarán su ficha, su inventario y sus notas de campaña. Esta acción no se puede deshacer.</p>
     <p class="info" style="background:var(--washi); color:var(--sumi-suave)"><img src="../img/iconos/icono-info-gris-18.svg" width="18" height="18" alt="">Nieve está retirada y no juega en ninguna campaña activa. Si un personaje está en una campaña en marcha, primero hay que retirarlo.</p>
-    <form class="col g16" action="mis-personajes.html" id="f-borrar">
-      <label class="check"><input type="checkbox" id="pdf" checked> Descargar antes su ficha en PDF</label>
+    <form class="col g16" action="mis-personajes.html" id="f-borrar" data-validar novalidate>
+          <input type="hidden" name="personaje" value="Nieve">
+          <input type="hidden" name="accion" value="borrar">
+      <label class="check"><input type="checkbox" id="pdf" name="descargar_pdf" checked> Descargar antes su ficha en PDF</label>
       <div class="row end g12">
         <a class="btn btn-secondary btn-r10" href="mis-personajes.html">Cancelar</a>
         <button class="btn btn-danger btn-r10" type="submit"><img src="../img/iconos/icono-papelera-blanco-18.svg" width="18" height="18" alt="">Borrar personaje</button>

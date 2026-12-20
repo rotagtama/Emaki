@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Buscador global · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/validacion.js"></script>
 </head>
 <body class="pg-buscador m-interior">
 <div class="app">
@@ -38,10 +39,10 @@
       </div>
     </header>
 
-    <form class="row g16" style="align-items:flex-end" role="search">
+    <form class="row g16" style="align-items:flex-end" role="search" data-validar novalidate>
       <label class="field grow">
         <span class="label">¿Qué buscas?</span>
-        <input class="input" type="search" name="q" value="monje">
+        <input class="input" type="search" name="q" value="monje" required minlength="2" maxlength="80" data-msg-required="Escribe qué quieres buscar">
       </label>
       <button class="btn btn-primary" type="submit">Buscar</button>
     </form>

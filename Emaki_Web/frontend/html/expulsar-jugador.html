@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Expulsar jugador · Bosque Hueco · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/validacion.js"></script>
 </head>
 <body class="pg-expulsar-jugador m-interior">
 <div class="app">
@@ -129,10 +130,12 @@
       <li>・Sus entradas del diario se mantienen.</li>
       <li>・La campaña desaparecerá de su lista. Puedes volver a invitarle cuando quieras.</li>
     </ul>
-    <form class="col g16" action="grupo-visibilidad.html">
+    <form class="col g16" action="grupo-visibilidad.html" data-validar novalidate>
+          <input type="hidden" name="campana_id" value="2" data-numero>
+          <input type="hidden" name="usuario_id" value="4" data-numero>
       <label class="field"><span class="label">Motivo · obligatorio (Héctor lo recibirá en sus avisos)</span>
-        <textarea class="textarea" style="height:72px" required placeholder="Ej.: La campaña cambia de horario y no podrás asistir."></textarea></label>
-      <label class="check"><input type="checkbox" checked> Avisar a Héctor por correo</label>
+        <textarea class="textarea" name="motivo" style="height:72px" required minlength="10" maxlength="300" placeholder="Ej.: La campaña cambia de horario y no podrás asistir." data-msg-required="Explica a Héctor por qué sale de la campaña"></textarea></label>
+      <label class="check"><input type="checkbox" name="avisar_correo" checked> Avisar a Héctor por correo</label>
       <div class="row end g12">
         <a class="btn btn-plain" href="grupo-visibilidad.html">Cancelar</a>
         <button class="btn btn-danger" type="submit">Expulsar jugador</button>

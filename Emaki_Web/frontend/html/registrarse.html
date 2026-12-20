@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Registrarse · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/validacion.js"></script>
 </head>
 <body class="pg-registrarse">
   <div class="auth">
@@ -22,24 +23,25 @@
     </aside>
 
     <main class="auth-form">
-      <form action="inicio.html" method="get">
+      <form action="inicio.html" method="post" data-validar novalidate>
         <h1 class="h1-lg">Crea tu cuenta</h1>
         <p class="lead">Un minuto y tendrás tu primer rollo listo.</p>
         <div style="height:4px"></div>
         <label class="field">
           <span class="label">Nombre visible</span>
-          <input class="input" type="text" name="nombre" placeholder="Cómo te verá tu mesa" autocomplete="nickname">
+          <input class="input" type="text" name="nombre_visible" placeholder="Cómo te verá tu mesa" autocomplete="nickname" required minlength="2" maxlength="40" data-msg-required="Escribe cómo quieres que te vea tu mesa">
         </label>
         <label class="field">
           <span class="label">Correo electrónico</span>
-          <input class="input" type="email" name="email" placeholder="nombre@correo.com" autocomplete="email">
+          <input class="input" type="email" name="correo" placeholder="nombre@correo.com" autocomplete="email" required maxlength="120" data-msg-required="Escribe tu correo electrónico">
         </label>
         <label class="field">
           <span class="label">Contraseña</span>
-          <input class="input" type="password" name="password" placeholder="Mínimo 8 caracteres" minlength="8" autocomplete="new-password">
+          <input class="input" type="password" name="contra" id="r-contra" placeholder="Mínimo 8 caracteres" minlength="8" autocomplete="new-password" required data-letra-y-numero data-msg-required="Elige una contraseña">
           <span class="hint">Usa al menos 8 caracteres, con una letra y un número.</span>
+          <span class="error-campo" aria-live="polite"></span>
         </label>
-        <label class="check"><input type="checkbox" required> Acepto los términos y la política de privacidad</label>
+        <label class="check"><input type="checkbox" name="acepta_terminos" required data-msg-required="Para crear la cuenta tienes que aceptar los términos"> Acepto los términos y la política de privacidad</label>
         <button class="btn btn-primary btn-lg btn-block" type="submit">Crear cuenta</button>
         <p class="notice">Te enviaremos un correo para confirmar tu cuenta.</p>
         <p class="row g8">¿Ya tienes cuenta? <a class="link link-row" href="iniciar-sesion.html">Iniciar sesión</a></p>

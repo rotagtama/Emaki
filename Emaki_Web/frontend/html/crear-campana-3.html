@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crear campaña · paso 3 de 3 · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/validacion.js"></script>
 </head>
 <body class="pg-crear-campana-3 m-interior m-sin-pie">
 <div class="app">
@@ -45,9 +46,9 @@
 
     <nav class="wiz" aria-label="Pasos"><a class="st done" href="crear-campana.html"><span class="n"><img src="../img/iconos/icono-check-blanco-16.svg" width="16" height="16" alt="Hecho"></span>Nombre</a><i class="done"></i><a class="st done" href="crear-campana-2.html"><span class="n"><img src="../img/iconos/icono-check-blanco-16.svg" width="16" height="16" alt="Hecho"></span>Ambientación</a><i class="done"></i><span class="st" aria-current="step"><span class="n">3</span>Sistema y jugadores</span></nav>
     <div class="row start g24 w-full">
-      <form class="card grow" style="padding:32px; gap:20px; border-radius:16px" action="gestionar-campana.html">
+      <form class="card grow" style="padding:32px; gap:20px; border-radius:16px" action="gestionar-campana.html" novalidate>
         <h2 class="serif" style="font-size:24px; line-height:1.25">Sistema de juego y jugadores</h2>
-        <fieldset class="field" style="border:0; padding:0; margin:0"><legend class="label" style="margin-bottom:8px">Sistema de juego</legend><div class="opts"><label class="opt"><input type="radio" name="sis" value="Ryuutama" checked><span class="grow"><b>Ryuutama</b><small>Viajes y estaciones; ideal para campañas largas.</small></span></label><label class="opt"><input type="radio" name="sis" value="La Leyenda de los Cinco Anillos"><span class="grow"><b>La Leyenda de los Cinco Anillos</b><small>Honor, clanes y duelos.</small></span></label><label class="opt"><input type="radio" name="sis" value="D&amp;D 5e"><span class="grow"><b>D&amp;D 5e</b><small>Fantasía clásica adaptable.</small></span></label><label class="opt"><input type="radio" name="sis" value="Otro o propio"><span class="grow"><b>Otro o propio</b><small>Escribe el nombre de tu sistema.</small></span></label></div></fieldset>
+        <fieldset class="field" style="border:0; padding:0; margin:0"><legend class="label" style="margin-bottom:8px">Sistema de juego</legend><div class="opts"><label class="opt"><input type="radio" name="sis" value="Ryuutama" checked required><span class="grow"><b>Ryuutama</b><small>Viajes y estaciones; ideal para campañas largas.</small></span></label><label class="opt"><input type="radio" name="sis" value="La Leyenda de los Cinco Anillos"><span class="grow"><b>La Leyenda de los Cinco Anillos</b><small>Honor, clanes y duelos.</small></span></label><label class="opt"><input type="radio" name="sis" value="D&amp;D 5e"><span class="grow"><b>D&amp;D 5e</b><small>Fantasía clásica adaptable.</small></span></label><label class="opt"><input type="radio" name="sis" value="Otro o propio"><span class="grow"><b>Otro o propio</b><small>Escribe el nombre de tu sistema.</small></span></label></div></fieldset>
         <hr class="sep">
         <div class="row between"><div class="col g2"><span class="label" id="plazas-t">Plazas de jugador</span><span class="hint">Sin contarte a ti como GM.</span></div>
           <div class="counter" role="group" aria-labelledby="plazas-t"><button type="button" id="menos" aria-label="Una plaza menos">−</button><output id="plazas" aria-live="polite">5</output><button type="button" id="mas" aria-label="Una plaza más">+</button></div></div>
@@ -98,6 +99,15 @@
     s.innerHTML = `<span class="avatar avatar-xs"></span><span></span><button type="button" aria-label="Quitar"><img src="../img/iconos/icono-cerrar-gris-14.svg" width="14" height="14" alt=""></button>`;
     s.children[0].textContent = n.slice(0, 2).toUpperCase(); s.children[1].textContent = n;
     inv.append(s); e.target.value = ""; refresh();
+  });
+</script>
+<script>
+  // Validación en vivo + JSON del paso 3 (plazas, invitados y frecuencia incluidos)
+  Validacion.formulario(document.querySelector("form.card"), {
+    datos: (f) => ({ ...Validacion.leerDatos(f),
+      plazas_jugador: Number(document.getElementById("plazas").textContent),
+      invitados: [...document.querySelectorAll("#invitados .inv")].map((i) => i.textContent.trim()),
+      frecuencia: document.querySelector('[aria-labelledby="frec-t"] [aria-checked="true"]')?.textContent.trim() ?? null }),
   });
 </script>
 </body>

@@ -40,20 +40,19 @@
             elError.style.color = "var(--error, #b91c1c)";
             padre.appendChild(elError);
         }
+        // aria-invalid y aria-describedby automáticos (js/validacion.js)
+        Validacion.vincular(campo, elError);
         return elError;
     }
 
     function marcarError(campo, mensaje) {
         const elError = obtenerContenedorError(campo);
         elError.innerText = mensaje;
-        campo.style.border = "2px solid var(--error, #b91c1c)";
-        if (mensajeServidor) mensajeServidor.innerText = mensaje;
     }
 
     function limpiarError(campo) {
         const elError = obtenerContenedorError(campo);
         elError.innerText = "";
-        campo.style.border = "";
     }
 
     // --- Validaciones individuales (devuelven true/false) ---
@@ -131,7 +130,6 @@
         return false;
     }
     if (actual > maxima) {
-        vidaMax.style.border = "2px solid var(--error, #b91c1c)";
         marcarError(vida, "Los PV actuales no pueden superar a los PV máximos");
         return false;
     }
@@ -176,16 +174,12 @@
         for (const qty of cantidades) {
             if (!qty.isConnected) continue; // Por si borraste la fila con "Quitar"
             const valor = Number(qty.value);
-            if (!Number.isInteger(valor) || valor < 0) {
-                qty.style.border = "2px solid var(--error, #b91c1c)";
-                todoOk = false;
-            } else {
-                qty.style.border = "";
-            }
+            const mal = qty.value.trim() === "" || !Number.isInteger(valor) || valor < 0 || valor > 999;
+            qty.setAttribute("aria-invalid", mal ? "true" : "false");
+            if (mal) todoOk = false;
         }
-        if (!todoOk && mensajeServidor) {
-            mensajeServidor.innerText = "Revisa las cantidades del inventario";
-        }
+        const elError = document.getElementById("errorInventario");
+        if (elError) elError.innerText = todoOk ? "" : "Las cantidades tienen que ser números enteros entre 0 y 999";
         return todoOk;
     }
 
@@ -199,16 +193,17 @@
         return true;
     }
 
-    // --- Eventos blur / change (igual que en formularioLogin.js) ---
-    nombre?.addEventListener("blur", validarNombre);
-    clase?.addEventListener("blur", validarClase);
-    nivel?.addEventListener("blur", validarNivel);
-    campana?.addEventListener("change", validarCampana);
-    vida?.addEventListener("blur", validarVidaYMax);
-    vidaMax?.addEventListener("blur", validarVidaYMax);
-    xp?.addEventListener("blur", validarXp);
-    retratoInput?.addEventListener("change", validarRetrato);
-    historia?.addEventListener("blur", validarHistoria);
+    // --- Validación en tiempo real: al salir del campo y, desde entonces, en cada tecla ---
+    Validacion.enVivo(nombre, validarNombre);
+    Validacion.enVivo(clase, validarClase);
+    Validacion.enVivo(nivel, validarNivel);
+    Validacion.enVivo(campana, validarCampana);
+    Validacion.enVivo(vida, validarVidaYMax);
+    Validacion.enVivo(vidaMax, validarVidaYMax);
+    Validacion.enVivo(xp, validarXp);
+    Validacion.enVivo(retratoInput, validarRetrato);
+    Validacion.enVivo(historia, validarHistoria);
+    cantidades.forEach((qty) => Validacion.enVivo(qty, validarInventario));
 
     // --- Envío del formulario ---
     form.addEventListener("submit", async (e) => {
@@ -228,35 +223,47 @@
         ];
 
         const todoOk = validaciones.every(Boolean);
-        if (!todoOk) return;
+        if (!todoOk) {
+            if (mensajeServidor) mensajeServidor.innerText = "Revisa los campos marcados en rojo";
+            form.querySelector('[aria-invalid="true"]')?.focus();
+            return;
+        }
 
         const estadoActivo = form.querySelector('[role="radio"][aria-checked="true"]')?.textContent.trim() || "Activo";
-        const atributos = Object.fromEntries(
-            Array.from(form.querySelectorAll("#atributos .attr")).map((attr) => [
-                attr.querySelector(".k").textContent.trim(),
-                Number(attr.querySelector(".v").value),
-            ])
-        );
+        const estados = { "Activo": "activo", "En pausa": "en_pausa", "Retirado": "retirado" };
 
+        // Mismos nombres que la base de datos y que crear personaje
         const datosJSON = {
-            nombre: nombre.value.trim(),
-            clase: clase.value.trim(),
+            personaje_id: Number(new URLSearchParams(location.search).get("id")) || 1,
+            nombre: nombre.value.replace(/\s+/g, " ").trim(),
+            clase_oficio: clase.value.replace(/\s+/g, " ").trim(),
             nivel: Number(nivel.value),
-            campana: campana.value,
-            estado: estadoActivo,
-            atributos,
-            vida: Number(vida.value),
-            vidaMax: Number(vidaMax.value),
-            xp: Number(xp.value),
-            historia: historia ? historia.value.trim() : "",
+            campana_id: Number(campana.value) || null,
+            estado: estados[estadoActivo] || "activo",
+            caracteristicas: Array.from(form.querySelectorAll("#atributos .attr")).map((attr) => ({
+                nombre: attr.querySelector(".k").textContent.trim(),
+                valor_base: Number(attr.querySelector(".v").value),
+            })),
+            vida_actual: Number(vida.value),
+            vida_max: Number(vidaMax.value),
+            experiencia: Number(xp.value),
+            inventario: cantidades.filter((q) => q.isConnected).map((q) => ({
+                nombre: q.getAttribute("aria-label").replace(/^Cantidad de /, ""),
+                cantidad: Number(q.value),
+            })),
+            trasfondo: historia ? historia.value.trim() : "",
+            retrato: retratoInput && retratoInput.files[0] ? retratoInput.files[0].name : null,
         };
+
+        // Sprint 1: se muestra el JSON que se enviará al servidor
+        alert(JSON.stringify(datosJSON, null, 2));
 
         //Quitar esto cuando haya conexión con la bbdd
         window.location.href = "mis-personajes.html";
 
         /* try {
-            const respuesta = await fetch("../../backend/api/editar_personaje.php", {
-                method: "POST",
+            const respuesta = await fetch("../../backend/api/personajes.php", {
+                method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(datosJSON),
             });

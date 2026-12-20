@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crear campaña · paso 1 de 3 · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/validacion.js"></script>
 </head>
 <body class="pg-crear-campana m-interior m-sin-pie">
 <div class="app">
@@ -45,13 +46,13 @@
 
     <nav class="wiz" aria-label="Pasos"><span class="st" aria-current="step"><span class="n">1</span>Nombre</span><i class=""></i><span class="st"><span class="n">2</span>Ambientación</span><i class=""></i><span class="st"><span class="n">3</span>Sistema y jugadores</span></nav>
     <div class="row start g24 w-full">
-      <form class="card grow" style="padding:32px; gap:20px; border-radius:16px" action="crear-campana-2.html">
+      <form class="card grow" style="padding:32px; gap:20px; border-radius:16px" action="crear-campana-2.html" data-validar novalidate>
         <h2 class="serif" style="font-size:24px; line-height:1.25">Ponle nombre a tu rollo</h2>
-        <label class="field" style="gap:6px"><span class="label">Título de la campaña</span><input class="input" id="f-titulo" value="Bosque Hueco" required><span class="hint">Así la verá tu mesa en su lista y en el calendario.</span></label>
-        <label class="field" style="gap:6px"><span class="label">Lema (opcional)</span><input class="input" value="Nadie cruza el bosque dos veces por el mismo camino."></label>
-        <fieldset class="field" style="border:0; padding:0; margin:0"><legend class="label" style="margin-bottom:8px">¿Cuánto durará?</legend><div class="opts c3"><label class="opt"><input type="radio" name="dur" value="Partida única"><span class="grow"><b>Partida única</b><small>One-shot: una sola noche.</small></span></label><label class="opt"><input type="radio" name="dur" value="Campaña corta"><span class="grow"><b>Campaña corta</b><small>De 2 a 6 partidas.</small></span></label><label class="opt"><input type="radio" name="dur" value="Campaña larga" checked><span class="grow"><b>Campaña larga</b><small>Meses o años, 1–2 partidas al mes.</small></span></label></div></fieldset>
-        <label class="field" style="gap:6px"><span class="label">Descripción corta</span><textarea class="textarea" id="f-desc" style="min-height:88px">Un bosque que cambia de sitio cada luna y los viajeros que intentan cruzarlo.</textarea></label>
-        <div class="field"><span class="label" id="portada-t">Portada (opcional)</span><label class="drop" aria-labelledby="portada-t"><img src="../img/iconos/icono-subir-archivo-gris-22.svg" width="22" height="22" alt=""><span id="portada-n">Arrastra una imagen o pulsa para subirla · JPG o PNG</span><input type="file" accept="image/jpeg,image/png" hidden id="f-portada"></label></div>
+        <label class="field" style="gap:6px"><span class="label">Título de la campaña</span><input class="input" id="f-titulo" name="titulo" value="Bosque Hueco" required minlength="3" maxlength="80" data-msg-required="Ponle un título a la campaña"><span class="hint">Así la verá tu mesa en su lista y en el calendario.</span></label>
+        <label class="field" style="gap:6px"><span class="label">Lema (opcional)</span><input class="input" name="lema" value="Nadie cruza el bosque dos veces por el mismo camino." maxlength="120"></label>
+        <fieldset class="field" style="border:0; padding:0; margin:0"><legend class="label" style="margin-bottom:8px">¿Cuánto durará?</legend><div class="opts c3"><label class="opt"><input type="radio" name="dur" value="Partida única" required><span class="grow"><b>Partida única</b><small>One-shot: una sola noche.</small></span></label><label class="opt"><input type="radio" name="dur" value="Campaña corta"><span class="grow"><b>Campaña corta</b><small>De 2 a 6 partidas.</small></span></label><label class="opt"><input type="radio" name="dur" value="Campaña larga" checked><span class="grow"><b>Campaña larga</b><small>Meses o años, 1–2 partidas al mes.</small></span></label></div></fieldset>
+        <label class="field" style="gap:6px"><span class="label">Descripción corta</span><textarea class="textarea" id="f-desc" name="descripcion" style="min-height:88px" required minlength="10" maxlength="300" data-msg-required="Cuenta en una o dos frases de qué va">Un bosque que cambia de sitio cada luna y los viajeros que intentan cruzarlo.</textarea></label>
+        <div class="field"><span class="label" id="portada-t">Portada (opcional)</span><label class="drop" aria-labelledby="portada-t"><img src="../img/iconos/icono-subir-archivo-gris-22.svg" width="22" height="22" alt=""><span id="portada-n">Arrastra una imagen o pulsa para subirla · JPG o PNG</span><input type="file" accept="image/jpeg,image/png" hidden id="f-portada" name="portada" data-tipos="image/jpeg,image/png" data-max-mb="2"></label></div>
         <hr class="sep">
         <div class="row g12"><a class="btn btn-plain granate" href="mesa-gm.html">Cancelar</a><span class="grow"></span><a class="granate sm medium" style="text-decoration:underline; min-height:44px; display:inline-flex; align-items:center" href="mesa-gm.html">Guardar borrador</a><button class="btn btn-primary btn-r10" type="submit">Continuar · Ambientación</button></div>
       </form>
