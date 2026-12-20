@@ -48,10 +48,10 @@
           <h2 class="sec-h"><span class="n">一</span><span class="h2">Identidad</span></h2>
 
 
-          <label class="field" style="gap:6px"><span class="label">Nombre</span><input class="input" placeholder="Ej.: Aiko, la errante" id="nombre"><span id="errorNombre" style="color: var(--error);"></span></label>
-          <div class="row start g16"><label class="field grow" style="gap:6px"><span class="label">Clase u oficio</span><input class="input" placeholder="Ej.: Exploradora" id="clase"><span id="errorClase" style="color: var(--error);"></span></label><label class="field" style="gap:6px; width:120px"><span class="label">Nivel</span><input class="input" type="number" min="1" max="20" value="1" id="nivel"><span id="errorNivel" style="color: var(--error);"></span></label></div>
-          <label class="field" style="gap:6px"><span class="label">Campaña (opcional)</span><select class="select input" id="campana"><option value="1">Las Cenizas de Kōya</option><option value="2">Bosque Hueco</option><option value="3">La Costa de Sal</option><option value="">Sin campaña</option></select><span id="errorCampana" style="color: var(--error);"></span><span class="hint">Puedes crearla sin campaña y unirla más tarde.</span></label>
-          <label class="field" style="gap:6px"><span class="label">Trasfondo</span><textarea class="textarea" style="min-height:88px" placeholder="Ej.: Creció en un monasterio de montaña y busca a su maestro desaparecido." id="trasfondo"></textarea><span id="errorTrasfondo" style="color: var(--error);"></span></label>
+          <label class="field" style="gap:6px"><span class="label">Nombre</span><input class="input" placeholder="Ej.: Aiko, la errante" id="nombre"><small id="errorNombre" class="error-campo" aria-live="polite" style="color: var(--error);"></small></label>
+          <div class="row start g16"><label class="field grow" style="gap:6px"><span class="label">Clase u oficio</span><input class="input" placeholder="Ej.: Exploradora" id="clase"><small id="errorClase" class="error-campo" aria-live="polite" style="color: var(--error);"></small></label><label class="field" style="gap:6px; width:120px"><span class="label">Nivel</span><input class="input" type="number" min="1" max="20" value="1" id="nivel"><small id="errorNivel" class="error-campo" aria-live="polite" style="color: var(--error);"></small></label></div>
+          <label class="field" style="gap:6px"><span class="label">Campaña (opcional)</span><select class="select input" id="campana"><option value="1">Las Cenizas de Kōya</option><option value="2">Bosque Hueco</option><option value="3">La Costa de Sal</option><option value="">Sin campaña</option></select><small id="errorCampana" class="error-campo" aria-live="polite" style="color: var(--error);"></small><span class="hint">Puedes crearla sin campaña y unirla más tarde.</span></label>
+          <label class="field" style="gap:6px"><span class="label">Trasfondo</span><textarea class="textarea" style="min-height:88px" placeholder="Ej.: Creció en un monasterio de montaña y busca a su maestro desaparecido." id="trasfondo"></textarea><small id="errorTrasfondo" class="error-campo" aria-live="polite" style="color: var(--error);"></small></label>
 
         </section>
         <section class="card" style="padding:28px; gap:16px; border-radius:16px">
@@ -63,7 +63,7 @@
             <div class="attr-box"><span class="sm medium">Mente</span><div class="counter sm" role="group" aria-label="Mente"><button type="button" data-d="-1" aria-label="Restar">−</button><output>13</output><button type="button" data-d="1" aria-label="Sumar">+</button></div></div>
             <div class="attr-box"><span class="sm medium">Espíritu</span><div class="counter sm" role="group" aria-label="Espíritu"><button type="button" data-d="-1" aria-label="Restar">−</button><output>12</output><button type="button" data-d="1" aria-label="Sumar">+</button></div></div>
           </div>
-          <span id="errorCaracteristicas" style="color: var(--error);"></span>
+          <small id="errorCaracteristicas" class="error-campo" aria-live="polite" style="color: var(--error);"></small>
         </section>
         <section class="card" style="padding:28px; gap:16px; border-radius:16px">
           <h2 class="sec-h"><span class="n">三</span><span class="h2">Niveles</span></h2>
@@ -71,13 +71,13 @@
             <div class="lvl-box"><b class="semibold" style="font-size:15px">Vida máxima</b><div class="counter " role="group" aria-label="Vida máxima"><button type="button" data-d="-1" aria-label="Restar">−</button><output>31</output><button type="button" data-d="1" aria-label="Sumar">+</button></div><span class="small muted">Si llega a 0, el personaje cae.</span></div>
             <div class="lvl-box"><b class="semibold" style="font-size:15px">Resistencia máxima</b><div class="counter " role="group" aria-label="Resistencia máxima"><button type="button" data-d="-1" aria-label="Restar">−</button><output>18</output><button type="button" data-d="1" aria-label="Sumar">+</button></div><span class="small muted">Se gasta al esforzarse o lanzar técnicas.</span></div>
           </div>
-          <span id="errorNiveles" style="color: var(--error);"></span>
+          <small id="errorNiveles" class="error-campo" aria-live="polite" style="color: var(--error);"></small>
         </section>
         <section class="card" style="padding:28px; gap:16px; border-radius:16px">
           <h2 class="sec-h"><span class="n">四</span><span class="h2">Habilidades</span></h2>
           <div class="row wrap g8" id="skills"><span class="skill">Supervivencia +3<button type="button" aria-label="Quitar">×</button></span><span class="skill">Percepción +2<button type="button" aria-label="Quitar">×</button></span><span class="skill">Sigilo +2<button type="button" aria-label="Quitar">×</button></span><span class="skill">Medicina +1<button type="button" aria-label="Quitar">×</button></span></div>
           <div class="row end g12"><label class="field grow" style="gap:6px"><span class="label">Nueva habilidad</span><input class="input" id="sk-n" placeholder="Ej.: Rastrear"></label><label class="field" style="gap:6px; width:120px"><span class="label">Bonificador</span><input class="input" id="sk-b" value="+1"></label><button class="btn btn-secondary btn-r10" type="button" id="sk-add"><img src="../img/iconos/icono-mas-granate-18.svg" width="18" height="18" alt="">Añadir</button></div>
-          <span id="errorHabilidad" style="color: var(--error);"></span>
+          <small id="errorHabilidad" class="error-campo" aria-live="polite" style="color: var(--error);"></small>
         </section>
         <section class="card" style="padding:28px; gap:16px; border-radius:16px">
           <h2 class="sec-h"><span class="n">五</span><span class="h2">Inventario</span></h2>
@@ -87,21 +87,21 @@
         <div class="row g12 inv-row"><span class="grow" style="font-size:15px">Farol de papel</span><div class="counter xs" role="group" aria-label="Cantidad de Farol de papel"><button type="button" data-d="-1" aria-label="Restar">−</button><output>1</output><button type="button" data-d="1" aria-label="Sumar">+</button></div><button class="mini-btn" type="button" aria-label="Quitar Farol de papel" data-del><img src="../img/iconos/icono-papelera-gris-18.svg" width="18" height="18" alt=""></button></div>
           </div>
           <button class="row g6 granate sm medium" style="background:none; border:0; min-height:44px; cursor:pointer; padding:0" type="button" id="inv-add"><img src="../img/iconos/icono-mas-granate-16.svg" width="16" height="16" alt="">Añadir objeto</button>
-          <span id="errorInventario" style="color: var(--error);"></span>
+          <small id="errorInventario" class="error-campo" aria-live="polite" style="color: var(--error);"></small>
         </section>
       </div>
       <aside class="fx col g24" style="width:360px; flex-shrink:0">
         <section class="card" style="gap:12px; border-radius:16px">
           <h2 class="h2">Imagen</h2>
           <label class="drop" style="height:220px"><img src="../img/iconos/icono-subir-archivo-gris-22.svg" width="22" height="22" alt=""><span id="img-n">Arrastra o pulsa para subir · JPG o PNG</span><input type="file" id="imagen" accept="image/jpeg,image/png" hidden onchange="document.getElementById('img-n').textContent = this.files[0]?.name || ''"></label>
-          <span id="errorImagen" style="color: var(--error);"></span>
+          <small id="errorImagen" class="error-campo" aria-live="polite" style="color: var(--error);"></small>
           <p class="small muted">Recomendado: cuadrada, mínimo 400 px.</p>
         </section>
         <section class="card" style="gap:10px; border-radius:16px">
           <h2 class="h2">Al guardar</h2>
           <p class="sm muted">Se generará su ficha, que podrás consultar, usar en modo partida o imprimir en PDF.</p>
           <button class="btn btn-primary btn-block btn-r10" type="submit" id="enviar"><img src="../img/iconos/icono-check-blanco-18.svg" width="18" height="18" alt="">Crear personaje</button>
-          <span id="mensajeServidor" style="color: var(--error);"></span>
+          <p id="mensajeServidor" aria-live="polite" style="color: var(--error);"></p>
           <a class="btn btn-plain btn-block btn-r10 granate" href="mis-personajes.html">Guardar borrador</a>
         </section>
       </aside>
