@@ -363,6 +363,38 @@ CREATE TABLE recursos_vistos (
   CONSTRAINT fk_rv_recurso FOREIGN KEY (recurso_id) REFERENCES recursos(id) ON DELETE CASCADE,
   CONSTRAINT fk_rv_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
 ) ENGINE=InnoDB;
+CREATE TABLE pnj (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  campana_id INT UNSIGNED NOT NULL,
+  creado_por INT UNSIGNED NOT NULL,
+  nombre VARCHAR(80) NOT NULL,
+  rol VARCHAR(120) NULL,
+  descripcion TEXT NULL,
+  notas_gm TEXT NULL,
+  retrato_recurso_id INT UNSIGNED NULL,
+  visible BOOLEAN NOT NULL DEFAULT FALSE,
+  conocido_en_partida_id INT UNSIGNED NULL,
+  creado_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_pnj_nombre (campana_id, nombre),
+  KEY ix_pnj_campana (campana_id, visible),
+  FULLTEXT KEY ft_pnj (nombre, rol, descripcion),
+  CONSTRAINT fk_pnj_campana FOREIGN KEY (campana_id) REFERENCES campanas(id) ON DELETE CASCADE,
+  CONSTRAINT fk_pnj_creador FOREIGN KEY (creado_por) REFERENCES usuarios(id),
+  CONSTRAINT fk_pnj_retrato FOREIGN KEY (retrato_recurso_id) REFERENCES recursos(id) ON DELETE SET NULL,
+  CONSTRAINT fk_pnj_partida FOREIGN KEY (conocido_en_partida_id) REFERENCES partidas(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+CREATE TABLE partida_pnj (
+  partida_id INT UNSIGNED NOT NULL,
+  pnj_id INT UNSIGNED NOT NULL,
+  orden SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  nota_gm VARCHAR(200) NULL,
+  aparecio BOOLEAN NOT NULL DEFAULT FALSE,
+  PRIMARY KEY (partida_id, pnj_id),
+  KEY ix_ppnj_pnj (pnj_id),
+  CONSTRAINT fk_ppnj_partida FOREIGN KEY (partida_id) REFERENCES partidas(id) ON DELETE CASCADE,
+  CONSTRAINT fk_ppnj_pnj FOREIGN KEY (pnj_id) REFERENCES pnj(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
 CREATE TABLE entradas_diario (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   campana_id INT UNSIGNED NOT NULL,
@@ -576,6 +608,22 @@ INSERT INTO pistas (campana_id, mision_id, titulo, texto, visible) VALUES
 INSERT INTO recursos (campana_id, subido_por, tipo, titulo, archivo_url, solo_gm, partida_id, revelado_en) VALUES
  (1, 2, 'mapa', 'Templo de la ladera', '/uploads/templo-ladera.png', FALSE, 1, '2026-11-07 19:00:00'),
  (1, 2, 'archivo', 'Carta del monje Ren', '/uploads/carta-ren.pdf', TRUE, NULL, NULL);
+INSERT INTO recursos (id, campana_id, subido_por, tipo, titulo, archivo_url, solo_gm, partida_id, revelado_en) VALUES
+ (3, 2, 1, 'imagen', 'Retrato del zorro', '/uploads/retrato-zorro.png', TRUE, 4, NULL);
+INSERT INTO pnj (id, campana_id, creado_por, nombre, rol, descripcion, notas_gm, retrato_recurso_id, visible, conocido_en_partida_id) VALUES
+ (1, 1, 2, 'Ren', 'El monje desaparecido', 'Maestro de Aiko. Dejó una carta antes de desaparecer.',
+     'Sigue vivo en el templo de la ladera; rompió el sello para encerrar algo.', NULL, TRUE, 1),
+ (2, 2, 1, 'La vendedora de faroles', 'Comerciante del mercado flotante', 'Vende faroles de papel en el mercado flotante.',
+     'Miente: lleva el sello en el abanico y dice no conocer a nadie.', NULL, TRUE, 3),
+ (3, 2, 1, 'El zorro del camino', 'Guía del bosque', 'Un zorro que habla y conoce todos los senderos del bosque.',
+     'Ofrecerá un trato al grupo a cambio de un favor.', 3, FALSE, NULL),
+ (4, 2, 1, 'El anciano', 'Anciano de la aldea', NULL,
+     'Miente: él apagó el primer farol.', NULL, FALSE, NULL);
+INSERT INTO partida_pnj (partida_id, pnj_id, orden, nota_gm, aparecio) VALUES
+ (1, 1, 1, 'Espera al otro lado del puente, sin decir palabra.', TRUE),
+ (4, 2, 1, 'Escena del mercado flotante: Mizu regatea con ella.', FALSE),
+ (4, 3, 2, 'Encuentro: el zorro del camino.', FALSE),
+ (4, 4, 3, 'Cierre: la invitación del anciano.', FALSE);
 INSERT INTO entradas_diario (campana_id, partida_id, autor_id, titulo, contenido, destacada) VALUES
  (1, 1, 2, 'La noche del puente',
   'Cruzamos con la niebla hasta las rodillas. El monje nos esperaba al otro lado, sin decir palabra, con el sello en la mano.', TRUE);
