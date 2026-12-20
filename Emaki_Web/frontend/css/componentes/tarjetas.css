@@ -1,0 +1,22 @@
+/**
+ * Emaki · componentes/tarjetas.css
+ * Tarjetas y paneles.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* ---------- Tarjetas ---------- */
+.card {
+  background: var(--surface); border: 1px solid var(--linea); border-radius: 8px;
+  padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px;
+}
+.card-flat { box-shadow: none; }
+.card-lg { border-radius: 8px; }
+.card-washi { background: var(--washi); }
+.card-feature { background: var(--washi); border: 1.5px solid var(--granate); border-radius: 8px; padding: 32px 40px; box-shadow: none; }
+.card-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; gap: 16px; }
+.list-item { display: flex; align-items: center; gap: 16px; padding: 12px 0; }
+.list-item:hover .title { color: var(--granate); }
+.tile { display: flex; flex-direction: column; gap: 2px; padding: 16px; border-radius: 8px; }
+.tile-ai { background: var(--ai-tinte); }
+.tile-sakura { background: var(--sakura-tinte); }
+.tile-washi { background: var(--washi); }

@@ -1,5 +1,13 @@
-// Inicio de sesión: valida en tiempo real y envía las credenciales en JSON a la API.
-// La validación en vivo la da js/validacion.js (Validacion.enVivo).
+/**
+ * js/paginas/iniciar-sesion.js · página html/iniciar-sesion.html
+ * ------------------------------------------------------------------
+ * Inicio de sesión (estructura original de Breixo):
+ *  - Valida correo y contraseña en vivo (js/nucleo/validacion.js, Validacion.enVivo):
+ *    al salir del campo y, desde entonces, en cada tecla; y otra vez al enviar.
+ *  - Envía { correo, contra } en JSON a backend/api/login.php.
+ *  - Si va bien, entra al Inicio o a la página que pidió antes (?volver=).
+ *    Una cuenta juega y dirige: el rol se decide en cada campaña.
+ */
 document.addEventListener("DOMContentLoaded", () => {
     const formulario = document.getElementById("formLogin");
     const correo = document.getElementById("correo");
@@ -44,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 // Una misma cuenta juega y dirige: el rol se decide en cada campaña,
                 // así que siempre se entra al Inicio (la Mesa del GM está en el menú).
                 sessionStorage.setItem("nombre", resultado.datos.nombre_visible);
-                window.location.href = "inicio.html";
+                window.location.href = paginaDeVuelta();
             } else {
                 mensajeServidor.innerText = resultado.mensaje;
                 if (respuesta.status === 401) contra.select();
@@ -58,6 +66,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+/**
+ * Página a la que volver tras el login: la de ?volver= si es una página de
+ * la propia web (solo un nombre .html con su ?id=…), o el Inicio.
+ * @returns {string}
+ */
+function paginaDeVuelta() {
+    const volver = new URLSearchParams(location.search).get("volver") || "";
+    return /^[a-z0-9-]+\.html(\?[\w=&%-]*)?$/i.test(volver) ? volver : "inicio.html";
+}
+
+/** Valida el correo y pinta el error junto al campo. @returns {boolean} */
 function validarCorreo() {
     const valor = correo.value.replace(/\s+/g, "");
     const formatoCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -71,6 +90,7 @@ function validarCorreo() {
     return mensaje === "";
 }
 
+/** Valida la contraseña y pinta el error junto al campo. @returns {boolean} */
 function validarContra() {
     const valor = contra.value;
     let mensaje = "";

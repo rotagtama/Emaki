@@ -1,0 +1,31 @@
+/**
+ * Emaki · paginas/listados-gm.css
+ * Campañas y partidas que diriges (listados del GM).
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* Campañas que diriges */
+.cta-dark { display: flex; align-items: center; gap: 40px; padding: 32px 40px; border-radius: 8px; background: var(--sumi); color: var(--sobre-marca); width: 100%; }
+.cta-dark .btn-sakura { background: var(--sakura); color: var(--sumi); height: 56px; padding: 0 32px; font-size: 17px; border-radius: 4px; }
+.scroll-blank { display: flex; align-items: center; width: 340px; height: 150px; flex-shrink: 0; }
+.scroll-blank .rod { width: 22px; height: 150px; border-radius: 8px; background: var(--sakura); }
+.scroll-blank .paper { flex: 1; height: 126px; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--sumi); font-size: 14px; }
+.scroll-blank .paper b { font: 800 24px/1.2 var(--f-jp); color: var(--sakura); }
+.camp-card { display: flex; gap: 20px; align-items: center; padding: 24px; }
+.camp-card .cover { width: 140px; height: 160px; border-radius: 8px; border: 1px dashed var(--nezumi); background: var(--ai-tinte); display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--sumi-suave); flex-shrink: 0; }
+/* Partidas que diriges */
+.chip-camp { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 6px; border-radius: 999px; border: 1px solid var(--nezumi); background: var(--surface); font: 500 13px var(--f-sans); cursor: pointer; }
+.chip-camp .s, .gp .s { width: 24px; height: 24px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font: 800 12px var(--f-jp); color: var(--sobre-marca); }
+.chip-camp[aria-pressed="true"] { background: var(--granate); border-color: var(--granate); color: var(--sobre-marca); }
+.chip-all { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--nezumi); background: var(--surface); font: 500 13px var(--f-sans); cursor: pointer; }
+.chip-all[aria-pressed="true"] { background: var(--granate); border-color: var(--granate); color: var(--sobre-marca); }
+.gp { display: flex; align-items: stretch; width: 100%; border: 1px solid var(--linea); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.gp .bar-c { width: 6px; flex-shrink: 0; }
+.gp .camp { width: 210px; flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: var(--washi); border-right: 1px dashed var(--linea); }
+.gp .camp .s { width: 36px; height: 36px; border-radius: 4px; font-size: 19px; }
+.gp .body { flex: 1; display: flex; align-items: center; gap: 20px; padding: 16px 20px; }
+.gp .date { width: 64px; height: 68px; flex-shrink: 0; border-radius: 8px; background: var(--washi); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; color: var(--sumi-suave); }
+.gp .date b { font: 700 24px var(--f-serif); color: var(--sumi); }
+.ph { display: inline-flex; align-items: center; height: 28px; padding: 0 14px; border-radius: 999px; font-size: 12px; font-weight: 500; background: var(--washi); color: var(--sumi); }
+.ph.now { background: var(--ai-tinte); color: var(--bero-ai); }
+.ph.ok { background: var(--surface); border: 1px solid var(--matsuba); color: var(--matsuba); }

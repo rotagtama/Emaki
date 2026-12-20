@@ -1,0 +1,27 @@
+/**
+ * Emaki · componentes/botones.css
+ * Botones y enlaces.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* ---------- Botones y enlaces ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding: 0 24px; border-radius: 4px;
+  font-family: var(--f-sans); font-weight: 600; font-size: 15px; white-space: nowrap;
+  border: 1.5px solid transparent; cursor: pointer;
+}
+.btn-primary { background: var(--granate); color: var(--sobre-marca); }
+.btn-primary:hover { background: var(--marca-hover); }
+.btn-secondary { background: var(--surface); color: var(--granate); border-color: var(--granate); }
+.btn-secondary:hover { background: var(--sakura-tinte); }
+.btn-ghost { color: var(--granate); }
+.btn-danger { background: var(--kurenai); color: var(--sobre-marca); }
+.btn-danger-outline { color: var(--kurenai); border-color: var(--kurenai); background: transparent; }
+.btn-plain { color: var(--sumi); background: transparent; }
+.btn-lg { height: 56px; padding: 0 32px; font-size: 17px; }
+.btn-sm { height: 40px; padding: 0 16px; font-size: 14px; }
+.btn-block { width: 100%; }
+.link { color: var(--granate); text-decoration: underline; text-underline-position: from-font; font-weight: 500; font-size: 15px; white-space: nowrap; }
+.link-sm { font-size: 14px; }
+.link-row { display: inline-flex; align-items: center; min-height: 44px; }

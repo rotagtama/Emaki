@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mesa del GM · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/nucleo/api.js"></script>
+  <script src="../js/nucleo/dom.js"></script>
+  <script src="../js/nucleo/formato.js"></script>
+  <script src="../js/nucleo/sesion.js"></script>
+  <script src="../js/nucleo/estados.js"></script>
+  <script src="../js/nucleo/notificacion.js"></script>
+  <script src="../js/nucleo/sondeo.js"></script>
+  <script src="../js/nucleo/validacion.js"></script>
 </head>
 <body class="pg-mesa-gm m-raiz">
 <div class="app">
@@ -32,84 +40,16 @@
       <div class="titles">
         <p class="eyebrow">GMテーブル／</p>
         <h1 class="h1">Mesa del GM</h1>
-        <p class="lead">Elige qué vas a hacer: cuidar una campaña o llevar una partida.</p>
+        <p class="lead">Las herramientas del GM llegan en el Sprint 2.</p>
       </div>
       <div class="head-actions">
         <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a>
-        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
         <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="../img/iconos/icono-perfil-granate-22.svg" alt=""></a>
       </div>
     </header>
 
-    <div class="row start g24 w-full">
-      <section class="panel" aria-labelledby="t-campanas">
-        <div class="row start g16">
-          <span class="seal-lg" aria-hidden="true">巻</span>
-          <div class="col g4"><h2 class="serif" id="t-campanas" style="font-size:28px">Campañas</h2><p class="muted" style="font-size:15px; line-height:1.5">Lo que dura meses: quién juega, el mundo y sus reglas.</p></div>
-        </div>
-        <ul class="row wrap g8" aria-label="Qué incluye" style="list-style:none; padding:0; margin:0">
-          <li class="chip">Grupo e invitaciones</li><li class="chip">Comunicados</li><li class="chip">PNJ</li><li class="chip">Ajustes</li>
-        </ul>
-        <div class="col g10">
-          <div class="quick">
-            <div class="media-ph" style="width:56px;height:56px;border-radius:10px;background:var(--ai-tinte)">Portada</div>
-            <div class="col g2 grow"><span class="semibold">Bosque Hueco</span><span class="small muted">Activa · Ryuutama · 4 jugadores</span></div>
-            <a class="link" style="font-size:14px" href="gestionar-campana.html">Gestionar</a>
-          </div>
-          <div class="quick">
-            <div class="media-ph" style="width:56px;height:56px;border-radius:10px;background:var(--ai-tinte)">Portada</div>
-            <div class="col g2 grow"><span class="semibold">Los Nueve Faroles</span><span class="small muted">En pausa · D&amp;D 5e · 5 jugadores</span></div>
-            <a class="link" style="font-size:14px" href="gestionar-campana.html">Gestionar</a>
-          </div>
-        </div>
-        <div class="row g12">
-          <a class="btn btn-primary btn-r10" href="campanas-diriges.html">Ver mis campañas</a>
-          <a class="btn btn-secondary btn-r10" href="crear-campana.html"><img src="../img/iconos/icono-mas-granate-18.svg" width="18" height="18" alt="">Crear campaña</a>
-        </div>
-      </section>
-
-      <section class="panel ai" aria-labelledby="t-partidas">
-        <div class="row start g16">
-          <span class="seal-lg ai" aria-hidden="true">局</span>
-          <div class="col g4"><h2 class="serif" id="t-partidas" style="font-size:28px">Partidas</h2><p class="muted" style="font-size:15px; line-height:1.5">Cada noche de juego, en tres fases: preparar, dirigir y cerrar.</p></div>
-        </div>
-        <ul class="row wrap g8" aria-label="Qué incluye" style="list-style:none; padding:0; margin:0">
-          <li class="chip ai">Escenas y recursos</li><li class="chip ai">Reparto de PNJ</li><li class="chip ai">Modo dirección</li><li class="chip ai">Resumen y diario</li>
-        </ul>
-        <div class="col g10">
-          <div class="quick ai">
-            <div class="date-box"><b>28</b><span>nov</span></div>
-            <div class="col g4 grow">
-              <span class="row g6"><span class="seal-xs" style="background:var(--matsuba)">森</span><span class="semibold" style="font-size:13px">Bosque Hueco</span></span>
-              <span style="font-size:14px; color:var(--bero-ai)">Partida 4 · Sáb · 17:00 · por preparar</span>
-            </div>
-            <a class="link" style="font-size:14px" href="preparar-partida.html">Preparar</a>
-          </div>
-          <div class="quick ai">
-            <div class="date-box"><b>4</b><span>dic</span></div>
-            <div class="col g4 grow">
-              <span class="row g6"><span class="seal-xs" style="background:var(--kin); color:var(--sumi)">九</span><span class="semibold" style="font-size:13px">Los Nueve Faroles</span></span>
-              <span style="font-size:14px; color:var(--bero-ai)">Partida 9 · Vie · 19:00 · por preparar</span>
-            </div>
-            <a class="link" style="font-size:14px" href="preparar-partida.html">Preparar</a>
-          </div>
-          <div class="quick ai">
-            <div class="date-box"><b>21</b><span>nov</span></div>
-            <div class="col g4 grow">
-              <span class="row g6"><span class="seal-xs" style="background:var(--matsuba)">森</span><span class="semibold" style="font-size:13px">Bosque Hueco</span></span>
-              <span style="font-size:14px; color:var(--bero-ai)">Partida 3 · Jugada · falta cerrarla</span>
-            </div>
-            <a class="link" style="font-size:14px" href="cerrar-partida.html">Cerrar</a>
-          </div>
-        </div>
-        <div class="row g12">
-          <a class="btn btn-primary btn-r10" href="partidas-diriges.html">Ver mis partidas</a>
-          <a class="btn btn-secondary btn-r10" href="crear-partida.html"><img src="../img/iconos/icono-mas-granate-18.svg" width="18" height="18" alt="">Crear partida</a>
-        </div>
-      </section>
-    </div>
-
-    <p class="info w-full"><img src="../img/iconos/icono-info-indigo-18.svg" width="18" height="18" alt="">Una campaña es la historia completa y dura meses. Una partida es una sola noche de juego dentro de esa campaña.</p>
+    <div class="w-full" data-estado-vacio="en-construccion-gm"></div>
   </main>
 </div>
 </body>

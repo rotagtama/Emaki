@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Emaki · Validación de formularios en tiempo real
+   js/nucleo/validacion.js · Emaki · Validación de formularios en tiempo real
    --------------------------------------------------------------------------
    Un solo archivo para todos los formularios de la web.
 
    1) Formularios sin JavaScript propio: basta con
         <form data-validar novalidate> … </form>
-        <script src="../js/validacion.js"></script>
+        <script src="../js/nucleo/validacion.js"></script>
       y poner las reglas como atributos en cada campo (con su name):
         required, minlength, maxlength, min, max, step, pattern,
         type="email|number|date|time|file"
@@ -13,6 +13,7 @@
         data-sin-pasado            la fecha no puede ser anterior a hoy
         data-despues-de="#id"      la hora/fecha tiene que ser posterior a la de #id
         data-igual-a="#id"         tiene que coincidir con #id (repetir contraseña)
+        data-no-mayor-que="#id"    número que no puede pasar del de #id (vida actual ≤ máxima)
         data-texto-exacto="…"      hay que escribir exactamente ese texto
         data-obligatorio-si="#id"  obligatorio solo si #id (casilla o radio) está marcado
         data-tipos="image/jpeg,image/png" y data-max-mb="2"   (archivos)
@@ -41,11 +42,13 @@
   const FORMATO_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   let contador = 0;
 
+  /** Id estable del campo para enlazar su caja de error. @param {HTMLElement} campo @returns {string} */
   function idDe(campo) {
     if (!campo.id) campo.id = "campo-" + (campo.name || "x") + "-" + (++contador);
     return campo.id;
   }
 
+  /** ¿El campo forma parte de un grupo de casillas con el mismo name? @param {HTMLInputElement} campo @returns {boolean} */
   function esGrupo(campo) {
     return campo.type === "radio" || (campo.type === "checkbox" && campo.form &&
       campo.form.querySelectorAll(`input[type="checkbox"][name="${campo.name}"]`).length > 1);
@@ -107,6 +110,7 @@
     return limpiar(texto).replace(/\s*\(opcional\)\s*$/i, "");
   }
 
+  /** Mensaje propio del campo (data-msg-REGLA) o el de por defecto. @param {HTMLElement} campo @param {string} regla @param {string} porDefecto @returns {string} */
   function mensaje(campo, regla, porDefecto) {
     return campo.dataset["msg" + regla.charAt(0).toUpperCase() + regla.slice(1)] || porDefecto;
   }
@@ -179,6 +183,13 @@
       if (campo.hasAttribute("data-sin-pasado")) {
         const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
         if (fecha < hoy) return mensaje(campo, "sinPasado", "La fecha no puede ser anterior a hoy");
+      }
+    }
+
+    if (campo.dataset.noMayorQue) {
+      const otro = document.querySelector(campo.dataset.noMayorQue);
+      if (otro && otro.value !== "" && Number(valor) > Number(otro.value)) {
+        return mensaje(campo, "noMayorQue", `No puede ser mayor que ${limpiar(etiquetaDe(otro)).toLowerCase() || "el máximo"}`);
       }
     }
 
@@ -295,7 +306,7 @@
         if (copia[c.name]) copia[c.name] = "•".repeat(8) + " (oculta)";
       });
     }
-    alert(JSON.stringify(copia, null, 2));
+    alert("JSON que se envía al servidor:\n\n" + JSON.stringify(copia, null, 2));
   }
 
   /* ---------- Formularios ---------- */
@@ -304,6 +315,7 @@
     return [...form.elements].filter((c) => c.name && !["submit", "button", "reset", "hidden"].includes(c.type) && !c.disabled);
   }
 
+  /** Caja «Revisa N campos» junto al botón de enviar. @param {HTMLFormElement} form @returns {HTMLElement} */
   function resumen(form) {
     let caja = form.querySelector("[data-resumen-errores]");
     if (!caja) {
@@ -349,8 +361,8 @@
       enVivo(campo, () => validarCampo(campo));
     });
     // Revalidar los campos que dependen de otro cuando este cambia
-    form.querySelectorAll("[data-despues-de], [data-igual-a], [data-obligatorio-si]").forEach((dep) => {
-      const ref = document.querySelector(dep.dataset.despuesDe || dep.dataset.igualA || dep.dataset.obligatorioSi);
+    form.querySelectorAll("[data-despues-de], [data-igual-a], [data-obligatorio-si], [data-no-mayor-que]").forEach((dep) => {
+      const ref = document.querySelector(dep.dataset.despuesDe || dep.dataset.igualA || dep.dataset.obligatorioSi || dep.dataset.noMayorQue);
       ref?.addEventListener(ref.type === "radio" ? "change" : "input", () => { if (dep._tocado) validarCampo(dep); });
       if (ref?.type === "radio") {
         form.querySelectorAll(`input[name="${ref.name}"]`).forEach((r) => r.addEventListener("change", () => { if (dep._tocado) validarCampo(dep); }));
@@ -380,6 +392,7 @@
     }, true);
   }
 
+  /** Activa la validación en todos los form[data-validar] de la página. */
   function iniciar() {
     document.querySelectorAll("form[data-validar]").forEach((f) => formulario(f));
   }

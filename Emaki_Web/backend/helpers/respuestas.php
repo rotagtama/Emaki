@@ -16,7 +16,15 @@
 
 date_default_timezone_set('Europe/Madrid');
 
-/** Envía la respuesta JSON y termina el script. */
+/**
+ * Envía la respuesta JSON y termina el script.
+ *
+ * @param int    $codigoHttp Código HTTP de la respuesta.
+ * @param bool   $ok         true si la operación ha ido bien.
+ * @param string $mensaje    Texto para mostrar al usuario.
+ * @param mixed  $datos      Datos de la respuesta o null.
+ * @param array  $errores    Errores concretos (solo cuando ok = false).
+ */
 function responder(int $codigoHttp, bool $ok, string $mensaje, $datos = null, array $errores = []): void
 {
     http_response_code($codigoHttp);
@@ -32,14 +40,42 @@ function responder(int $codigoHttp, bool $ok, string $mensaje, $datos = null, ar
     exit;
 }
 
+/**
+ * Respuesta correcta (ok = true).
+ *
+ * @param mixed  $datos      Lo que necesita el cliente (array, objeto o null).
+ * @param string $mensaje    Texto corto que el cliente puede mostrar.
+ * @param int    $codigoHttp 200 por defecto; 201 al crear algo.
+ */
 function responder_exito($datos = null, string $mensaje = 'OK', int $codigoHttp = 200): void
 {
     responder($codigoHttp, true, $mensaje, $datos);
 }
 
+/**
+ * Respuesta de error (ok = false).
+ *
+ * @param string $mensaje    Motivo general («Revisa los datos del formulario»).
+ * @param int    $codigoHttp 400, 401, 403, 404, 409, 422…
+ * @param array  $errores    Lista de errores concretos (uno por campo o regla).
+ */
 function responder_error(string $mensaje, int $codigoHttp = 400, array $errores = []): void
 {
     responder($codigoHttp, false, $mensaje, null, $errores);
+}
+
+/**
+ * Respuesta para listados. Siempre devuelve la misma forma, haya o no
+ * elementos, para que el cliente decida si pinta la lista o el estado vacío:
+ *     datos: { elementos: [...], total: N, ...$extra }
+ *
+ * @param array  $elementos Filas del listado (puede estar vacío).
+ * @param string $mensaje   Texto para el cliente.
+ * @param array  $extra     Datos de contexto que acompañan a la lista (contadores, campaña…).
+ */
+function responder_lista(array $elementos, string $mensaje = 'OK', array $extra = []): void
+{
+    responder_exito(['elementos' => array_values($elementos), 'total' => count($elementos)] + $extra, $mensaje);
 }
 
 // Cualquier error no controlado (SQL, PHP...) llega al cliente como JSON
@@ -51,7 +87,9 @@ set_exception_handler(function (Throwable $e) {
 
 /**
  * Corta la petición con 405 si no usa uno de los métodos permitidos.
- * Devuelve el método usado.
+ *
+ * @param string ...$permitidos Métodos aceptados ('GET', 'POST', 'PUT', 'DELETE').
+ * @return string El método usado.
  */
 function exigir_metodo(string ...$permitidos): string
 {
@@ -65,7 +103,9 @@ function exigir_metodo(string ...$permitidos): string
 
 /**
  * Datos del cuerpo de la petición: admite JSON (lo que manda fetch)
- * y formularios normales.
+ * y formularios normales. Sirve para POST, PUT y DELETE.
+ *
+ * @return array Datos recibidos (vacío si no hay cuerpo).
  */
 function leer_datos(): array
 {
@@ -74,14 +114,24 @@ function leer_datos(): array
         return $_POST;
     }
 
-    $datos = json_decode(file_get_contents('php://input'), true);
+    $cuerpo = file_get_contents('php://input');
+    if (trim($cuerpo) === '') {
+        return [];
+    }
+    $datos = json_decode($cuerpo, true);
     if (!is_array($datos)) {
         responder_error('El cuerpo de la petición no es un JSON válido', 400);
     }
     return $datos;
 }
 
-/** Devuelve un campo de texto de $datos o '' si no existe o no es texto. */
+/**
+ * Devuelve un campo de texto de $datos o '' si no existe o no es texto.
+ *
+ * @param array  $datos Datos recibidos.
+ * @param string $campo Nombre del campo.
+ * @return string
+ */
 function campo_texto(array $datos, string $campo): string
 {
     $valor = $datos[$campo] ?? '';

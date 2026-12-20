@@ -145,6 +145,9 @@ CREATE TABLE personajes (
   estado_salud VARCHAR(40) NOT NULL DEFAULT 'Bien',
   experiencia INT UNSIGNED NOT NULL DEFAULT 0,
   experiencia_siguiente INT UNSIGNED NULL,
+  -- estado: lo que vive el personaje en la historia (lo elige el jugador al editar la ficha)
+  estado ENUM('activo','en_pausa','retirado') NOT NULL DEFAULT 'activo',
+  -- activo = FALSE: personaje deshabilitado; sigue en la lista (en gris) pero no se puede jugar con él
   activo BOOLEAN NOT NULL DEFAULT TRUE,
   creado_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   actualizado_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -514,23 +517,38 @@ INSERT INTO campanas (id, gm_id, titulo, lema, duracion, descripcion, ambientaci
      'Un bosque que cambia de sitio cada luna y los viajeros que intentan cruzarlo.', 'japon_feudal', 'equilibrado',
      'Un bosque que cambia de sitio cada luna. Los aldeanos lo llaman Hueco porque se traga a quien no respeta sus santuarios.',
      1, 4, 'semanal', 'HUECO-7310', '#2f5d46', 'activa', 3),
- (3, 3, 'La Costa de Sal', NULL, 'larga', NULL, 'costa_piratas', NULL, NULL, 1, 4, 'quincenal', 'COSTA-2208', '#3b6ea5', 'activa', 3);
+ (3, 3, 'La Costa de Sal', NULL, 'larga', 'Contrabandistas, faros apagados y una deuda con la marea.', 'costa_piratas', NULL, NULL, 1, 4, 'quincenal', 'COSTA-2208', '#3b6ea5', 'activa', 3),
+ (4, 4, 'El Valle Dormido', NULL, 'corta', 'Un valle donde nadie despierta después de la primera nevada.', 'personalizada', 'oscuro', NULL, 4, 4, 'mensual', 'VALLE-5150', '#7a6a5a', 'en_pausa', 3),
+ (5, 5, 'El Faro de las Grullas', NULL, 'corta', 'Una isla de grullas de papel y un faro que guarda la memoria del pueblo.', 'edo', 'ligero', NULL, 1, 4, 'quincenal', 'GRULLA-3907', '#b8862b', 'activa', 3);
 INSERT INTO campana_tematicas (campana_id, tematica_id) VALUES (2, 1), (2, 2), (1, 1);
 INSERT INTO miembros_campana (campana_id, usuario_id, rol) VALUES
  (1, 1, 'jugador'), (1, 3, 'jugador'), (1, 4, 'jugador'), (1, 5, 'jugador'),
  (2, 2, 'jugador'), (2, 3, 'co_gm'), (2, 4, 'jugador'), (2, 5, 'jugador'),
- (3, 1, 'jugador');
+ (3, 1, 'jugador'),
+ (4, 1, 'jugador'), (4, 3, 'jugador'),
+ (5, 2, 'jugador');
 INSERT INTO invitaciones (campana_id, invitado_usuario_id, invitado_por, mensaje) VALUES
- (1, 5, 2, 'Nos falta una exploradora para el viaje al templo. ¿Te animas?');
+ (1, 5, 2, 'Nos falta una exploradora para el viaje al templo. ¿Te animas?'),
+ (5, 1, 5, 'Busco a alguien que lleve el diario de la isla. ¿Te vienes a la mesa?');
 INSERT INTO personajes (id, usuario_id, campana_id, nombre, clase_oficio, nivel, trasfondo,
                         vida_max, vida_actual, resistencia_max, resistencia_actual, estado_salud, experiencia, experiencia_siguiente) VALUES
  (1, 1, 1, 'Aiko, la errante', 'Exploradora', 4, 'Creció en un monasterio de montaña y busca a su maestro desaparecido.', 31, 24, 18, 12, 'Herida leve', 1800, 2700),
  (2, 2, 2, 'Hana', NULL, 1, NULL, 12, 12, 10, 10, 'Bien', 0, NULL),
  (3, 3, 2, 'Ren', NULL, 1, NULL, 12, 12, 10, 10, 'Bien', 0, NULL),
  (4, 4, 2, 'Mizu', 'Mercader errante', 3, NULL, 16, 16, 12, 9, 'Bien', 0, NULL),
- (5, 5, 2, 'Kiri', NULL, 1, NULL, 12, 12, 10, 10, 'Bien', 0, NULL);
+ (5, 5, 2, 'Kiri', NULL, 1, NULL, 12, 12, 10, 10, 'Bien', 0, NULL),
+ (6, 1, 3, 'Tomás Vela', 'Navegante', 2, 'Hijo de farero; conoce cada roca de la costa y le debe dinero a medio puerto.', 18, 14, 12, 10, 'Bien', 600, 900),
+ (7, 1, 4, 'Brann', 'Herrero', 6, 'Forja campanas para despertar al valle.', 44, 40, 20, 18, 'Bien', 5200, 6500),
+ (8, 1, NULL, 'Nieve', 'Curandera', 3, 'Dejó la orden de sanadoras tras una noche que no quiere recordar.', 22, 0, 14, 0, 'Inconsciente', 1100, 1800),
+ (9, 3, 1, 'Kenji', 'Monje guerrero', 4, NULL, 28, 28, 16, 16, 'Bien', 1700, 2700),
+ (10, 4, 1, 'Tsubaki', 'Ronin', 4, NULL, 33, 30, 14, 14, 'Bien', 1750, 2700);
+UPDATE personajes SET estado = 'en_pausa' WHERE id = 7;
+UPDATE personajes SET estado = 'retirado' WHERE id = 8;
 INSERT INTO personaje_caracteristicas (personaje_id, nombre, abreviatura, valor_base, orden) VALUES
- (1, 'Fuerza', 'FUE', 10, 1), (1, 'Destreza', 'DES', 16, 2), (1, 'Mente', 'MEN', 13, 3), (1, 'Espíritu', 'ESP', 12, 4);
+ (1, 'Fuerza', 'FUE', 10, 1), (1, 'Destreza', 'DES', 16, 2), (1, 'Mente', 'MEN', 13, 3), (1, 'Espíritu', 'ESP', 12, 4),
+ (6, 'Fuerza', 'FUE', 12, 1), (6, 'Destreza', 'DES', 14, 2), (6, 'Mente', 'MEN', 13, 3), (6, 'Espíritu', 'ESP', 10, 4),
+ (7, 'Fuerza', 'FUE', 17, 1), (7, 'Destreza', 'DES', 10, 2), (7, 'Mente', 'MEN', 11, 3), (7, 'Espíritu', 'ESP', 12, 4),
+ (8, 'Fuerza', 'FUE', 8, 1), (8, 'Destreza', 'DES', 12, 2), (8, 'Mente', 'MEN', 15, 3), (8, 'Espíritu', 'ESP', 16, 4);
 INSERT INTO personaje_habilidades (personaje_id, nombre, bonificador) VALUES
  (1, 'Supervivencia', 3), (1, 'Percepción', 2), (1, 'Sigilo', 2), (1, 'Medicina', 1);
 INSERT INTO personaje_inventario (personaje_id, nombre, detalle, tipo, cantidad) VALUES
@@ -545,14 +563,27 @@ INSERT INTO partidas (campana_id, titulo, inicio, fin_previsto, modalidad, lugar
                       resumen_plantilla, resumen_texto, resumen_estado, resumen_publicado_en) VALUES
  (1, 'La noche del puente', '2026-11-07 17:00:00', '2026-11-07 21:00:00', 'en_linea', 'Discord', NULL, 'cerrada',
      '2026-11-07 17:05:00', '2026-11-07 20:50:00', 'breve', 'Cruzamos con la niebla hasta las rodillas.', 'publicado', '2026-11-07 21:30:00'),
- (1, NULL, '2026-11-21 17:00:00', NULL, 'en_linea', 'Discord', NULL, 'programada', NULL, NULL, NULL, NULL, 'sin_resumen', NULL),
+ (1, NULL, '2026-12-27 17:00:00', '2026-12-27 21:00:00', 'en_linea', 'Discord', NULL, 'programada', NULL, NULL, NULL, NULL, 'sin_resumen', NULL),
  (2, 'El puente de cuerda', '2026-11-14 16:00:00', '2026-11-14 20:00:00', 'presencial', 'Casa de Robinson · C/ Mayor 12, Madrid', NULL, 'cerrada',
      '2026-11-14 16:05:00', '2026-11-14 19:55:00', 'cronica', NULL, 'borrador', NULL),
- (2, NULL, '2026-11-28 16:00:00', '2026-11-28 20:00:00', 'presencial', 'Casa de Robinson · C/ Mayor 12, Madrid', NULL, 'programada', NULL, NULL, NULL, NULL, 'sin_resumen', NULL);
+ (2, NULL, '2026-11-28 16:00:00', '2026-11-28 20:00:00', 'presencial', 'Casa de Robinson · C/ Mayor 12, Madrid', NULL, 'programada', NULL, NULL, NULL, NULL, 'sin_resumen', NULL),
+ (1, 'El templo de la ladera', '2027-01-10 17:00:00', '2027-01-10 21:00:00', 'en_linea', 'Discord', NULL, 'programada', NULL, NULL, NULL, NULL, 'sin_resumen', NULL),
+ (3, 'Faros apagados', '2026-12-05 18:00:00', '2026-12-05 22:00:00', 'presencial', 'Casa de Breixo', NULL, 'cerrada',
+     '2026-12-05 18:10:00', '2026-12-05 21:45:00', NULL, NULL, 'sin_resumen', NULL),
+ (3, NULL, '2027-01-03 18:00:00', '2027-01-03 22:00:00', 'presencial', 'Casa de Breixo', NULL, 'programada', NULL, NULL, NULL, NULL, 'sin_resumen', NULL),
+ (4, 'La primera nevada', '2026-10-17 17:00:00', '2026-10-17 20:00:00', 'en_linea', 'Discord', NULL, 'cerrada',
+     '2026-10-17 17:00:00', '2026-10-17 20:15:00', NULL, NULL, 'sin_resumen', NULL);
 INSERT INTO partida_asistentes (partida_id, usuario_id, personaje_id, estado) VALUES
  (1, 1, 1, 'confirmada'), (1, 3, NULL, 'confirmada'),
  (3, 2, 2, 'confirmada'), (3, 3, 3, 'confirmada'), (3, 4, 4, 'confirmada'), (3, 5, 5, 'confirmada'),
- (4, 2, 2, 'confirmada'), (4, 3, 3, 'confirmada'), (4, 4, 4, 'confirmada'), (4, 5, 5, 'pendiente');
+ (4, 2, 2, 'confirmada'), (4, 3, 3, 'confirmada'), (4, 4, 4, 'confirmada'), (4, 5, 5, 'pendiente'),
+ (2, 1, 1, 'pendiente'), (5, 1, 1, 'pendiente'),
+ (6, 1, 6, 'confirmada'), (7, 1, 6, 'pendiente'), (8, 1, 7, 'confirmada');
+-- Resúmenes que escribe el jugador al guardar una partida (Modo partida → «Guardar partida»)
+INSERT INTO notas_personaje (personaje_id, seccion, titulo, contenido, partida_id) VALUES
+ (1, 'partida', 'La noche del puente', 'Cruzamos el puente con la niebla hasta las rodillas. El monje Ren nos esperaba al otro lado con medio sello en la mano. Aiko guardó la otra mitad sin decir nada al grupo.', 1),
+ (6, 'partida', 'Faros apagados', 'Encendimos el faro del cabo a tiempo, pero alguien había cambiado el aceite por agua de mar. Tomás sospecha del capitán Oyama.', 6),
+ (7, 'partida', 'La primera nevada', 'Brann forjó la primera campana. Nadie despertó, pero la nieve dejó de caer durante una hora.', 8);
 INSERT INTO partida_guion (partida_id, orden, texto, listo) VALUES
  (4, 1, 'Recordar lo ocurrido en la partida 3', TRUE),
  (4, 2, 'Escena del mercado flotante', TRUE),
@@ -584,7 +615,8 @@ INSERT INTO comunicados (id, campana_id, autor_id, asunto, mensaje, partida_id) 
 INSERT INTO comunicado_destinatarios (comunicado_id, usuario_id, leido_en) VALUES
  (1, 1, NOW()), (1, 3, NULL), (1, 4, NULL), (1, 5, NULL);
 INSERT INTO avisos (usuario_id, tipo, titulo, cuerpo, campana_id, invitacion_id, requiere_respuesta) VALUES
- (5, 'invitacion', 'Sara te invita a «Las Cenizas de Kōya»', 'D&D 5e · Japón feudal mítico · jugarías como jugador', 1, 1, TRUE);
+ (5, 'invitacion', 'Sara te invita a «Las Cenizas de Kōya»', 'D&D 5e · Japón feudal mítico · jugarías como jugador', 1, 1, TRUE),
+ (1, 'invitacion', 'Alba te invita a «El Faro de las Grullas»', 'Ryuutama · Japón Edo · jugarías como jugador', 5, 2, TRUE);
 INSERT INTO votaciones_fecha (id, campana_id, creada_por, titulo, cierra_en) VALUES
  (1, 1, 2, '¿Cuándo jugamos la partida 9?', '2026-11-26 22:00:00');
 INSERT INTO votacion_opciones (votacion_id, fecha_hora) VALUES

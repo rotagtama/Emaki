@@ -1,0 +1,138 @@
+/**
+ * Emaki · responsive/movil-app.css
+ * Móvil según el «Mockup movil» de Figma: cabecera fija, navegación inferior y formularios.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* =========================================================
+   Móvil según «Mockup movil» de Figma (390 × 844)
+   · Cabecera fija: 56px, crema, línea inferior
+   · Pie fijo: navegación de 4 sellos (Perfil va arriba)
+   · Formularios: acciones fijas abajo y sin navegación
+   ========================================================= */
+.m-bar { display: none; }
+
+@media (max-width: 720px) {
+  /* Cabecera fija */
+  .m-bar {
+    display: flex; align-items: center; gap: 8px;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 45;
+    height: calc(56px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 16px 0 16px;
+    background: var(--fondo-superficie); border-bottom: 1px solid var(--linea-suave);
+  }
+  body.m-interior .m-bar { padding-left: 4px; }
+  .m-brand { display: flex; align-items: center; gap: 8px; min-height: var(--tactil); }
+  .m-brand .name { font: 700 20px/1.1 var(--f-titular); }
+  .m-brand .kanji { font: 500 12px/1.2 var(--f-titular); color: var(--marca); }
+  .m-back { width: var(--tactil); height: var(--tactil); flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; color: var(--marca); border-radius: var(--radio-md); }
+  .m-title { flex: 1; min-width: 0; font: 700 18px/24px var(--f-titular); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-acts { display: flex; gap: 8px; margin-left: auto; flex-shrink: 0; }
+
+  .main { padding-top: calc(56px + 20px + env(safe-area-inset-top)); padding-bottom: calc(90px + 24px); }
+  .page-head .head-actions, .breadcrumb { display: none; }
+  body.m-interior .page-head .eyebrow, body.m-interior .page-head h1 { display: none; }
+  body.m-interior .page-head .titles:not(:has(> :not(.eyebrow):not(h1))) { display: none; }
+
+  /* Pie fijo: navegación inferior */
+  .nav {
+    height: auto; justify-content: stretch; gap: 0;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    background: var(--fondo-superficie); border-top: 1px solid var(--linea-suave); box-shadow: none;
+  }
+  .nav-item {
+    flex: 1 1 0; height: 56px; padding: 0; gap: 4px; flex-direction: column; justify-content: center;
+    font-size: 0; color: var(--tinta-secundaria); border-radius: var(--radio-md);
+  }
+  .nav-item::after { content: attr(data-corto); font: 500 12px/14px var(--f-texto); }
+  .nav-item[href="perfil.html"] { display: none; }
+  .nav-item .seal { width: 28px; height: 28px; border-radius: var(--radio-md); background: var(--fondo-pagina); color: var(--marca); font-size: 15px; box-shadow: none !important; }
+  .nav-item[aria-current="page"], .nav-item.is-parent { color: var(--marca); }
+  .nav-item[aria-current="page"]::after, .nav-item.is-parent::after { font-weight: 700; }
+  .nav-item[aria-current="page"] .seal, .nav-item.is-parent .seal { background: var(--marca); color: var(--sobre-marca); }
+
+  /* Pantallas sin navegación inferior (formularios, cerrar, modo partida) */
+  body.m-sin-pie .nav { display: none; }
+  body.m-sin-pie .main { padding-bottom: 24px; }
+  body.m-sin-pie .main .row:has(> button.btn-primary[type="submit"]),
+  body.m-sin-pie .main .row:has(> a.btn-primary):last-child,
+  body.m-sin-pie .main form > .btn-primary:last-child {
+    position: sticky; bottom: 0; z-index: 30;
+    margin: 0 -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--fondo-superficie); border-top: 1px solid var(--linea-suave);
+    flex-direction: column; align-items: stretch; gap: 8px;
+  }
+  body.m-sin-pie .main .row:has(> button.btn-primary[type="submit"]) > .btn,
+  body.m-sin-pie .main .row:has(> a.btn-primary):last-child > .btn { width: 100%; }
+  body.m-sin-pie .main .row:has(> button.btn-primary[type="submit"]) > .grow,
+  body.m-sin-pie .main .row:has(> a.btn-primary):last-child > .grow { display: none; }
+
+  /* Dirigir partida: modo dirección, la nota rápida sustituye a la navegación */
+  body.m-direccion #anotar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 46;
+    flex-direction: row; align-items: center; flex-wrap: nowrap; gap: 8px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--fondo-superficie); border-top: 1px solid var(--linea-suave);
+  }
+  body.m-direccion #anotar .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  body.m-direccion #anotar .input { border-radius: var(--radio-pill); }
+  body.m-direccion #anotar .btn { flex: 0 0 auto; background: var(--marca); color: var(--sobre-marca); border-color: var(--marca); }
+  body.m-direccion .main { padding-bottom: calc(76px + 24px); }
+
+  /* Tarjeta destacada: botones apilados a todo el ancho */
+  .card-feature .row:has(> .btn) { flex-direction: column; align-items: stretch; }
+  .card-feature .row:has(> .btn) > .btn { width: 100%; }
+
+  /* Fases Preparar → Dirigir → Cerrar: tres casillas iguales */
+  .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; overflow: visible; }
+  .phase-join { display: none; }
+  .phase { flex-direction: column; justify-content: center; height: 64px; padding: 4px; gap: 4px; text-align: center; border: 1px solid var(--linea-suave); background: var(--fondo-superficie); }
+  .phase small { display: none; }
+  .phase b { font-size: 15px; }
+
+  /* Partida en curso: dos botones iguales debajo */
+  .live-bar .btn { flex: 1 1 0; }
+
+  /* Mis personajes: el elenco se reduce al botón «Crear personaje» a todo el ancho */
+  .card-washi:has(> .kanji-disc) { background: none; border: 0; padding: 0 !important; }
+  .card-washi:has(> .kanji-disc) > .kanji-disc, .card-washi:has(> .kanji-disc) > .grow { display: none; }
+  .card-washi:has(> .kanji-disc) > .btn { width: 100%; }
+  .card-washi:has(> .kanji-disc) > .btn::before { content: "+"; font-size: 18px; line-height: 1; }
+
+  /* Billetes de partida: franja de color arriba y campaña en cabecera */
+  .gp .bar-c { order: -1; }
+  .gp .camp { background: var(--fondo-pagina); }
+
+  /* Acceso: atrás + ilustración centrada con 絵巻, y el formulario debajo */
+  .auth-brand { position: relative; width: 100%; padding: 8px 16px 0; background: none; align-items: center; justify-content: flex-start; gap: 8px; }
+  .auth-brand > :not(.brand-link) { display: none; }
+  .auth-brand > img:not(.brand-link) { display: block; width: auto; height: 160px; margin: 0 auto; }
+  .auth-brand > .bg-kanji-auth:not(.brand-link) { display: block; left: auto; right: 24px; top: 56px; transform: none; font-size: 56px; opacity: .16; }
+  .auth-brand .brand-link { align-self: flex-start; width: var(--tactil); height: var(--tactil); justify-content: center; font-size: 0; color: var(--marca); }
+  .auth-brand .brand-link > * { display: none; }
+  .auth-brand .brand-link::before { content: ""; width: 24px; height: 24px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / 24px no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / 24px no-repeat; }
+  .auth-form { padding: 16px 20px 40px; }
+}
+@media (max-width: 720px) {
+  /* El «← Volver» de la cabecera pasa a la flecha de la barra superior */
+  body.m-interior .page-head .titles > a.link-row:first-child { display: none; }
+  /* Mesa del GM: sello a la izquierda del título, sin estirarse */
+  .panel > .row.start { flex-direction: row !important; align-items: flex-start !important; }
+  .panel > .row.start > .seal-lg { flex: 0 0 auto; width: 48px !important; height: 48px; font-size: 26px; }
+  .quick .link { flex-shrink: 0; }
+  /* Inicio: la mascota acompaña arriba a la derecha, como en el mockup */
+  .card-feature:has(> img) { position: relative; }
+  .card-feature > img { position: absolute; top: 16px; right: 16px; width: 84px !important; height: 84px !important; }
+  .card-feature:has(> img) > .grow > :is(.kicker, h2, .serif) { padding-right: 92px; }
+}
+@media (max-width: 720px) {
+  .card-feature h2.serif { font-size: 24px !important; line-height: 32px !important; }
+  .panel .row:has(> .btn) { flex-direction: column; align-items: stretch; }
+  .panel .row:has(> .btn) > .btn { width: 100%; }
+}
+@media (max-width: 1023px) {
+  /* Tableta: dos paneles grandes no caben lado a lado */
+  .main > .row.w-full:has(> .panel + .panel) { flex-direction: column; align-items: stretch; }
+  .main > .row.w-full:has(> .panel + .panel) > .panel { width: 100%; max-width: none; }
+}

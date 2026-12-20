@@ -1,0 +1,52 @@
+/**
+ * Emaki · paginas/crear-campana.css
+ * Asistente de crear campaña.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* Asistente de crear campaña */
+.wiz { display: flex; align-items: center; gap: 12px; width: 100%; }
+.wiz .st { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: var(--sumi-suave); white-space: nowrap; text-decoration: none; }
+.wiz .n { width: 32px; height: 32px; border-radius: 999px; border: 1.5px solid var(--nezumi); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; }
+.wiz .st.done { color: var(--sumi); } .wiz .st.done .n, .wiz .st[aria-current] .n { background: var(--granate); border-color: var(--granate); color: var(--sobre-marca); }
+.wiz .st[aria-current] { color: var(--granate); font-weight: 600; }
+.wiz i { flex: 1; height: 2px; background: var(--linea); } .wiz i.done { background: var(--granate); }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.opts.c3 { grid-template-columns: repeat(3, 1fr); }
+.opt { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border: 1px solid var(--linea); border-radius: 8px; background: var(--surface); cursor: pointer; }
+.opt:has(input:checked) { background: var(--washi); border: 2px solid var(--granate); padding: 15px; }
+.opt input { appearance: none; width: 22px; height: 22px; border-radius: 999px; border: 1.5px solid var(--nezumi); background: var(--surface); margin: 0; flex-shrink: 0; order: 3; cursor: pointer; }
+.opt input:checked { border: 7px solid var(--granate); }
+.opt b { display: block; font-size: 15px; font-weight: 600; line-height: 1.4; } .opt small { font-size: 13px; color: var(--sumi-suave); line-height: 1.45; }
+.opt .sq { width: 40px; height: 40px; border-radius: 4px; background: var(--washi); color: var(--granate); display: flex; align-items: center; justify-content: center; font-family: var(--f-seal); font-size: 22px; flex-shrink: 0; }
+.opt:has(input:checked) .sq { background: var(--granate); color: var(--sobre-marca); }
+.chip-t { height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--nezumi); background: var(--surface); font: 500 13px var(--f-sans); cursor: pointer; }
+.chip-t[aria-pressed="true"] { background: var(--granate); border-color: var(--granate); color: var(--sobre-marca); }
+.chip-t[aria-pressed="true"]::before { content: "✓ "; }
+.drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 120px; border: 1px dashed var(--nezumi); border-radius: 8px; background: var(--washi); font-size: 13px; color: var(--sumi-suave); cursor: pointer; }
+.counter { display: flex; align-items: center; gap: 8px; }
+.counter button { width: 44px; height: 44px; border-radius: 4px; border: 1.5px solid var(--granate); background: var(--surface); color: var(--granate); font: 600 20px var(--f-sans); cursor: pointer; }
+.counter button + output + button { background: var(--granate); color: var(--sobre-marca); }
+.counter output { width: 40px; text-align: center; font: 700 18px var(--f-serif); }
+.inv { display: inline-flex; align-items: center; gap: 8px; padding: 4px 6px 4px 4px; border-radius: 8px; background: var(--washi); font-size: 14px; font-weight: 500; }
+.inv button { width: 24px; height: 24px; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.pv-tag { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500; background: var(--washi); color: var(--sumi-suave); }
+.pv-tag.ai { background: var(--ai-tinte); color: var(--bero-ai); } .pv-tag.sk { background: var(--sakura); color: var(--sumi); } .pv-tag.ok { background: var(--surface); border: 1px solid var(--matsuba); color: var(--matsuba); }
+.av-card { display: flex; gap: 16px; align-items: flex-start; padding: 24px; border-radius: 8px; background: var(--surface); border: 1px solid var(--linea); width: 100%; }
+.av-card.inv-card { background: var(--washi); border: 1.5px solid var(--granate); }
+.av-card .sq { width: 40px; height: 40px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: var(--f-seal); font-size: 22px; flex-shrink: 0; background: var(--washi); color: var(--granate); }
+.av-card.inv-card .sq { width: 44px; height: 44px; font-size: 25px; background: var(--granate); color: var(--sobre-marca); }
+.av-card .av-quote { background: var(--washi); border-radius: 4px; padding: 12px; font-size: 14px; width: 100%; }
+.av-card .dot-new { width: 8px; height: 8px; border-radius: 999px; background: var(--shu); flex-shrink: 0; }
+.av-card.read .dot-new { visibility: hidden; }
+.counter.sm button { width: 36px; height: 36px; }
+.counter.sm output { width: 32px; }
+.counter.xs button { width: 36px; height: 36px; } .counter.xs output { width: 28px; font-size: 16px; }
+.sec-h { display: flex; align-items: center; gap: 12px; }
+.sec-h .n { width: 32px; height: 32px; border-radius: 4px; background: var(--granate); color: var(--sobre-marca); display: flex; align-items: center; justify-content: center; font-family: var(--f-seal); font-size: 18px; }
+.attr-box { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; border-radius: 8px; background: var(--washi); }
+.lvl-box { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 8px; border: 1px solid var(--linea); }
+.skill { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 6px 0 12px; border-radius: 999px; background: var(--washi); font-size: 13px; font-weight: 500; color: var(--sumi-suave); }
+.skill button { border: 0; background: none; cursor: pointer; width: 24px; height: 24px; font-size: 14px; color: var(--sumi-suave); }
+.mini-btn { width: 36px; height: 36px; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; }
+.mini-btn:hover { background: var(--washi); }

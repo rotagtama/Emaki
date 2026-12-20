@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Estadísticas y logros · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/nucleo/api.js"></script>
+  <script src="../js/nucleo/dom.js"></script>
+  <script src="../js/nucleo/formato.js"></script>
+  <script src="../js/nucleo/sesion.js"></script>
+  <script src="../js/nucleo/estados.js"></script>
+  <script src="../js/nucleo/notificacion.js"></script>
+  <script src="../js/nucleo/sondeo.js"></script>
+  <script src="../js/nucleo/validacion.js"></script>
 </head>
 <body class="pg-estadisticas m-interior">
 <div class="app">
@@ -34,46 +42,13 @@
       </div>
       <div class="head-actions">
         <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a>
-        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
         <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="../img/iconos/icono-perfil-granate-22.svg" alt=""></a>
       </div>
     </header>
 
-    <div class="row start wrap g24">
-      <div class="card stat"><span class="bar-accent" style="background:var(--ai)"></span><span class="num">12</span><span class="sm muted">Partidas jugadas</span></div>
-      <div class="card stat"><span class="bar-accent" style="background:var(--sakura)"></span><span class="num">86 h</span><span class="sm muted">Horas en la mesa</span></div>
-      <div class="card stat"><span class="bar-accent" style="background:var(--ai)"></span><span class="num">4</span><span class="sm muted">Campañas</span></div>
-      <div class="card stat"><span class="bar-accent" style="background:var(--sakura)"></span><span class="num">9</span><span class="sm muted">Partidas dirigidas</span></div>
-    </div>
-
-    <div class="row start g24">
-      <section class="card grow" style="gap:20px">
-        <h2 class="h2">Horas jugadas por mes</h2>
-        <div class="bars" role="img" aria-label="Horas por mes: junio 6, julio 10, agosto 4, septiembre 14, octubre 18, noviembre 12">
-          <div><span class="medium">6 h</span><span class="b" style="height:60px"></span><span class="muted">Jun</span></div>
-          <div><span class="medium">10 h</span><span class="b" style="height:100px"></span><span class="muted">Jul</span></div>
-          <div><span class="medium">4 h</span><span class="b" style="height:40px"></span><span class="muted">Ago</span></div>
-          <div><span class="medium">14 h</span><span class="b" style="height:140px"></span><span class="muted">Sep</span></div>
-          <div><span class="medium">18 h</span><span class="b" style="height:180px; background:var(--sakura)"></span><span class="muted">Oct</span></div>
-          <div><span class="medium">12 h</span><span class="b" style="height:120px"></span><span class="muted">Nov</span></div>
-        </div>
-        <p class="sm muted">Cada barra muestra su valor en horas. El mes con más horas va en sakura y además es el de la cifra más alta.</p>
-      </section>
-
-      <section class="fx card" style="width:420px; flex-shrink:0; gap:20px">
-        <h2 class="h2">Medallas</h2>
-        <div class="row start g12">
-          <div class="medal"><span class="disc">★</span><span class="small medium">Primer tramo</span><span class="xs muted">Conseguida</span></div>
-          <div class="medal"><span class="disc">★</span><span class="small medium">Cronista</span><span class="xs muted">Conseguida</span></div>
-          <div class="medal"><span class="disc">★</span><span class="small medium">Mesa fiel</span><span class="xs muted">Conseguida</span></div>
-        </div>
-        <div class="row start g12">
-          <div class="medal"><span class="disc">★</span><span class="small medium">Diez partidas</span><span class="xs muted">Conseguida</span></div>
-          <div class="medal"><span class="disc locked">—</span><span class="small medium">Narrador</span><span class="xs muted">Bloqueada</span></div>
-          <div class="medal"><span class="disc locked">—</span><span class="small medium">Cartógrafo</span><span class="xs muted">Bloqueada</span></div>
-        </div>
-      </section>
-    </div>
+    <!-- Sección sin datos en el Sprint 1: estado vacío de Figma (js/nucleo/estados.js) -->
+    <div class="w-full" data-estado-vacio="estadisticas"></div>
   </main>
 </div>
 </body>

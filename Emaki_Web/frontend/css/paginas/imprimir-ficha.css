@@ -1,0 +1,21 @@
+/**
+ * Emaki · paginas/imprimir-ficha.css
+ * Vista de impresión de la ficha.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* Imprimir ficha */
+.print-stage { flex: 1; display: flex; justify-content: center; padding: 32px; border-radius: 8px; background: var(--washi); }
+.a4 { width: 480px; min-height: 680px; padding: 36px; background: var(--surface); border: 1px solid var(--linea); box-shadow: 0 8px 12px rgba(0,0,0,.1); display: flex; flex-direction: column; gap: 14px; transition: aspect-ratio .2s; }
+.a4.carta { min-height: 621px; }
+.a4 .retrato { width: 96px; height: 96px; border-radius: 4px; border: 1px dashed var(--nezumi); background: var(--sakura-tinte); display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--sumi-suave); flex-shrink: 0; }
+.a4 .d { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 10px; border-radius: 8px; background: var(--washi); font-size: 13px; color: var(--sumi-suave); }
+.a4 .d.o { background: var(--surface); border: 1px solid var(--linea); }
+.a4 .d b { font: 700 18px/1.2 var(--f-serif); color: var(--sumi); }
+.a4 .rule { height: 1px; background: var(--linea); margin-top: 10px; }
+.a4.bn { filter: grayscale(1); }
+@media print {
+  body * { visibility: hidden; }
+  .a4, .a4 * { visibility: visible; }
+  .a4 { position: absolute; inset: 0; width: auto; box-shadow: none; border: 0; }
+}

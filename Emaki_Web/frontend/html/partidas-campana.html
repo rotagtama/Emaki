@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Partidas de la campaña · Bosque Hueco · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/nucleo/api.js"></script>
+  <script src="../js/nucleo/dom.js"></script>
+  <script src="../js/nucleo/formato.js"></script>
+  <script src="../js/nucleo/sesion.js"></script>
+  <script src="../js/nucleo/estados.js"></script>
+  <script src="../js/nucleo/notificacion.js"></script>
+  <script src="../js/nucleo/sondeo.js"></script>
+  <script src="../js/nucleo/validacion.js"></script>
 </head>
 <body class="pg-partidas-campana m-interior">
 <div class="app">
@@ -31,72 +39,18 @@
     <header class="page-head">
       <div class="titles">
         <a class="link link-row" href="campanas-diriges.html">← Campañas que diriges</a>
-        <div class="ctx"><a class="ctx-pill camp" href="gestionar-campana.html"><span class="s">巻</span>Campaña: Bosque Hueco</a></div>
         <p class="eyebrow">管理／</p>
-        <h1 class="h1">Bosque Hueco</h1>
-        <p class="lead">Gestionar campaña · Eres el GM · Ryuutama · 4 jugadores</p>
+        <h1 class="h1">Partidas de la campaña</h1>
+        <p class="lead">Las herramientas del GM llegan en el Sprint 2.</p>
       </div>
       <div class="head-actions">
         <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a>
-        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
         <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="../img/iconos/icono-perfil-granate-22.svg" alt=""></a>
       </div>
     </header>
 
-    <nav class="tabs" aria-label="Secciones">
-      <a class="tab" href="gestionar-campana.html">Resumen</a>
-      <a class="tab is-active" href="partidas-campana.html" aria-current="page">Partidas</a>
-      <a class="tab" href="grupo-visibilidad.html">Jugadores</a>
-      <a class="tab" href="comunicados.html">Comunicados</a>
-      <a class="tab" href="ajustes-campana.html">Ajustes</a>
-    </nav>
-
-    <div class="row between w-full">
-      <div class="col g4"><h2 class="h2">Partidas de la campaña</h2><p class="sm muted">El número de cada partida se asigna solo, en orden. Las celebradas quedan cerradas.</p></div>
-      <a class="btn btn-primary btn-r10" href="crear-partida.html"><img src="../img/iconos/icono-mas-blanco-18.svg" width="18" height="18" alt="">Crear partida</a>
-    </div>
-    <h3 class="xs semibold granate">Próximas · 2</h3>
-    <article class="sesion">
-      <div class="fecha prox"><small>Sáb</small><b>28</b><small>Nov</small></div>
-      <div class="col g6 grow">
-        <div class="row g10"><h3>Partida 4</h3><span class="pill ok">3 de 4 confirmados</span></div>
-        <div class="row g20"><span class="meta"><img src="../img/iconos/icono-reloj-gris-16.svg" width="16" height="16" alt="">17:00 – 21:00</span><span class="meta"><img src="../img/iconos/icono-ubicacion-gris-16.svg" width="16" height="16" alt="">Casa de Robinson · C/ Mayor 12</span></div>
-      </div>
-      <div class="row g10"><a class="btn btn-secondary btn-sm" href="editar-partida.html"><img src="../img/iconos/icono-editar-granate-18.svg" width="18" height="18" alt="">Editar</a><a class="btn btn-primary btn-sm" href="preparar-partida.html">Preparar</a></div>
-    </article>
-    <article class="sesion">
-      <div class="fecha prox"><small>Sáb</small><b>12</b><small>Dic</small></div>
-      <div class="col g6 grow">
-        <div class="row g10"><h3>Partida 5</h3><span class="pill wait">Sin confirmar</span></div>
-        <div class="row g20"><span class="meta"><img src="../img/iconos/icono-reloj-gris-16.svg" width="16" height="16" alt="">17:00 – 21:00</span><span class="meta"><img src="../img/iconos/icono-enlace-gris-16.svg" width="16" height="16" alt="">En línea · Discord de la mesa</span></div>
-      </div>
-      <div class="row g10"><a class="btn btn-secondary btn-sm" href="editar-partida.html"><img src="../img/iconos/icono-editar-granate-18.svg" width="18" height="18" alt="">Editar</a><a class="btn btn-primary btn-sm" href="preparar-partida.html">Preparar</a></div>
-    </article>
-    <h3 class="xs semibold granate">Celebradas · 3</h3>
-    <article class="sesion">
-      <div class="fecha "><small>Jue</small><b>12</b><small>Nov</small></div>
-      <div class="col g6 grow">
-        <div class="row g10"><h3>Partida 3</h3><span class="pill done">Celebrada</span></div>
-        <div class="row g20"><span class="meta"><img src="../img/iconos/icono-reloj-gris-16.svg" width="16" height="16" alt="">18:00 – 22:00</span><span class="meta"><img src="../img/iconos/icono-ubicacion-gris-16.svg" width="16" height="16" alt="">Casa de Breixo</span></div>
-      </div>
-      <div class="row g10"><span class="meta" style="font-size:13px"><img src="../img/iconos/icono-candado-gris-16.svg" width="16" height="16" alt="">Ya no se puede editar</span><a class="btn btn-secondary btn-sm" href="cerrar-partida.html">Ver resumen</a></div>
-    </article>
-    <article class="sesion">
-      <div class="fecha "><small>Mié</small><b>29</b><small>Oct</small></div>
-      <div class="col g6 grow">
-        <div class="row g10"><h3>Partida 2</h3><span class="pill done">Celebrada</span></div>
-        <div class="row g20"><span class="meta"><img src="../img/iconos/icono-reloj-gris-16.svg" width="16" height="16" alt="">18:00 – 21:30</span><span class="meta"><img src="../img/iconos/icono-enlace-gris-16.svg" width="16" height="16" alt="">En línea · Discord de la mesa</span></div>
-      </div>
-      <div class="row g10"><span class="meta" style="font-size:13px"><img src="../img/iconos/icono-candado-gris-16.svg" width="16" height="16" alt="">Ya no se puede editar</span><a class="btn btn-secondary btn-sm" href="cerrar-partida.html">Ver resumen</a></div>
-    </article>
-    <article class="sesion">
-      <div class="fecha "><small>Mié</small><b>15</b><small>Oct</small></div>
-      <div class="col g6 grow">
-        <div class="row g10"><h3>Partida 1</h3><span class="pill done">Celebrada</span></div>
-        <div class="row g20"><span class="meta"><img src="../img/iconos/icono-reloj-gris-16.svg" width="16" height="16" alt="">18:00 – 21:00</span><span class="meta"><img src="../img/iconos/icono-ubicacion-gris-16.svg" width="16" height="16" alt="">Casa de Robinson · C/ Mayor 12</span></div>
-      </div>
-      <div class="row g10"><span class="meta" style="font-size:13px"><img src="../img/iconos/icono-candado-gris-16.svg" width="16" height="16" alt="">Ya no se puede editar</span><a class="btn btn-secondary btn-sm" href="cerrar-partida.html">Ver resumen</a></div>
-    </article>
+    <div class="w-full" data-estado-vacio="en-construccion-gm"></div>
   </main>
 </div>
 </body>

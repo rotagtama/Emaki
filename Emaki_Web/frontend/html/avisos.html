@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Avisos · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/nucleo/api.js"></script>
+  <script src="../js/nucleo/dom.js"></script>
+  <script src="../js/nucleo/formato.js"></script>
+  <script src="../js/nucleo/sesion.js"></script>
+  <script src="../js/nucleo/estados.js"></script>
+  <script src="../js/nucleo/notificacion.js"></script>
+  <script src="../js/nucleo/sondeo.js"></script>
+  <script src="../js/nucleo/validacion.js"></script>
 </head>
 <body class="pg-avisos m-interior">
 <div class="app">
@@ -32,79 +40,14 @@
       </div>
       <div class="head-actions">
         <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a>
-        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
         <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="../img/iconos/icono-perfil-granate-22.svg" alt=""></a>
       </div>
     </header>
 
-    <div class="row between w-full">
-      <div class="row g8" role="radiogroup" aria-label="Filtrar avisos" id="flt"><button class="tag tag-granate" type="button" role="radio" aria-checked="true" data-f="all">Todos</button><button class="tag tag-outline" type="button" role="radio" aria-checked="false" data-f="pend">Pendientes (2)</button><button class="tag tag-outline" type="button" role="radio" aria-checked="false" data-f="com">Comunicados</button><button class="tag tag-outline" type="button" role="radio" aria-checked="false" data-f="gm">Como GM</button></div>
-      <button class="granate sm medium" style="background:none; border:0; text-decoration:underline; min-height:44px; cursor:pointer" type="button" id="leer">Marcar todo como leído</button>
-    </div>
-    <div class="row start g24 w-full">
-      <div class="col g16 grow" id="lista">
-        <h2 class="xs semibold granate" data-g="pend">Pendientes · necesitan tu respuesta</h2>
-        <article class="av-card inv-card" data-k="pend">
-          <span class="sq">招</span>
-          <div class="col g6 grow"><b class="semibold" style="font-size:16px">Sara te invita a «Las Cenizas de Kōya»</b><p class="sm muted">D&amp;D 5e · Japón feudal mítico · jugarías como jugador · hace 1 h</p><p class="muted" style="font-size:15px">«Nos falta una exploradora para el viaje al templo. ¿Te animas?»</p>
-            <div class="row g10"><a class="btn btn-primary btn-sm btn-r10" href="campana.html"><img src="../img/iconos/icono-check-blanco-18.svg" width="18" height="18" alt="">Aceptar</a><button class="btn btn-secondary btn-sm btn-r10" type="button" data-rechazar>Rechazar</button><span class="small muted">Si rechazas, avisaremos a quien te invitó.</span></div></div>
-        </article>
-        <article class="av-card inv-card" data-k="pend">
-          <span class="sq">招</span>
-          <div class="col g6 grow"><b class="semibold" style="font-size:16px">Breixo te invita a «La Costa de Sal»</b><p class="sm muted">Ryuutama · Costa y piratas · 2 plazas libres · ayer</p>
-            <div class="row g10"><a class="btn btn-primary btn-sm btn-r10" href="campana.html"><img src="../img/iconos/icono-check-blanco-18.svg" width="18" height="18" alt="">Aceptar</a><button class="btn btn-secondary btn-sm btn-r10" type="button" data-rechazar>Rechazar</button><span class="small muted">Si rechazas, avisaremos a quien te invitó.</span></div></div>
-        </article>
-        <h2 class="xs semibold granate" style="letter-spacing:.08em" data-g="com">Hoy</h2>
-        <article class="av-card" data-k="com">
-          <span class="sq">告</span>
-          <div class="col g6 grow"><b class="medium" style="font-size:15px">Comunicado de Sara · Las Cenizas de Kōya</b><p class="small muted">La partida 8 pasa a las 19:00 · hace 3 h</p><p class="av-quote">«Empezamos una hora más tarde el sábado. Mismo enlace de Discord.»</p><a class="granate sm medium" style="text-decoration:underline; min-height:32px; display:inline-flex; align-items:center" href="calendario.html">Ver la partida en el calendario</a></div>
-          <span class="dot-new" aria-label="Sin leer"></span>
-        </article>
-        <article class="av-card" data-k="com">
-          <span class="sq" style="background:var(--sakura-tinte); color:var(--kurenai)">去</span>
-          <div class="col g6 grow"><b class="medium" style="font-size:15px">Héctor te ha quitado de «El Valle Dormido»</b><p class="small muted">hace 5 h · la campaña ya no aparece en tu lista</p><p class="av-quote" style="background:var(--sakura-tinte)">Motivo: «La campaña cambia de horario entre semana y no podrás asistir. ¡Gracias por jugar!»</p></div>
-          <span class="dot-new" aria-label="Sin leer"></span>
-        </article>
-        <h2 class="xs semibold granate" data-g="gm">Como GM · bosque hueco</h2>
-        <article class="av-card read" data-k="gm">
-          <span class="sq" style="background:var(--ai-tinte); color:var(--bero-ai)">諾</span>
-          <div class="col g6 grow"><b class="medium" style="font-size:15px">Alba ha aceptado tu invitación a «Bosque Hueco»</b><p class="small muted">hace 3 días · ya forma parte del grupo</p><a class="granate sm medium" style="text-decoration:underline; min-height:32px; display:inline-flex; align-items:center" href="grupo-visibilidad.html">Ver jugadores</a></div>
-        </article>
-        <article class="av-card read" data-k="gm">
-          <span class="sq">否</span>
-          <div class="col g6 grow"><b class="medium" style="font-size:15px">Iván Soto ha rechazado tu invitación a «Bosque Hueco»</b><p class="small muted">hace 4 días</p><p class="av-quote">«Este trimestre no puedo, ¡otra vez será!»</p></div>
-        </article>
-      </div>
-      <aside class="fx col g24" style="width:360px; flex-shrink:0">
-        <section class="card" style="gap:4px; border-radius:16px">
-          <h2 class="h2">Tus avisos</h2>
-          <dl style="margin:0"><div class="dato"><dt style="width:120px">Pendientes</dt><dd id="n-pend">2 invitaciones</dd></div><div class="dato"><dt style="width:120px">Sin leer</dt><dd id="n-leer">2</dd></div></dl>
-          <a class="granate sm medium" style="text-decoration:underline; min-height:44px; display:inline-flex; align-items:center" href="perfil.html">Preferencias de avisos</a>
-        </section>
-        <p class="info"><img src="../img/iconos/icono-info-indigo-18.svg" width="18" height="18" alt="">Las invitaciones se quedan arriba hasta que respondas. Al aceptar, la campaña aparece como «Activa» en Mis partidas.</p>
-      </aside>
-    </div>
+    <!-- Sección sin datos en el Sprint 1: estado vacío de Figma (js/nucleo/estados.js) -->
+    <div class="w-full" data-estado-vacio="avisos"></div>
   </main>
 </div>
-<script>
-  const cards = () => [...document.querySelectorAll(".av-card")];
-  const contar = () => {
-    const p = document.querySelectorAll('.av-card[data-k="pend"]').length;
-    document.getElementById("n-pend").textContent = p === 1 ? "1 invitación" : `${p} invitaciones`;
-    document.getElementById("n-leer").textContent = document.querySelectorAll(".av-card:not(.read):not(.inv-card)").length;
-    document.querySelector('[data-f="pend"]').textContent = `Pendientes (${p})`;
-  };
-  // Filtros
-  document.getElementById("flt").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    b.parentElement.querySelectorAll("button").forEach(x => { x.setAttribute("aria-checked", x === b); x.className = "tag " + (x === b ? "tag-granate" : "tag-outline"); });
-    const f = b.dataset.f;
-    cards().forEach(c => c.hidden = f !== "all" && c.dataset.k !== f);
-    document.querySelectorAll("[data-g]").forEach(h => h.hidden = f !== "all" && h.dataset.g !== f);
-  });
-  // Rechazar invitación y marcar como leído
-  document.querySelectorAll("[data-rechazar]").forEach(b => b.addEventListener("click", () => { b.closest(".av-card").remove(); contar(); }));
-  document.getElementById("leer").addEventListener("click", () => { cards().forEach(c => c.classList.add("read")); contar(); });
-</script>
 </body>
 </html>

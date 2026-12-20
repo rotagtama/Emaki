@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mis partidas · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
-  <script src="../js/validacion.js"></script>
+  <script src="../js/nucleo/api.js"></script>
+  <script src="../js/nucleo/dom.js"></script>
+  <script src="../js/nucleo/formato.js"></script>
+  <script src="../js/nucleo/sesion.js"></script>
+  <script src="../js/nucleo/estados.js"></script>
+  <script src="../js/nucleo/notificacion.js"></script>
+  <script src="../js/nucleo/sondeo.js"></script>
+  <script src="../js/nucleo/validacion.js"></script>
+  <script src="../js/paginas/mis-partidas.js"></script>
 </head>
 <body class="pg-mis-partidas m-raiz">
 <div class="app">
@@ -33,75 +41,77 @@
       </div>
       <div class="head-actions">
         <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a>
-        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
         <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="../img/iconos/icono-perfil-granate-22.svg" alt=""></a>
       </div>
     </header>
 
-    <form class="banner-dark" action="campana.html" aria-label="Unirse a una campaña" data-validar novalidate>
+    <form class="banner-dark" id="form-codigo" aria-label="Unirse a una campaña" novalidate>
       <div class="col g4 grow">
         <h2 class="h2" style="color:var(--sakura)">¿Te han invitado a una mesa?</h2>
         <p class="md">Escribe el código que te ha pasado tu GM y entra en la campaña.</p>
       </div>
       <label class="fx field" style="width:280px">
         <span class="label">Código de la mesa</span>
-        <input class="input" style="color:var(--sumi)" name="codigo_mesa" value="KOYA-4821" required pattern="[A-Za-z]{3,8}-[0-9]{4}" autocomplete="off" data-msg-required="Escribe el código que te ha pasado tu GM" data-msg-pattern="El código tiene este formato: KOYA-4821">
+        <input class="input" style="color:var(--sumi)" id="codigo" name="codigo_mesa" placeholder="KOYA-4821" required pattern="[A-Za-z]{3,8}-[0-9]{4}" autocomplete="off" data-msg-required="Escribe el código que te ha pasado tu GM" data-msg-pattern="El código tiene este formato: KOYA-4821">
       </label>
       <button class="btn btn-sakura" type="submit">Unirme</button>
     </form>
 
     <div class="row between">
-      <div class="row g8" role="group" aria-label="Filtrar por estado">
-        <button class="tag tag-granate" style="height:36px; padding:0 12px" aria-pressed="true">Activas (2)</button>
-        <button class="tag tag-outline" style="height:36px; padding:0 12px" aria-pressed="false">En pausa (1)</button>
-        <button class="tag tag-outline" style="height:36px; padding:0 12px" aria-pressed="false">Terminadas (2)</button>
+      <div class="row g8" role="group" aria-label="Filtrar por estado" id="filtros">
+        <button class="tag tag-granate" style="height:36px; padding:0 12px" type="button" aria-pressed="true" data-filtro="activa">Activas (<span data-cuenta="activa">0</span>)</button>
+        <button class="tag tag-outline" style="height:36px; padding:0 12px" type="button" aria-pressed="false" data-filtro="en_pausa">En pausa (<span data-cuenta="en_pausa">0</span>)</button>
+        <button class="tag tag-outline" style="height:36px; padding:0 12px" type="button" aria-pressed="false" data-filtro="terminada">Terminadas (<span data-cuenta="terminada">0</span>)</button>
       </div>
-      <label class="row g10 sm medium">Ocultar terminadas <input class="switch" type="checkbox" checked></label>
+      <label class="row g10 sm medium">Ocultar terminadas <input class="switch" type="checkbox" id="ocultar-terminadas" checked></label>
     </div>
 
-    <div class="grid-3">
-      <article class="card card-media">
-        <div class="cover">Portada</div>
-        <div class="body">
-          <div class="row between g8"><h2 class="serif" style="font-size:19px; line-height:1.35">Las Cenizas de Kōya</h2><span class="tag tag-matsuba">Activa</span></div>
-          <p class="sm muted">GM: Sara · D&amp;D 5e</p>
-          <p class="medium">Próxima: sáb 21 · 18:00</p>
-          <div style="height:8px"></div>
-          <a class="btn btn-secondary btn-block" href="campana.html">Entrar en la campaña</a>
-        </div>
-      </article>
-      <article class="card card-media">
-        <div class="cover">Portada</div>
-        <div class="body">
-          <div class="row between g8"><h2 class="serif" style="font-size:19px; line-height:1.35">La Costa de Sal</h2><span class="tag tag-matsuba">Activa</span></div>
-          <p class="sm muted">GM: Breixo · Ryuutama</p>
-          <p class="medium">Próxima: sáb 14 · 17:00</p>
-          <div style="height:8px"></div>
-          <a class="btn btn-secondary btn-block" href="campana.html">Entrar en la campaña</a>
-        </div>
-      </article>
-      <article class="card card-media">
-        <div class="cover">Portada</div>
-        <div class="body">
-          <div class="row between g8"><h2 class="serif" style="font-size:19px; line-height:1.35">El Valle Dormido</h2><span class="tag tag-outline">En pausa</span></div>
-          <p class="sm muted">GM: Héctor · Fate</p>
-          <p class="medium">Sin fecha</p>
-          <div style="height:8px"></div>
-          <a class="btn btn-secondary btn-block" href="campana.html">Entrar en la campaña</a>
-        </div>
-      </article>
-    </div>
+    <!-- Las tarjetas las pinta js/paginas/mis-partidas.js con los datos del servidor -->
+    <div class="grid-3" id="lista-campanas" aria-live="polite"></div>
 
     <p class="row g8 sm muted">¿Diriges tú? Tus campañas como GM están en la <a class="link link-row" href="mesa-gm.html">Mesa del GM</a></p>
 
-    <section class="card card-washi card-lg row g16" style="box-shadow:none">
+    <section class="card card-washi card-lg row g16" style="box-shadow:none" id="aviso-terminadas" hidden>
       <span class="seal-light" aria-hidden="true">終</span>
       <div class="col g2 grow">
-        <p class="semibold">2 campañas terminadas ocultas</p>
+        <p class="semibold"><span id="num-terminadas">0</span> campañas terminadas ocultas</p>
         <p class="small muted">Las campañas terminadas guardan su diario y sus partidas, pero no salen en la lista.</p>
       </div>
-      <button class="btn btn-secondary btn-sm" type="button" style="border-radius:10px">Mostrar</button>
+      <button class="btn btn-secondary btn-sm" type="button" style="border-radius:10px" id="mostrar-terminadas">Mostrar</button>
     </section>
+
+    <!-- Tarjeta de campaña (mismo marcado que el mockup) -->
+    <template id="tpl-campana">
+      <article class="card card-media">
+        <div class="cover" aria-hidden="true"></div>
+        <div class="body">
+          <div class="row between g8"><h2 class="serif" style="font-size:19px; line-height:1.35" data-campo="titulo"></h2><span class="tag" data-campo="estado"></span></div>
+          <p class="sm muted" data-campo="meta"></p>
+          <p class="medium" data-campo="proxima"></p>
+          <p class="sm" data-campo="personaje"></p>
+          <div style="height:8px"></div>
+          <a class="btn btn-secondary btn-block" data-enlace>Entrar en la campaña</a>
+        </div>
+      </article>
+    </template>
+
+    <!-- Propuesta de un GM: se acepta (pasa a la lista) o se rechaza (desaparece) -->
+    <template id="tpl-invitacion">
+      <article class="card card-media" style="outline:2px solid var(--sakura); outline-offset:-2px">
+        <div class="cover" aria-hidden="true"></div>
+        <div class="body">
+          <div class="row between g8"><h2 class="serif" style="font-size:19px; line-height:1.35" data-campo="titulo"></h2><span class="tag tag-sakura">Invitación</span></div>
+          <p class="sm muted" data-campo="meta"></p>
+          <p class="sm" data-campo="mensaje"></p>
+          <div style="height:8px"></div>
+          <div class="row g8">
+            <button class="btn btn-primary grow" type="button" data-responder="aceptar">Aceptar</button>
+            <button class="btn btn-secondary grow" type="button" data-responder="rechazar">Rechazar</button>
+          </div>
+        </div>
+      </article>
+    </template>
   </main>
 </div>
 </body>

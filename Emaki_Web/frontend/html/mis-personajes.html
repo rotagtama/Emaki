@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mis personajes · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/nucleo/api.js"></script>
+  <script src="../js/nucleo/dom.js"></script>
+  <script src="../js/nucleo/formato.js"></script>
+  <script src="../js/nucleo/sesion.js"></script>
+  <script src="../js/nucleo/estados.js"></script>
+  <script src="../js/nucleo/notificacion.js"></script>
+  <script src="../js/nucleo/sondeo.js"></script>
+  <script src="../js/nucleo/validacion.js"></script>
+  <script src="../js/componentes/dialogo-borrar-personaje.js"></script>
+  <script src="../js/paginas/mis-personajes.js"></script>
 </head>
 <body class="pg-mis-personajes m-raiz">
 <div class="app">
@@ -32,7 +42,7 @@
       </div>
       <div class="head-actions">
         <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a>
-        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
         <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="../img/iconos/icono-perfil-granate-22.svg" alt=""></a>
       </div>
     </header>
@@ -41,132 +51,58 @@
       <span class="kanji-disc" aria-hidden="true">人</span>
       <div class="col g4 grow">
         <p class="kicker">Tu elenco</p>
-        <h2 class="serif" style="font-size:26px; line-height:1.3">4 personajes en 3 campañas</h2>
+        <h2 class="serif" style="font-size:26px; line-height:1.3" data-campo="resumen">Tus personajes</h2>
         <p class="lead">Están todos aquí, juegues donde juegues. Abre una ficha para consultarla o edítala cuando suba de nivel.</p>
       </div>
       <a class="btn btn-primary btn-lg" href="crear-personaje.html">Crear personaje</a>
     </section>
 
     <div class="row between">
-      <div class="row g8" role="group" aria-label="Filtrar por estado">
-        <button class="tag tag-granate" aria-pressed="true">Todos (4)</button>
-        <button class="tag tag-outline" aria-pressed="false">Activos (2)</button>
-        <button class="tag tag-outline" aria-pressed="false">En pausa (1)</button>
-        <button class="tag tag-outline" aria-pressed="false">Retirados (1)</button>
+      <div class="row g8" role="group" aria-label="Filtrar por estado" id="filtros">
+        <button class="tag tag-granate" type="button" aria-pressed="true" data-filtro="todos">Todos (<span data-cuenta="todos">0</span>)</button>
+        <button class="tag tag-outline" type="button" aria-pressed="false" data-filtro="activo">Activos (<span data-cuenta="activo">0</span>)</button>
+        <button class="tag tag-outline" type="button" aria-pressed="false" data-filtro="en_pausa">En pausa (<span data-cuenta="en_pausa">0</span>)</button>
+        <button class="tag tag-outline" type="button" aria-pressed="false" data-filtro="retirado">Retirados (<span data-cuenta="retirado">0</span>)</button>
+        <button class="tag tag-outline" type="button" aria-pressed="false" data-filtro="deshabilitado" hidden>Deshabilitados (<span data-cuenta="deshabilitado">0</span>)</button>
       </div>
-      <input class="fx pill-search" style="width:320px" type="search" placeholder="Buscar por nombre o campaña…" aria-label="Buscar personaje">
+      <input class="fx pill-search" style="width:320px" type="search" id="buscar" placeholder="Buscar por nombre o campaña…" aria-label="Buscar personaje">
     </div>
 
-    <div class="grid-2">
-      <!-- Aiko -->
-      <article class="card" style="gap:16px">
-        <div class="row g16">
-          <div class="portrait" style="background:var(--ai-tinte)">Retrato</div>
-          <div class="col g2 grow">
-            <div class="row between g8"><h3 class="h2">Aiko, la errante</h3><span class="tag tag-matsuba">Activo</span></div>
-            <p class="sm muted">Exploradora · Nivel 4</p>
-            <p class="sm medium">Las Cenizas de Kōya</p>
-          </div>
-        </div>
-        <div class="col g6">
-          <div class="row between sm"><span class="medium">Puntos de vida</span><span class="muted">24 / 31</span></div>
-          <div class="hp" role="progressbar" aria-valuenow="24" aria-valuemax="31" aria-label="Puntos de vida"><span style="width:77%"></span></div>
-        </div>
-        <div class="row g12">
-          <a class="btn btn-secondary grow" href="ficha-personaje.html">Ver ficha</a>
-          <a class="btn btn-primary grow" href="editar-personaje.html">Editar</a>
-        </div>
-        <div class="row g8">
-          <a class="btn-play" href="modo-partida.html"><img class="icon-md" src="../img/iconos/icono-play-tinta-18.svg" alt="">Jugar</a>
-          <span class="grow"></span>
-          <a class="mini-link" href="imprimir-ficha.html"><img src="../img/iconos/icono-imprimir-granate-16.svg" width="16" height="16" alt="">PDF</a>
-          <a class="mini-link danger" href="borrar-personaje.html"><img src="../img/iconos/icono-papelera-error-16.svg" width="16" height="16" alt="">Borrar</a>
-        </div>
-      </article>
-
-      <!-- Tomás -->
-      <article class="card" style="gap:16px">
-        <div class="row g16">
-          <div class="portrait" style="background:var(--sakura-tinte)">Retrato</div>
-          <div class="col g2 grow">
-            <div class="row between g8"><h3 class="h2">Tomás Vela</h3><span class="tag tag-matsuba">Activo</span></div>
-            <p class="sm muted">Navegante · Nivel 2</p>
-            <p class="sm medium">La Costa de Sal</p>
-          </div>
-        </div>
-        <div class="col g6">
-          <div class="row between sm"><span class="medium">Puntos de vida</span><span class="muted">14 / 18</span></div>
-          <div class="hp" role="progressbar" aria-valuenow="14" aria-valuemax="18" aria-label="Puntos de vida"><span style="width:47%"></span></div>
-        </div>
-        <div class="row g12">
-          <a class="btn btn-secondary grow" href="ficha-personaje.html">Ver ficha</a>
-          <a class="btn btn-primary grow" href="editar-personaje.html">Editar</a>
-        </div>
-        <div class="row g8">
-          <a class="btn-play" href="modo-partida.html"><img class="icon-md" src="../img/iconos/icono-play-tinta-18.svg" alt="">Jugar</a>
-          <span class="grow"></span>
-          <a class="mini-link" href="imprimir-ficha.html"><img src="../img/iconos/icono-imprimir-granate-16.svg" width="16" height="16" alt="">PDF</a>
-          <a class="mini-link danger" href="borrar-personaje.html"><img src="../img/iconos/icono-papelera-error-16.svg" width="16" height="16" alt="">Borrar</a>
-        </div>
-      </article>
-
-      <!-- Brann -->
-      <article class="card" style="gap:16px">
-        <div class="row g16">
-          <div class="portrait" style="background:var(--washi)">Retrato</div>
-          <div class="col g2 grow">
-            <div class="row between g8"><h3 class="h2">Brann</h3><span class="tag tag-outline">En pausa</span></div>
-            <p class="sm muted">Herrero · Nivel 6</p>
-            <p class="sm medium">El Valle Dormido</p>
-          </div>
-        </div>
-        <div class="col g6">
-          <div class="row between sm"><span class="medium">Puntos de vida</span><span class="muted">40 / 44</span></div>
-          <div class="hp" role="progressbar" aria-valuenow="40" aria-valuemax="44" aria-label="Puntos de vida"><span style="width:56%"></span></div>
-        </div>
-        <div class="row g12">
-          <a class="btn btn-secondary grow" href="ficha-personaje.html">Ver ficha</a>
-          <a class="btn btn-primary grow" href="editar-personaje.html">Editar</a>
-        </div>
-        <div class="row g8">
-          <a class="btn-play" href="modo-partida.html"><img class="icon-md" src="../img/iconos/icono-play-tinta-18.svg" alt="">Jugar</a>
-          <span class="grow"></span>
-          <a class="mini-link" href="imprimir-ficha.html"><img src="../img/iconos/icono-imprimir-granate-16.svg" width="16" height="16" alt="">PDF</a>
-          <a class="mini-link danger" href="borrar-personaje.html"><img src="../img/iconos/icono-papelera-error-16.svg" width="16" height="16" alt="">Borrar</a>
-        </div>
-      </article>
-
-      <!-- Nieve -->
-      <article class="card" style="gap:16px">
-        <div class="row g16">
-          <div class="portrait" style="background:var(--ai-tinte)">Retrato</div>
-          <div class="col g2 grow">
-            <div class="row between g8"><h3 class="h2">Nieve</h3><span class="tag tag-sakura">Retirada</span></div>
-            <p class="sm muted">Curandera · Nivel 3</p>
-            <p class="sm medium">Las Cenizas de Kōya</p>
-          </div>
-        </div>
-        <div class="col g6">
-          <div class="row between sm"><span class="medium">Puntos de vida</span><span class="muted">0 / 22</span></div>
-          <div class="hp" role="progressbar" aria-valuenow="0" aria-valuemax="22" aria-label="Puntos de vida"><span style="width:0"></span></div>
-        </div>
-        <div class="row g12">
-          <a class="btn btn-secondary grow" href="ficha-personaje.html">Ver ficha</a>
-          <a class="btn btn-primary grow" href="editar-personaje.html">Editar</a>
-        </div>
-        <div class="row g8">
-          <span class="btn-play" aria-disabled="true"><img class="icon-md" src="../img/iconos/icono-play-tinta-18.svg" alt="">Jugar</span>
-          <span class="grow"></span>
-          <a class="mini-link" href="imprimir-ficha.html"><img src="../img/iconos/icono-imprimir-granate-16.svg" width="16" height="16" alt="">PDF</a>
-          <a class="mini-link danger" href="borrar-personaje.html"><img src="../img/iconos/icono-papelera-error-16.svg" width="16" height="16" alt="">Borrar</a>
-        </div>
-      </article>
-    </div>
+    <!-- Las fichas las pinta js/paginas/mis-personajes.js con los datos del servidor -->
+    <div class="grid-2" id="lista-personajes" aria-live="polite"></div>
 
     <a class="add-dashed" href="crear-personaje.html">
       <span class="granate medium" style="font-size:28px; line-height:1">＋</span>
       <span class="col"><span class="md semibold">Nuevo personaje</span><span class="sm muted">Para una campaña concreta o para tenerlo preparado.</span></span>
     </a>
+
+    <!-- Tarjeta de personaje (mismo marcado que el mockup) -->
+    <template id="tpl-personaje">
+      <article class="card" style="gap:16px">
+        <div class="row g16">
+          <div class="portrait" style="background:var(--ai-tinte)" aria-hidden="true"></div>
+          <div class="col g2 grow">
+            <div class="row between g8"><h3 class="h2" data-campo="nombre"></h3><span class="tag" data-campo="estado"></span></div>
+            <p class="sm muted" data-campo="clase"></p>
+            <p class="sm medium" data-campo="campana"></p>
+          </div>
+        </div>
+        <div class="col g6">
+          <div class="row between sm"><span class="medium">Puntos de vida</span><span class="muted" data-campo="vida"></span></div>
+          <div class="hp" role="progressbar" aria-valuemin="0" aria-label="Puntos de vida"><span></span></div>
+        </div>
+        <div class="row g12">
+          <a class="btn btn-secondary grow" data-enlace="ficha">Ver ficha</a>
+          <a class="btn btn-primary grow" data-enlace="editar">Editar</a>
+        </div>
+        <div class="row g8">
+          <a class="btn-play" data-enlace="jugar"><img class="icon-md" src="../img/iconos/icono-play-tinta-18.svg" alt="">Jugar</a>
+          <span class="grow"></span>
+          <a class="mini-link" data-enlace="pdf"><img src="../img/iconos/icono-imprimir-granate-16.svg" width="16" height="16" alt="">PDF</a>
+          <a class="mini-link danger" href="#" data-borrar><img src="../img/iconos/icono-papelera-error-16.svg" width="16" height="16" alt="">Borrar</a>
+        </div>
+      </article>
+    </template>
   </main>
 </div>
 </body>

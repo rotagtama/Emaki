@@ -1,0 +1,7 @@
+/**
+ * Emaki · base/fuentes.css
+ * Carga de las familias tipográficas (Shippori Mincho B1 y Noto Sans JP) desde Google Fonts.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@500;600;700;800&display=swap");

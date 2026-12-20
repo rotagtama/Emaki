@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Modo partida · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
-  <script src="../js/validacion.js"></script>
+  <script src="../js/nucleo/api.js"></script>
+  <script src="../js/nucleo/dom.js"></script>
+  <script src="../js/nucleo/formato.js"></script>
+  <script src="../js/nucleo/sesion.js"></script>
+  <script src="../js/nucleo/estados.js"></script>
+  <script src="../js/nucleo/notificacion.js"></script>
+  <script src="../js/nucleo/sondeo.js"></script>
+  <script src="../js/nucleo/validacion.js"></script>
+  <script src="../js/paginas/modo-partida.js"></script>
 </head>
 <body class="pg-modo-partida m-interior m-sin-pie">
 <div class="app">
@@ -27,124 +35,65 @@
   <main class="main">
     <header class="page-head">
       <div class="titles">
-        <a class="link link-row" href="ficha-personaje.html">← Ficha de Aiko</a>
+        <a class="link link-row" href="mis-personajes.html" data-volver>← Volver a la partida</a>
         <p class="eyebrow">遊戯中／</p>
         <h1 class="h1">Modo partida</h1>
-        <p class="lead">Aiko, la errante · Las Cenizas de Kōya · Partida 8 en curso</p>
+        <p class="lead" data-campo="lead"></p>
       </div>
       <div class="head-actions">
         <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a>
-        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
         <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="../img/iconos/icono-perfil-granate-22.svg" alt=""></a>
       </div>
     </header>
 
-    <form id="f-jugar" class="col g24 w-full" action="campana.html" novalidate>
+    <div id="estado-modo" class="col g24 w-full" aria-live="polite"></div>
+
+    <!-- Hoja de personaje editable: la carga y la guarda js/paginas/modo-partida.js -->
+    <form id="f-jugar" class="col g24 w-full" novalidate hidden>
     <div class="play-bar" role="status"><span class="dot" aria-hidden="true"></span><span class="grow">Jugando ahora · guarda la partida al terminar</span><button class="btn btn-sm btn-r10" type="button" id="salir-sin-guardar">Salir sin guardar</button><button class="btn btn-primary btn-sm btn-r10" type="submit">Guardar partida</button></div>
     <div class="row start g24 w-full">
-        <section class="vstat" data-max="31"><div class="row between"><h2 class="xs semibold granate">Vida</h2><span class="small muted">Herida leve</span></div><div class="row between"><span class="big"><span data-v>24</span> / 31</span><div class="counter lg" role="group" aria-label="Vida"><button type="button" data-d="-1" aria-label="Restar 1">−</button><output>24</output><button type="button" data-d="1" aria-label="Sumar 1">+</button></div></div><div class="bar" role="progressbar" aria-label="Vida" aria-valuemin="0" aria-valuemax="31" aria-valuenow="24"><i style="background:var(--ai)"></i></div><div class="row g8"><button class="tag tag-outline" type="button" data-d="-5">−5</button><button class="tag tag-outline" type="button" data-d="-1">−1</button><button class="tag tag-outline" type="button" data-d="1">+1</button><button class="tag tag-outline" type="button" data-d="5">+5</button></div></section>
-        <section class="vstat" data-max="18"><div class="row between"><h2 class="xs semibold granate">Resistencia</h2><span class="small muted">Gastaste 6 en la técnica del viento</span></div><div class="row between"><span class="big"><span data-v>12</span> / 18</span><div class="counter lg" role="group" aria-label="Resistencia"><button type="button" data-d="-1" aria-label="Restar 1">−</button><output>12</output><button type="button" data-d="1" aria-label="Sumar 1">+</button></div></div><div class="bar" role="progressbar" aria-label="Resistencia" aria-valuemin="0" aria-valuemax="18" aria-valuenow="12"><i style="background:var(--bero-ai)"></i></div><div class="row g8"><button class="tag tag-outline" type="button" data-d="-5">−5</button><button class="tag tag-outline" type="button" data-d="-1">−1</button><button class="tag tag-outline" type="button" data-d="1">+1</button><button class="tag tag-outline" type="button" data-d="5">+5</button></div></section>
+        <section class="vstat" id="vida"><div class="row between"><h2 class="xs semibold granate">Vida</h2><span class="small muted" data-campo="salud"></span></div><div class="row between"><span class="big"><span data-v></span> / <span data-max></span></span><div class="counter lg" role="group" aria-label="Vida"><button type="button" data-d="-1" aria-label="Restar 1">−</button><output name="vida_actual"></output><button type="button" data-d="1" aria-label="Sumar 1">+</button></div></div><div class="bar" role="progressbar" aria-label="Vida" aria-valuemin="0"><i style="background:var(--ai)"></i></div><div class="row g8"><button class="tag tag-outline" type="button" data-d="-5">−5</button><button class="tag tag-outline" type="button" data-d="-1">−1</button><button class="tag tag-outline" type="button" data-d="1">+1</button><button class="tag tag-outline" type="button" data-d="5">+5</button></div></section>
+        <section class="vstat" id="resistencia"><div class="row between"><h2 class="xs semibold granate">Resistencia</h2><span class="small muted">Se recupera al descansar</span></div><div class="row between"><span class="big"><span data-v></span> / <span data-max></span></span><div class="counter lg" role="group" aria-label="Resistencia"><button type="button" data-d="-1" aria-label="Restar 1">−</button><output name="resistencia_actual"></output><button type="button" data-d="1" aria-label="Sumar 1">+</button></div></div><div class="bar" role="progressbar" aria-label="Resistencia" aria-valuemin="0"><i style="background:var(--bero-ai)"></i></div><div class="row g8"><button class="tag tag-outline" type="button" data-d="-5">−5</button><button class="tag tag-outline" type="button" data-d="-1">−1</button><button class="tag tag-outline" type="button" data-d="1">+1</button><button class="tag tag-outline" type="button" data-d="5">+5</button></div></section>
     </div>
     <div class="row start g24 w-full">
       <div class="col g24 grow">
         <section class="card" style="gap:14px; border-radius:16px">
           <div class="row between"><h2 class="h2">Características</h2><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base fija · modificadores editables</span></div>
-          <div class="row start g12" id="attrs">
-            <div class="attr-mod" data-base="10"><span class="sm medium">Fuerza</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 10</span><label class="mod-in"><span class="sr-only">Modificador de Fuerza</span><input name="mod_fuerza" value="+0" inputmode="numeric" aria-label="Modificador de Fuerza" required pattern="[+\-−]?[0-9]" data-msg-required="Escribe un modificador (+0 si no hay)" data-msg-pattern="Escribe un número entre −9 y +9, como +2 o −1"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
-            <div class="attr-mod" data-base="16"><span class="sm medium">Destreza</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 16</span><label class="mod-in"><span class="sr-only">Modificador de Destreza</span><input name="mod_destreza" value="+2" inputmode="numeric" aria-label="Modificador de Destreza" required pattern="[+\-−]?[0-9]" data-msg-required="Escribe un modificador (+0 si no hay)" data-msg-pattern="Escribe un número entre −9 y +9, como +2 o −1"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
-            <div class="attr-mod" data-base="13"><span class="sm medium">Mente</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 13</span><label class="mod-in"><span class="sr-only">Modificador de Mente</span><input name="mod_mente" value="+0" inputmode="numeric" aria-label="Modificador de Mente" required pattern="[+\-−]?[0-9]" data-msg-required="Escribe un modificador (+0 si no hay)" data-msg-pattern="Escribe un número entre −9 y +9, como +2 o −1"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
-            <div class="attr-mod" data-base="12"><span class="sm medium">Espíritu</span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base 12</span><label class="mod-in"><span class="sr-only">Modificador de Espíritu</span><input name="mod_espiritu" value="−1" inputmode="numeric" aria-label="Modificador de Espíritu" required pattern="[+\-−]?[0-9]" data-msg-required="Escribe un modificador (+0 si no hay)" data-msg-pattern="Escribe un número entre −9 y +9, como +2 o −1"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
-          </div>
+          <div class="row start g12 wrap" id="attrs"></div>
         </section>
         <section class="card" style="gap:0; border-radius:16px">
           <div class="row between"><h2 class="h2">Modificadores activos</h2><button class="row g6 granate sm medium" style="background:none; border:0; min-height:44px; cursor:pointer" type="button" id="mod-add"><img src="../img/iconos/icono-mas-granate-16.svg" width="16" height="16" alt="">Añadir</button></div>
-          <div id="mods">
-            <div class="mod-row"><div class="col g2 grow"><span class="medium" style="font-size:15px">+2 Destreza · Bendición de la brisa</span><span class="small muted">Hasta el final de la escena</span></div><button class="mini-btn" type="button" aria-label="Quitar modificador"><img src="../img/iconos/icono-cerrar-gris-18.svg" width="18" height="18" alt=""></button></div>
-            <div class="mod-row"><div class="col g2 grow"><span class="medium" style="font-size:15px">−1 Espíritu · Cansancio del viaje</span><span class="small muted">Hasta descansar</span></div><button class="mini-btn" type="button" aria-label="Quitar modificador"><img src="../img/iconos/icono-cerrar-gris-18.svg" width="18" height="18" alt=""></button></div>
-          </div>
+          <div id="mods"></div>
+          <p class="sm muted" id="sin-mods" style="padding:8px 0">Ningún modificador activo.</p>
         </section>
       </div>
       <aside class="fx col g24" style="width:400px; flex-shrink:0">
         <section class="card" style="gap:12px; border-radius:16px">
           <div class="row between"><h2 class="h2">Notas de esta partida</h2><a class="row g6 granate sm medium" style="min-height:44px" href="notas-campana.html"><img src="../img/iconos/icono-libro-granate-16.svg" width="16" height="16" alt="">Abrir notas</a></div>
-          <label class="field" style="gap:6px"><span class="label">Añadir nota rápida</span><textarea class="textarea" id="nota" name="nota_rapida" style="min-height:96px" maxlength="500">El farolero tenía el mismo sello que la carta…</textarea></label>
+          <label class="field" style="gap:6px"><span class="label">Añadir nota rápida</span><textarea class="textarea" id="nota" name="nota_rapida" style="min-height:96px" maxlength="500" placeholder="Lo que no quieres olvidar de esta escena…" data-msg-maxlength="Una nota rápida no puede pasar de 500 caracteres"></textarea></label>
           <button class="btn btn-secondary btn-sm btn-r10" style="align-self:flex-start" type="button" id="nota-ok">Guardar nota</button>
-          <div class="col g12" id="notas" style="border-top:1px solid var(--linea); padding-top:12px">
-            <p class="sm muted">19:20 · Ren estuvo en el mercado hace tres días.</p>
-            <p class="sm muted">19:05 · La vendedora mintió sobre los faroles.</p>
-          </div>
+          <div class="col g12" id="notas" style="border-top:1px solid var(--linea); padding-top:12px"></div>
+          <p class="small muted">Al guardar la partida, estas notas quedan como tu resumen de la partida.</p>
         </section>
         <section class="card" style="gap:0; border-radius:16px">
           <h2 class="h2" style="padding-bottom:4px">Inventario rápido</h2>
-          <div class="mod-row" style="padding:10px 0"><span class="grow" style="font-size:15px">Raciones de viaje</span><div class="counter xs" role="group" aria-label="Raciones de viaje"><button type="button" data-d="-1" aria-label="Restar">−</button><output>3</output><button type="button" data-d="1" aria-label="Sumar">+</button></div></div>
-          <div class="mod-row" style="padding:10px 0"><span class="grow" style="font-size:15px">Farol de papel</span><div class="counter xs" role="group" aria-label="Farol de papel"><button type="button" data-d="-1" aria-label="Restar">−</button><output>1</output><button type="button" data-d="1" aria-label="Sumar">+</button></div></div>
+          <div id="inventario"></div>
         </section>
       </aside>
     </div>
     </form>
+
+    <template id="tpl-atributo">
+      <div class="attr-mod"><span class="sm medium" data-campo="nombre"></span><span class="row g6 small muted"><img src="../img/iconos/icono-candado-gris-14.svg" width="14" height="14" alt="">Base <span data-campo="base"></span></span><label class="mod-in"><span class="sr-only" data-campo="etiqueta"></span><input inputmode="numeric" required pattern="[+\-−]?[0-9]" data-msg-required="Escribe un modificador (+0 si no hay)" data-msg-pattern="Escribe un número entre −9 y +9, como +2 o −1"><img src="../img/iconos/icono-editar-granate-16.svg" width="16" height="16" alt=""></label><b class="serif" style="font-size:18px">Total <span data-t></span></b></div>
+    </template>
+    <template id="tpl-mod">
+      <div class="mod-row"><div class="col g2 grow"><span class="medium" style="font-size:15px" data-campo="texto"></span><span class="small muted" data-campo="duracion"></span></div><button class="mini-btn" type="button" aria-label="Quitar modificador"><img src="../img/iconos/icono-cerrar-gris-18.svg" width="18" height="18" alt=""></button></div>
+    </template>
+    <template id="tpl-objeto">
+      <div class="mod-row" style="padding:10px 0"><span class="grow" style="font-size:15px" data-campo="nombre"></span><div class="counter xs" role="group"><button type="button" data-d="-1" aria-label="Restar">−</button><output></output><button type="button" data-d="1" aria-label="Sumar">+</button></div></div>
+    </template>
   </main>
 </div>
-<script>
-  // Vida / Resistencia: contador grande + atajos ±1/±5, barra sincronizada
-  document.querySelectorAll(".vstat").forEach(s => {
-    const max = +s.dataset.max, out = s.querySelector("output"), v = s.querySelector("[data-v]"), bar = s.querySelector(".bar"), fill = bar.firstElementChild;
-    const set = n => { n = Math.max(0, Math.min(max, n)); out.textContent = v.textContent = n; bar.setAttribute("aria-valuenow", n); fill.style.width = (n / max * 100) + "%"; };
-    s.addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b) set(+out.textContent + +b.dataset.d); });
-    set(+out.textContent);
-  });
-  // Inventario rápido
-  document.querySelectorAll("aside .counter").forEach(c => c.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return; const o = c.querySelector("output"); o.textContent = Math.max(0, +o.textContent + +b.dataset.d);
-  }));
-  // Características: total = base + modificador
-  const num = s => parseInt(s.replace("−", "-"), 10) || 0;
-  document.querySelectorAll(".attr-mod").forEach(a => {
-    const i = a.querySelector("input"), t = a.querySelector("[data-t]");
-    const upd = () => t.textContent = +a.dataset.base + num(i.value);
-    i.addEventListener("input", upd); upd();
-  });
-  // Modificadores activos
-  const mods = document.getElementById("mods");
-  mods.addEventListener("click", e => { if (e.target.closest("button")) e.target.closest(".mod-row").remove(); });
-  document.getElementById("mod-add").addEventListener("click", () => {
-    const n = prompt("Modificador (ej.: +1 Mente · Té de jengibre)"); if (!n) return;
-    const r = mods.firstElementChild?.cloneNode(true); if (!r) return;
-    r.querySelector(".medium").textContent = n; r.querySelector(".small").textContent = "Hasta el final de la escena"; mods.append(r);
-  });
-  // Nota rápida
-  document.getElementById("nota-ok").addEventListener("click", () => {
-    const ta = document.getElementById("nota"); if (!ta.value.trim()) return ta.focus();
-    const d = new Date(), p = document.createElement("p"); p.className = "sm muted";
-    p.textContent = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} · ${ta.value.trim()}`;
-    document.getElementById("notas").prepend(p); ta.value = "";
-  });
-</script>
-<script>
-  // Jugar partida: validación en vivo, JSON al guardar y salida con confirmación
-  const leerSalud = (i) => Number(document.querySelectorAll(".vstat output")[i].textContent);
-  Validacion.formulario(document.getElementById("f-jugar"), {
-    datos: (f) => ({
-      partida_id: 8,
-      personaje_id: 1,
-      estado: "jugada",
-      vida_actual: leerSalud(0),
-      resistencia_actual: leerSalud(1),
-      modificadores: [...document.querySelectorAll(".attr-mod")].map((a) => ({
-        caracteristica: a.querySelector(".sm").textContent.trim(),
-        modificador: parseInt(a.querySelector("input").value.replace("−", "-"), 10),
-      })),
-      modificadores_activos: [...document.querySelectorAll("#mods .mod-row .medium")].map((m) => m.textContent.trim()),
-      inventario: [...document.querySelectorAll("aside .counter")].map((c) => ({
-        nombre: c.getAttribute("aria-label"), cantidad: Number(c.querySelector("output").textContent),
-      })),
-      notas: [...document.querySelectorAll("#notas p")].map((p) => p.textContent.trim()),
-      nota_rapida: document.getElementById("nota").value.trim(),
-    }),
-    alEnviar: () => { location.href = "campana.html"; },
-  });
-  document.getElementById("salir-sin-guardar").addEventListener("click", () => {
-    if (confirm("¿Salir sin guardar? Se perderán los cambios de esta partida.")) location.href = "campana.html";
-  });
-</script>
 </body>
 </html>

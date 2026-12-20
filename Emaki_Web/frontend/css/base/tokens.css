@@ -1,0 +1,66 @@
+/**
+ * Emaki · base/tokens.css
+ * Tokens del sistema de diseño (colección «Emaki · Semánticos», modo Washi) y alias de los mockups v3.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+:root {
+  /* Fondos */
+  --fondo-pagina: #faf1db;      /* washi-100 */
+  --fondo-superficie: #fffbf0;  /* washi-50 · crema */
+  --fondo-hundido: #e6dbc6;     /* washi-200 */
+  /* Tinta */
+  --tinta: #332218;             /* washi-900 · sumi */
+  --tinta-fuerte: #25150b;      /* washi-950 */
+  --tinta-secundaria: #6b6964;  /* nezumi */
+  /* Líneas */
+  --linea-suave: #cec2ae;       /* washi-300 */
+  --linea-control: #7a6a5a;     /* washi-600 */
+  /* Marca y acentos */
+  --marca: #670404;             /* granate-900 */
+  --marca-hover: #77120e;       /* granate-800 */
+  --marca-suave: #f7ebe9;       /* granate-100 */
+  --sobre-marca: #fffbf0;
+  --acento-bermellon: #c23b22;  /* shu-600 */
+  --partida: #23415f;           /* ai-800 · índigo */
+  --partida-suave: #eaeef4;     /* ai-100 */
+  --foco: #23415f;
+  /* Estados */
+  --exito: #42602d;  --exito-suave: #e3f4d9;
+  --aviso: #6e4f16;  --aviso-suave: #f6ecde;  --oro: #b8862b;
+  --error: #952b18;  --error-suave: #f6ebe9;
+  --destacado: #f4ebec;         /* sakura-100 */
+  --sakura-300: #e8a6b0;
+  /* Espacio, radios, tamaños */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radio-sello: 2px; --radio-sm: 4px; --radio-md: 8px; --radio-pill: 999px;
+  --tactil: 44px;
+  --sombra-papel: 0 1px 2px #33221814, 0 4px 12px #3322180f;
+  /* Tipografía */
+  --f-titular: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-texto: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+
+  /* Alias de los mockups (Emaki v3 → token nuevo, lámina 06) */
+  --bg: var(--fondo-superficie);
+  --washi: var(--fondo-pagina);
+  --surface: var(--fondo-superficie);
+  --granate: var(--marca);
+  --sumi: var(--tinta);
+  --sumi-suave: var(--tinta-secundaria);
+  --nezumi: var(--tinta-secundaria);
+  --linea: var(--linea-suave);
+  --sakura: var(--sakura-300);
+  --sakura-tinte: var(--destacado);
+  --ai-tinte: var(--partida-suave);
+  --ai: var(--partida);
+  --bero-ai: var(--partida);
+  --bermellon: var(--acento-bermellon);
+  --matsuba: var(--exito);
+  --kurenai: var(--error);
+  --shadow: var(--sombra-papel);
+  --f-serif: var(--f-titular);
+  --f-sans: var(--f-texto);
+  --f-jp: var(--f-titular);
+  --f-seal: var(--f-titular);
+}

@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Partidas que diriges · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/nucleo/api.js"></script>
+  <script src="../js/nucleo/dom.js"></script>
+  <script src="../js/nucleo/formato.js"></script>
+  <script src="../js/nucleo/sesion.js"></script>
+  <script src="../js/nucleo/estados.js"></script>
+  <script src="../js/nucleo/notificacion.js"></script>
+  <script src="../js/nucleo/sondeo.js"></script>
+  <script src="../js/nucleo/validacion.js"></script>
 </head>
 <body class="pg-partidas-diriges m-interior">
 <div class="app">
@@ -33,97 +41,17 @@
         <a class="link link-row" href="mesa-gm.html">← Mesa del GM</a>
         <p class="eyebrow">局／</p>
         <h1 class="h1">Partidas que diriges</h1>
-        <p class="lead">Cada noche de juego de todas tus campañas, por fecha. Prepárala, dirígela y ciérrala.</p>
+        <p class="lead">Las herramientas del GM llegan en el Sprint 2.</p>
       </div>
       <div class="head-actions">
         <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a>
-        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
         <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="../img/iconos/icono-perfil-granate-22.svg" alt=""></a>
       </div>
     </header>
 
-    <div class="row between w-full">
-      <div class="row g12">
-        <div class="seg-solid" role="radiogroup" aria-label="Estado" id="seg"><button type="button" role="radio" aria-checked="true" data-s="prox" style="padding:0 14px">Próximas</button><button type="button" role="radio" aria-checked="false" data-s="cerrar" style="padding:0 14px">Por cerrar</button><button type="button" role="radio" aria-checked="false" data-s="term" style="padding:0 14px">Terminadas</button></div>
-        <div class="row g12" role="group" aria-label="Campaña" id="camps">
-          <button class="chip-all" type="button" aria-pressed="true">Todas las campañas</button>
-          <button class="chip-camp" type="button" aria-pressed="false" data-c="Bosque Hueco"><span class="s" style="background:var(--matsuba)">森</span>Bosque Hueco</button>
-          <button class="chip-camp" type="button" aria-pressed="false" data-c="Los Nueve Faroles"><span class="s" style="background:var(--kin); color:var(--sumi)">九</span>Los Nueve Faroles</button>
-        </div>
-      </div>
-      <a class="btn btn-primary btn-r10" href="crear-partida.html"><img src="../img/iconos/icono-mas-blanco-18.svg" width="18" height="18" alt="">Crear partida</a>
-    </div>
-    <section class="col g12 w-full" data-grp>
-      <h2 class="serif" style="font-size:20px">Esta semana</h2>
-      <article class="gp" data-camp="Bosque Hueco" data-st="prox">
-        <span class="bar-c" style="background:var(--matsuba)"></span>
-        <div class="camp"><span class="row g10"><span class="s" style="background:var(--matsuba); color:#fff">森</span><span style="font-size:12px" class="muted">Campaña</span></span><b class="semibold" style="font-size:15px">Bosque Hueco</b><span class="small muted">Ryuutama · 4 jugadores</span></div>
-        <div class="body">
-          <div class="date"><b>28</b>nov</div>
-          <div class="col g6 grow"><h3 class="serif" style="font-size:18px">Partida 4</h3><p class="sm muted">Sáb 28 nov · 17:00–21:00 · Casa de Robinson · 3 de 4 confirmados</p><div class="row g6" aria-label="Fases"><span class="ph now">Preparar</span><span class="ph">Dirigir</span><span class="ph">Cerrar</span></div></div>
-          <a class="btn btn-primary btn-r10" href="preparar-partida.html">Preparar</a>
-        </div>
-      </article>
-    </section>
-    <section class="col g12 w-full" data-grp>
-      <h2 class="serif" style="font-size:20px">Pendiente de cerrar</h2>
-      <article class="gp" data-camp="Bosque Hueco" data-st="cerrar">
-        <span class="bar-c" style="background:var(--matsuba)"></span>
-        <div class="camp"><span class="row g10"><span class="s" style="background:var(--matsuba); color:#fff">森</span><span style="font-size:12px" class="muted">Campaña</span></span><b class="semibold" style="font-size:15px">Bosque Hueco</b><span class="small muted">Ryuutama · 4 jugadores</span></div>
-        <div class="body">
-          <div class="date"><b>21</b>nov</div>
-          <div class="col g6 grow"><h3 class="serif" style="font-size:18px">Partida 3</h3><p class="sm muted">Jugada el sáb 21 nov · falta el resumen y repartir la experiencia</p><div class="row g6" aria-label="Fases"><span class="ph ok">✓ Preparar</span><span class="ph ok">✓ Dirigir</span><span class="ph now">Cerrar</span></div></div>
-          <a class="btn btn-secondary btn-r10" href="cerrar-partida.html">Cerrar partida</a>
-        </div>
-      </article>
-    </section>
-    <section class="col g12 w-full" data-grp>
-      <h2 class="serif" style="font-size:20px">Más adelante</h2>
-      <article class="gp" data-camp="Los Nueve Faroles" data-st="prox">
-        <span class="bar-c" style="background:var(--kin)"></span>
-        <div class="camp"><span class="row g10"><span class="s" style="background:var(--kin); color:var(--sumi)">九</span><span style="font-size:12px" class="muted">Campaña</span></span><b class="semibold" style="font-size:15px">Los Nueve Faroles</b><span class="small muted">D&amp;D 5e · 5 jugadores</span></div>
-        <div class="body">
-          <div class="date"><b>4</b>dic</div>
-          <div class="col g6 grow"><h3 class="serif" style="font-size:18px">Partida 9</h3><p class="sm muted">Vie 4 dic · 19:00 · En línea · 5 de 5 confirmados</p><div class="row g6" aria-label="Fases"><span class="ph now">Preparar</span><span class="ph">Dirigir</span><span class="ph">Cerrar</span></div></div>
-          <a class="btn btn-secondary btn-r10" href="preparar-partida.html">Preparar</a>
-        </div>
-      </article>
-      <article class="gp" data-camp="Bosque Hueco" data-st="prox">
-        <span class="bar-c" style="background:var(--matsuba)"></span>
-        <div class="camp"><span class="row g10"><span class="s" style="background:var(--matsuba); color:#fff">森</span><span style="font-size:12px" class="muted">Campaña</span></span><b class="semibold" style="font-size:15px">Bosque Hueco</b><span class="small muted">Ryuutama · 4 jugadores</span></div>
-        <div class="body">
-          <div class="date"><b>12</b>dic</div>
-          <div class="col g6 grow"><h3 class="serif" style="font-size:18px">Partida 5</h3><p class="sm muted">Sáb 12 dic · 17:00 · Casa de Robinson</p><div class="row g6" aria-label="Fases"><span class="ph now">Preparar</span><span class="ph">Dirigir</span><span class="ph">Cerrar</span></div></div>
-          <a class="btn btn-secondary btn-r10" href="preparar-partida.html">Preparar</a>
-        </div>
-      </article>
-    </section>
-    <section class="col g12 w-full" data-grp hidden>
-      <h2 class="serif" style="font-size:20px">Terminadas</h2>
-      <article class="gp" data-camp="Bosque Hueco" data-st="term">
-        <span class="bar-c" style="background:var(--matsuba)"></span>
-        <div class="camp"><span class="row g10"><span class="s" style="background:var(--matsuba); color:#fff">森</span><span style="font-size:12px" class="muted">Campaña</span></span><b class="semibold" style="font-size:15px">Bosque Hueco</b><span class="small muted">Ryuutama · 4 jugadores</span></div>
-        <div class="body">
-          <div class="date"><b>14</b>nov</div>
-          <div class="col g6 grow"><h3 class="serif" style="font-size:18px">Partida 2</h3><p class="sm muted">Jugada el sáb 14 nov · resumen publicado</p><div class="row g6" aria-label="Fases"><span class="ph ok">✓ Preparar</span><span class="ph ok">✓ Dirigir</span><span class="ph ok">✓ Cerrar</span></div></div>
-          <a class="btn btn-secondary btn-r10" href="diarios-partida.html">Ver diario</a>
-        </div>
-      </article>
-    </section>
-    <p class="muted" id="vacio" hidden>No hay partidas con estos filtros.</p>
+    <div class="w-full" data-estado-vacio="en-construccion-gm"></div>
   </main>
 </div>
-<script>
-  // Estado (segmentos) + campaña (chips); los grupos vacíos se ocultan
-  let st = "prox", camp = null;
-  const pintar = () => {
-    document.querySelectorAll(".gp").forEach(g => g.hidden = (st === "prox" ? !["prox", "cerrar"].includes(g.dataset.st) : g.dataset.st !== st) || (camp && g.dataset.camp !== camp));
-    let n = 0; document.querySelectorAll("[data-grp]").forEach(s => { const v = [...s.querySelectorAll(".gp")].some(g => !g.hidden); s.hidden = !v; n += v; });
-    document.getElementById("vacio").hidden = n > 0;
-  };
-  document.getElementById("seg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); st = b.dataset.s; pintar(); });
-  document.getElementById("camps").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); camp = b.dataset.c || null; pintar(); });
-  pintar();
-</script>
 </body>
 </html>

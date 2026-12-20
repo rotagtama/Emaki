@@ -1,0 +1,27 @@
+/**
+ * Emaki · base/reset.css
+ * Reinicio mínimo de estilos del navegador y estilos base del documento.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--sumi);
+  font-family: var(--f-sans);
+  font-size: 16px;
+  line-height: 1.625;
+  -webkit-font-smoothing: antialiased;
+  min-width: 0;
+}
+h1, h2, h3, h4, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input, select, textarea { font: inherit; color: inherit; }
+img { display: block; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+
+/* El atributo hidden siempre oculta, aunque la clase del elemento ponga display:flex (.row, .col…).
+   Lo usan los scripts para enseñar u ocultar bloques según los datos. */
+[hidden] { display: none !important; }

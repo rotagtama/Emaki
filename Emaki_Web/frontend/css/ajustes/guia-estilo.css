@@ -1,0 +1,94 @@
+/**
+ * Emaki · ajustes/guia-estilo.css
+ * Guía de estilo v1: tipografía, foco, sombras y números. Va detrás para mandar sobre las reglas de los mockups.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* =========================================================
+   Guía de estilo v1 · tipografía, foco, sombras y números
+   (va al final para mandar sobre las reglas heredadas de los mockups)
+   ========================================================= */
+
+/* Escala tipográfica (escritorio) */
+.h1, .h1-lg { font-family: var(--f-titular); font-weight: 700; font-size: 44px; line-height: 52px; }
+.h2 { font-family: var(--f-titular); font-weight: 600; font-size: 24px; line-height: 32px; }
+.h3 { font-family: var(--f-texto); font-weight: 700; font-size: 20px; line-height: 28px; }
+.serif { font-family: var(--f-titular); font-weight: 700; }
+.lead { font-size: 16px; line-height: 26px; color: var(--tinta-secundaria); }
+.small { font-size: 14px; line-height: 22px; }
+.xs { font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: .02em; }
+.sm { font-size: 14px; line-height: 22px; }
+.label { font-size: 15px; line-height: 20px; font-weight: 500; }
+.hint { font-size: 14px; line-height: 22px; }
+.btn { font-size: 15px; font-weight: 500; }
+.btn-sm { font-size: 14px; }
+.btn-lg { font-size: 16px; }
+
+/* Kanji-subtítulo: tinta secundaria en la app, granate en la portada */
+.eyebrow { font-family: var(--f-titular); font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: .2em; color: var(--tinta-secundaria); }
+
+/* Sellos hanko: Shippori ExtraBold, casi rectos */
+.seal, .seal-lg, .seal-xs, .seal-light, .sec-h .n, .opt .sq, .av-card .sq, .aviso .s, .ctx-pill.camp .s { font-family: var(--f-titular); font-weight: 800; }
+
+/* Cifras: Noto Sans 700 con números tabulares */
+.stat .num, .kpi b, .vstat .big, .cifras b, .attr .v, .attr-ro .v, .date-chip .day, .counter output,
+.fecha b, .date-box b, .gp .date b, .a4 .d b {
+  font-family: var(--f-texto); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+
+/* Sombra papel: solo en hover, menús y modales. Por defecto, bordes */
+.card, .cal { box-shadow: none; }
+a.card:hover, a.card-feature:hover, .card.is-link:hover { box-shadow: var(--sombra-papel); }
+.segmented > .is-active { box-shadow: none; border: 1px solid var(--linea-suave); }
+.btn-secondary:hover { background: var(--marca-suave); }
+.btn-primary:hover { background: var(--marca-hover); }
+
+/* Foco visible: 3px índigo + 2px de aire (WCAG 2.2) */
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.input:focus, .select:focus, .textarea:focus { outline: 3px solid var(--foco); outline-offset: 2px; }
+.input, .select, .textarea, .search { border-color: var(--linea-control); }
+.check input { border-color: var(--linea-control); }
+
+/* Área táctil mínima en iconos de cabecera, sin círculo */
+.icon-btn { width: var(--tactil); height: var(--tactil); border-radius: var(--radio-md); }
+.icon-btn:hover { background: var(--fondo-pagina); }
+
+/* Huecos de imagen (retratos, portadas, mapas): estado vacío intencional, no recuadro de wireframe */
+.portrait, .cover, .captura, .media-ph {
+  background-color: var(--fondo-pagina) !important;
+  background-image: radial-gradient(circle at 50% 120%, transparent 38%, var(--linea-suave) 39%, var(--linea-suave) 41%, transparent 42%),
+                    radial-gradient(circle at 0 120%, transparent 38%, var(--linea-suave) 39%, var(--linea-suave) 41%, transparent 42%),
+                    radial-gradient(circle at 100% 120%, transparent 38%, var(--linea-suave) 39%, var(--linea-suave) 41%, transparent 42%);
+  background-size: 32px 16px; background-position: 0 100%; background-repeat: repeat-x;
+  border: 1px solid var(--linea-suave) !important; color: var(--tinta-secundaria);
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Portada: display e h1 de la escala */
+.hero h1 { font: 700 64px/72px var(--f-titular); letter-spacing: -.01em; }
+.l-h2, .cta-final h2 { font: 700 44px/52px var(--f-titular); }
+.carta h2 { font: 600 32px/40px var(--f-titular); }
+.l-lead { font-size: 18px; line-height: 30px; max-width: 680px; }
+
+/* Móvil (< 768px): los titulares bajan un escalón; el cuerpo no cambia */
+@media (max-width: 767px) {
+  .h1, .h1-lg { font-size: 32px; line-height: 40px; }
+  .h2 { font-size: 20px; line-height: 28px; }
+  .hero h1 { font-size: 40px; line-height: 48px; }
+  .l-h2, .cta-final h2 { font-size: 32px; line-height: 40px; }
+  .carta h2 { font-size: 26px; line-height: 34px; }
+}
+
+/* Portada · hero: el busto del sapo se funde con el papel (antes se cortaba en seco) */
+.hero .ill .sapo-hero {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+/* Capturas reales de la app en lugar de los recuadros «Captura · …» del mockup */
+.media-shot { display: block; width: 100%; object-fit: cover; object-position: left top; border: 1px solid var(--linea-suave); border-radius: var(--radio-md); background: var(--fondo-superficie); }
+.mom .media-shot { height: 168px; }
+.carta .vis .media-shot { position: absolute; left: 80px; top: 0; width: 440px; height: 300px; box-shadow: var(--sombra-papel); }

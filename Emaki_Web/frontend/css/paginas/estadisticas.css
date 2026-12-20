@@ -1,0 +1,16 @@
+/**
+ * Emaki · paginas/estadisticas.css
+ * Estadísticas y logros.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* Estadísticas */
+.stat { min-width: 280px; flex: 1 1 0; gap: 8px; }
+.stat .bar-accent { width: 40px; height: 6px; border-radius: 999px; }
+.stat .num { font-family: var(--f-serif); font-weight: 700; font-size: 36px; line-height: 1.2; }
+.bars { display: flex; align-items: flex-end; gap: 24px; height: 250px; padding: 0 8px; }
+.bars > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; }
+.bars .b { width: 100%; border-radius: 4px; background: var(--ai); }
+.medal { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.medal .disc { width: 72px; height: 72px; border-radius: 50%; background: var(--sakura-tinte); border: 2px solid var(--sakura); display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--sumi-suave); }
+.medal .disc.locked { background: none; border: 2px dashed var(--nezumi); color: var(--nezumi); }

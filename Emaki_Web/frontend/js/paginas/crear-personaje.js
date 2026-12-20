@@ -1,7 +1,16 @@
-document.addEventListener("DOMContentLoaded", (e) => {
-    e.preventDefault();
-
-    console.log("Conexion con js buena");
+/**
+ * js/paginas/crear-personaje.js · página html/crear-personaje.html
+ * ------------------------------------------------------------------
+ * Formulario «Crear personaje» (estructura original de Breixo).
+ *  - Validación en vivo de cada campo (al salir y, desde entonces, en cada
+ *    tecla) y otra vez al enviar; los errores salen junto al campo.
+ *  - El desplegable de campañas se rellena con las campañas en las que
+ *    juego y todavía no tengo personaje (?campana=N la deja elegida).
+ *  - El retrato se valida (JPG/PNG, 2 MB) y en el JSON viaja su nombre.
+ *  - Al enviar: alert con el JSON, POST backend/api/personajes.php y
+ *    vuelta a Mis personajes con el personaje nuevo resaltado.
+ */
+document.addEventListener("DOMContentLoaded", () => {
 
     const mensajeServidor = document.getElementById("mensajeServidor");
 
@@ -23,6 +32,13 @@ document.addEventListener("DOMContentLoaded", (e) => {
     Validacion.enVivo(imagen, validarImagen, errorImagen);
 
     const campana = document.getElementById("campana");
+    cargarCampanas(campana);
+
+    // Nombre del retrato elegido
+    imagen.addEventListener("change", () => {
+        const archivo = imagen.files[0];
+        document.getElementById("img-n").textContent = archivo ? archivo.name : "Arrastra o pulsa para subir · JPG o PNG";
+    });
 
     Validacion.enVivo(document.getElementById("sk-n"), validarNuevaHabilidad, errorHabilidad);
     Validacion.enVivo(document.getElementById("sk-b"), validarNuevaHabilidad, errorHabilidad);
@@ -51,8 +67,6 @@ document.addEventListener("DOMContentLoaded", (e) => {
     enviar.addEventListener("click", async (e) => {
         e.preventDefault();
 
-        console.log("Se ha detectado el click");
-
         let nombreok = validarNombre();
         let claseok = validarClase();
         let nivelok = validarNivel();
@@ -61,10 +75,6 @@ document.addEventListener("DOMContentLoaded", (e) => {
         let nivelesok = validarNiveles();
         let inventariook = validarInventario();
         let imagenok = validarImagen();
-
-        console.log("Resultado de validaciones", {
-            nombreok, claseok, nivelok, trasfondook, caracteristicasok, nivelesok, inventariook, imagenok
-        });
 
         if (!(nombreok && claseok && nivelok && trasfondook && caracteristicasok && nivelesok && inventariook && imagenok)) {
             mensajeServidor.innerText = "Revisa los campos marcados en rojo";
@@ -88,34 +98,42 @@ document.addEventListener("DOMContentLoaded", (e) => {
         };
 
         // Sprint 1: se muestra el JSON que se enviará al servidor
-        alert(JSON.stringify(datosJSON, null, 2));
+        Dom.mostrarJSON(datosJSON);
         mensajeServidor.innerText = "";
+        enviar.disabled = true;
 
         try {
-            const respuesta = await fetch("../../backend/api/personajes.php", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(datosJSON),
-            });
-            const resultado = await respuesta.json();
-
-            if (resultado.ok) {
-                window.location.href = "../html/mis-personajes.html";
-            } else if (respuesta.status === 401) {
-                // Sin sesión: al login
-                window.location.href = "../html/iniciar-sesion.html";
-            } else {
-                // El servidor manda el motivo y, si hay, la lista de errores
-                mensajeServidor.innerText = [resultado.mensaje, ...(resultado.errores || [])].join("\n");
-            }
+            const creado = await Api.post("personajes.php", datosJSON);
+            Notificacion.despues(`${creado.nombre} ya está en tu elenco`);
+            window.location.href = "mis-personajes.html?nuevo=" + creado.id;
         } catch (error) {
-            // Sin servidor (por ejemplo, abriendo el HTML suelto) se sigue como en el prototipo
-            window.location.href = "../html/mis-personajes.html";
+            // El servidor manda el motivo y, si hay, la lista de errores
+            mensajeServidor.innerText = error.completo || error.message;
+            enviar.disabled = false;
         }
     });
 });
 
+/**
+ * Rellena el desplegable con las campañas en las que juego y aún no tengo
+ * personaje. La primera opción es «Sin campaña».
+ * @param {HTMLSelectElement} select
+ */
+async function cargarCampanas(select) {
+    const elegida = Dom.parametro("campana");
+    select.replaceChildren(Dom.crear("option", { texto: "Sin campaña (lo dejo preparado)", attrs: { value: "" } }));
+    try {
+        const datos = await Api.get("campanas.php");
+        datos.elementos
+            .filter((c) => !c.mi_personaje && !["terminada", "archivada"].includes(c.estado))
+            .forEach((c) => select.append(Dom.crear("option", { texto: c.titulo, attrs: { value: c.id, selected: c.id === elegida } })));
+    } catch (e) {
+        // Sin servidor el formulario sigue funcionando sin campañas
+    }
+}
 
+
+/** Nombre: obligatorio, de 2 a 80 caracteres. @returns {boolean} */
 const validarNombre = () => {
     let valor = nombre.value.replace(/\s+/g, " ").trim();
     let nombreCorrecto = false;
@@ -132,6 +150,7 @@ const validarNombre = () => {
     return nombreCorrecto;
 }
 
+/** Clase u oficio: obligatoria, máximo 60 caracteres. @returns {boolean} */
 function validarClase() {
     let valor = clase.value.replace(/\s+/g, " ").trim();
     let claseCorrecta = false;
@@ -146,6 +165,7 @@ function validarClase() {
     return claseCorrecta;
 }
 
+/** Nivel: entero de 1 a 20. @returns {boolean} */
 function validarNivel() {
     let valor = nivel.value.trim();
     let nivelCorrecto = false;
@@ -160,6 +180,7 @@ function validarNivel() {
     return nivelCorrecto;
 }
 
+/** Trasfondo: obligatorio, máximo 2000 caracteres. @returns {boolean} */
 function validarTrasfondo() {
     let valor = trasfondo.value.trim();
     let trasfondoCorrecto = false;
@@ -174,6 +195,7 @@ function validarTrasfondo() {
     return trasfondoCorrecto;
 }
 
+/** Características: cada valor entre 1 y 20. @returns {boolean} */
 function validarCaracteristicas() {
     let caracteristicasCorrectas = true;
     leerCaracteristicas().forEach((c) => {
@@ -188,6 +210,7 @@ function validarCaracteristicas() {
     return caracteristicasCorrectas;
 }
 
+/** Vida y resistencia máximas dentro de su rango. @returns {boolean} */
 function validarNiveles() {
     let nivelesCorrectos = false;
     if (leerNivel("Vida máxima") < 1) {
@@ -201,6 +224,7 @@ function validarNiveles() {
     return nivelesCorrectos;
 }
 
+/** Habilidad que se va a añadir: nombre y bonificador válidos. @returns {boolean} */
 function validarNuevaHabilidad() {
     let valor = document.getElementById("sk-n").value.trim();
     let bonificador = document.getElementById("sk-b").value.replace(/\s+/g, "");
@@ -218,6 +242,7 @@ function validarNuevaHabilidad() {
     return habilidadCorrecta;
 }
 
+/** Inventario: cada objeto con al menos 1 unidad. @returns {boolean} */
 function validarInventario() {
     let inventarioCorrecto = true;
     leerInventario().forEach((o) => {
@@ -232,6 +257,7 @@ function validarInventario() {
     return inventarioCorrecto;
 }
 
+/** Retrato (opcional): JPG o PNG de hasta 2 MB. @returns {boolean} */
 function validarImagen() {
     let archivo = imagen.files[0];
     let imagenCorrecta = false;

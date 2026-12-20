@@ -1,0 +1,10 @@
+/**
+ * Emaki · componentes/modales.css
+ * Modales y superposiciones.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* ---------- Modales / superposiciones ---------- */
+.overlay { position: fixed; inset: 0; background: #25150b80; display: flex; align-items: center; justify-content: center; z-index: 50; }
+.modal { background: var(--surface); border-radius: 8px; padding: 32px; width: 520px; max-width: calc(100vw - 48px); display: flex; flex-direction: column; gap: 16px; box-shadow: 0 24px 64px #25150b3d; }
+.popover { position: absolute; background: var(--surface); border: 1px solid var(--linea); border-radius: 8px; box-shadow: 0 16px 48px #33221829; z-index: 40; }

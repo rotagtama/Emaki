@@ -1,0 +1,30 @@
+/**
+ * Emaki · paginas/acceso.css
+ * Pantallas de acceso (iniciar sesión, registro, recuperar contraseña) y patrón seigaiha.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* ---------- Acceso (pantallas partidas) ---------- */
+.auth { display: flex; min-height: 100vh; }
+.auth-brand {
+  width: 600px; flex-shrink: 0; background: var(--washi); padding: 56px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.auth-brand .bg-kanji-auth {
+  position: absolute; left: 485px; top: 110px; transform: translateX(-50%);
+  font-family: var(--f-jp); font-weight: 800; font-size: 150px; line-height: 1.12; text-align: center;
+  color: var(--granate); opacity: .12; pointer-events: none;
+}
+.brand-link { display: inline-flex; align-items: center; gap: 12px; position: relative; }
+.brand-link .name { font-family: var(--f-serif); font-weight: 700; font-size: 24px; line-height: 1.55; }
+.auth-form { flex: 1; display: flex; align-items: center; justify-content: center; padding: 56px; }
+.auth-form form, .auth-form .auth-box { width: 440px; display: flex; flex-direction: column; gap: 20px; }
+.quote { font-family: var(--f-serif); font-weight: 700; font-size: 24px; line-height: 1.4; }
+
+/* Patrón seigaiha */
+.seigaiha { height: 64px; width: 100%; background-size: auto 100%; background-repeat: repeat-x; }
+
+@media print {
+  .nav, .no-print { display: none !important; }
+  body { min-width: 0; background: var(--fondo-superficie); }
+}

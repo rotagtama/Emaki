@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inicio · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
-  <script src="../js/inicio.js"></script>
+  <script src="../js/nucleo/api.js"></script>
+  <script src="../js/nucleo/dom.js"></script>
+  <script src="../js/nucleo/formato.js"></script>
+  <script src="../js/nucleo/sesion.js"></script>
+  <script src="../js/nucleo/estados.js"></script>
+  <script src="../js/nucleo/notificacion.js"></script>
+  <script src="../js/nucleo/sondeo.js"></script>
+  <script src="../js/nucleo/validacion.js"></script>
+  <script src="../js/paginas/inicio.js"></script>
 </head>
 <body class="pg-inicio m-raiz">
 <div class="app">
@@ -33,120 +41,77 @@
       </div>
       <div class="head-actions">
         <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a>
-        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
         <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="../img/iconos/icono-perfil-granate-22.svg" alt=""></a>
       </div>
     </header>
 
-    <section class="card-feature row g32" aria-label="Próxima sesión">
+    <div id="inicio-vacio" hidden></div>
+
+    <section class="card-feature row g32" aria-label="Próxima sesión" id="destacada" hidden>
       <div class="col g10 grow">
-        <p class="kicker">Próxima partida · en 2 días</p>
-        <h2 class="serif" style="font-size:30px; line-height:1.28">Las Cenizas de Kōya · Partida 8</h2>
-        <p class="lead">Sábado 21 de noviembre · 18:00 · En línea · 4 de 5 confirmados</p>
+        <p class="kicker" data-campo="cuando">Próxima partida</p>
+        <h2 class="serif" style="font-size:30px; line-height:1.28" data-campo="titulo"></h2>
+        <p class="lead" data-campo="detalle"></p>
         <div class="row g12" style="padding:12px 0">
-          <a class="btn btn-primary" href="campana.html">Abrir la campaña</a>
+          <a class="btn btn-primary" data-enlace-campana>Abrir la campaña</a>
           <a class="btn btn-secondary" href="calendario.html">Ver calendario</a>
         </div>
       </div>
       <img src="../img/mascotas/medallon-sapo-barquero.svg" width="211" height="210" alt="Mascota: sapo barquero">
     </section>
 
-    <section class="card card-lg" style="box-shadow:none; gap:0">
+    <section class="card card-lg" style="box-shadow:none; gap:0" id="bloque-proximas" hidden>
       <div class="card-head">
         <h2 class="h2" style="line-height:1.3">Próximas partidas</h2>
         <a class="link link-sm link-row" href="calendario.html">Ver calendario</a>
       </div>
-      <hr class="sep">
-      <a class="row g20" style="padding:14px 0" href="campana.html">
-        <div class="date-chip"><span class="dow">Sáb</span><span class="day">21</span><span class="mon">Nov</span></div>
-        <div class="col g4 grow">
-          <p class="md semibold" style="line-height:1.4">Las Cenizas de Kōya · Partida 8</p>
-          <div class="row g16">
-            <span class="meta"><img class="icon-sm" src="../img/iconos/icono-reloj-gris-15.svg" alt="">18:00</span>
-            <span class="meta"><img class="icon-sm" src="../img/iconos/icono-ubicacion-gris-15.svg" alt="">En línea · Discord</span>
-          </div>
-        </div>
-        <div class="row g10" style="width:220px">
-          <span class="avatar">AI</span>
-          <span class="col"><span class="xs muted">Juegas con</span><span class="sm medium" style="line-height:1.3">Aiko, la errante</span></span>
-        </div>
-        <img class="icon-md" src="../img/iconos/icono-flecha-derecha-gris-18.svg" alt="">
-      </a>
-      <hr class="sep">
-      <a class="row g20" style="padding:14px 0" href="gestionar-campana.html">
-        <div class="date-chip"><span class="dow">Sáb</span><span class="day">28</span><span class="mon">Nov</span></div>
-        <div class="col g4 grow">
-          <p class="md semibold" style="line-height:1.4">Bosque Hueco · Partida 4</p>
-          <div class="row g16">
-            <span class="meta"><img class="icon-sm" src="../img/iconos/icono-reloj-gris-15.svg" alt="">17:00</span>
-            <span class="meta"><img class="icon-sm" src="../img/iconos/icono-ubicacion-gris-15.svg" alt="">Casa de Robinson</span>
-          </div>
-        </div>
-        <div class="row" style="width:220px"><span class="tag tag-granate">Diriges tú · GM</span></div>
-        <img class="icon-md" src="../img/iconos/icono-flecha-derecha-gris-18.svg" alt="">
-      </a>
-      <hr class="sep">
-      <a class="row g20" style="padding:14px 0" href="campana.html">
-        <div class="date-chip"><span class="dow">Sáb</span><span class="day">12</span><span class="mon">Dic</span></div>
-        <div class="col g4 grow">
-          <p class="md semibold" style="line-height:1.4">La Costa de Sal · Partida 3</p>
-          <div class="row g16">
-            <span class="meta"><img class="icon-sm" src="../img/iconos/icono-reloj-gris-15.svg" alt="">17:00</span>
-            <span class="meta"><img class="icon-sm" src="../img/iconos/icono-ubicacion-gris-15.svg" alt="">Casa de Breixo</span>
-          </div>
-        </div>
-        <div class="row g10" style="width:220px">
-          <span class="avatar">TV</span>
-          <span class="col"><span class="xs muted">Juegas con</span><span class="sm medium" style="line-height:1.3">Tomás Vela</span></span>
-        </div>
-        <img class="icon-md" src="../img/iconos/icono-flecha-derecha-gris-18.svg" alt="">
-      </a>
+      <div id="proximas"></div>
     </section>
 
-    <div class="row start wrap g24">
+    <div class="row start wrap g24" id="bloques-inicio" hidden>
       <section class="card grow" style="min-width:280px">
         <div class="card-head">
           <h2 class="h2">Misiones activas</h2>
           <a class="link link-row" href="misiones-pistas.html">Ver todas</a>
         </div>
-        <a class="list-item" href="misiones-pistas.html">
-          <span class="col g2 grow"><span class="title medium">Encontrar al monje perdido</span><span class="small muted">Las Cenizas de Kōya</span></span>
-          <span class="tag tag-granate">Principal</span>
-        </a>
-        <a class="list-item" href="misiones-pistas.html">
-          <span class="col g2 grow"><span class="title medium">Descifrar el sello roto</span><span class="small muted">Las Cenizas de Kōya</span></span>
-          <span class="tag tag-sakura">Pista</span>
-        </a>
-        <a class="list-item" href="misiones-pistas.html">
-          <span class="col g2 grow"><span class="title medium">Reunir provisiones</span><span class="small muted">La Costa de Sal</span></span>
-          <span class="tag tag-outline">Secundaria</span>
-        </a>
+        <div data-estado-vacio="misiones" data-compacto></div>
       </section>
 
       <section class="card grow" style="min-width:280px">
         <div class="card-head"><h2 class="h2">Avisos</h2></div>
-        <a class="list-item" href="calendario.html">
-          <span class="col g2 grow"><span class="title medium">Hay una votación de fecha abierta</span><span class="small muted">Partida 9 · responde antes del jueves</span></span>
-          <span class="tag tag-sakura">Votar</span>
-        </a>
-        <a class="list-item" href="recursos-revelados.html">
-          <span class="col g2 grow"><span class="title medium">El GM ha revelado un mapa nuevo</span><span class="small muted">Templo de la ladera</span></span>
-          <span class="tag tag-granate">Nuevo</span>
-        </a>
-        <a class="list-item" href="diarios-partida.html">
-          <span class="col g2 grow"><span class="title medium">Sara ha escrito en el diario</span><span class="small muted">«La noche del puente»</span></span>
-        </a>
+        <div id="avisos-inicio"></div>
       </section>
 
       <section class="fx card g12" style="width:300px; flex-shrink:0">
         <div class="card-head"><h2 class="h2">Tus mesas</h2></div>
-        <a class="tile tile-ai" href="mis-partidas.html"><span class="md semibold">Mis partidas</span><span class="sm muted">3 campañas como jugador</span></a>
-        <a class="tile tile-sakura" href="mesa-gm.html"><span class="md semibold">Mesa del GM</span><span class="sm muted">1 campaña como GM</span></a>
-        <a class="btn btn-secondary btn-block" href="mis-partidas.html">Unirme con un código</a>
+        <a class="tile tile-ai" href="mis-partidas.html"><span class="md semibold">Mis partidas</span><span class="sm muted" data-campo="mesas-jugador"></span></a>
+        <a class="tile tile-sakura" href="mesa-gm.html"><span class="md semibold">Mesa del GM</span><span class="sm muted" data-campo="mesas-gm"></span></a>
+        <a class="btn btn-secondary btn-block" href="mis-partidas.html#codigo">Unirme con un código</a>
       </section>
     </div>
+
+    <template id="tpl-proxima">
+      <a class="row g20" style="padding:14px 0; border-top:1px solid var(--linea)">
+        <div class="date-chip"><span class="dow" data-campo="dia"></span><span class="day" data-campo="numero"></span><span class="mon" data-campo="mes"></span></div>
+        <div class="col g4 grow">
+          <p class="md semibold" style="line-height:1.4" data-campo="titulo"></p>
+          <div class="row g16">
+            <span class="meta"><img class="icon-sm" src="../img/iconos/icono-reloj-gris-15.svg" alt=""><span data-campo="hora"></span></span>
+            <span class="meta"><img class="icon-sm" src="../img/iconos/icono-ubicacion-gris-15.svg" alt=""><span data-campo="lugar"></span></span>
+          </div>
+        </div>
+        <div class="row g10" style="width:220px" data-quien></div>
+        <img class="icon-md" src="../img/iconos/icono-flecha-derecha-gris-18.svg" alt="">
+      </a>
+    </template>
+    <template id="tpl-aviso">
+      <a class="list-item" href="mis-partidas.html">
+        <span class="col g2 grow"><span class="title medium" data-campo="titulo"></span><span class="small muted" data-campo="detalle"></span></span>
+        <span class="tag tag-sakura">Responder</span>
+      </a>
+    </template>
   </main>
 </div>
-<script>console.log(sessionStorage.getItem("nombre"));</script>
 </body>
 </html>

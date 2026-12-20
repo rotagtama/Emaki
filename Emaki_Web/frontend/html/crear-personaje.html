@@ -5,10 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crear personaje · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
-
-  <script src="../js/validacion.js"></script>
-  <script src="../js/formularioPersonaje.js"></script>
-
+  <script src="../js/nucleo/api.js"></script>
+  <script src="../js/nucleo/dom.js"></script>
+  <script src="../js/nucleo/formato.js"></script>
+  <script src="../js/nucleo/sesion.js"></script>
+  <script src="../js/nucleo/estados.js"></script>
+  <script src="../js/nucleo/notificacion.js"></script>
+  <script src="../js/nucleo/sondeo.js"></script>
+  <script src="../js/nucleo/validacion.js"></script>
+  <script src="../js/paginas/crear-personaje.js"></script>
 </head>
 <body class="pg-crear-personaje m-interior m-sin-pie">
 <div class="app">
@@ -37,12 +42,12 @@
       </div>
       <div class="head-actions">
         <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a>
-        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
         <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="../img/iconos/icono-perfil-granate-22.svg" alt=""></a>
       </div>
     </header>
 
-    <form class="row start g24 w-full" action="ficha-personaje.html" novalidate>
+    <form class="row start g24 w-full" novalidate>
       <div class="col g24 grow">
         <section class="card" style="padding:28px; gap:16px; border-radius:16px">
           <h2 class="sec-h"><span class="n">一</span><span class="h2">Identidad</span></h2>
@@ -50,7 +55,7 @@
 
           <label class="field" style="gap:6px"><span class="label">Nombre</span><input class="input" placeholder="Ej.: Aiko, la errante" id="nombre"><span id="errorNombre" style="color: var(--error);"></span></label>
           <div class="row start g16"><label class="field grow" style="gap:6px"><span class="label">Clase u oficio</span><input class="input" placeholder="Ej.: Exploradora" id="clase"><span id="errorClase" style="color: var(--error);"></span></label><label class="field" style="gap:6px; width:120px"><span class="label">Nivel</span><input class="input" type="number" min="1" max="20" value="1" id="nivel"><span id="errorNivel" style="color: var(--error);"></span></label></div>
-          <label class="field" style="gap:6px"><span class="label">Campaña (opcional)</span><select class="select input" id="campana"><option value="1">Las Cenizas de Kōya</option><option value="2">Bosque Hueco</option><option value="3">La Costa de Sal</option><option value="">Sin campaña</option></select><span id="errorCampana" style="color: var(--error);"></span><span class="hint">Puedes crearla sin campaña y unirla más tarde.</span></label>
+          <label class="field" style="gap:6px"><span class="label">Campaña (opcional)</span><select class="select input" id="campana"><option value="">Sin campaña (lo dejo preparado)</option></select><span id="errorCampana" style="color: var(--error);"></span><span class="hint">Puedes crearla sin campaña y unirla más tarde.</span></label>
           <label class="field" style="gap:6px"><span class="label">Trasfondo</span><textarea class="textarea" style="min-height:88px" placeholder="Ej.: Creció en un monasterio de montaña y busca a su maestro desaparecido." id="trasfondo"></textarea><span id="errorTrasfondo" style="color: var(--error);"></span></label>
 
         </section>
@@ -93,7 +98,7 @@
       <aside class="fx col g24" style="width:360px; flex-shrink:0">
         <section class="card" style="gap:12px; border-radius:16px">
           <h2 class="h2">Imagen</h2>
-          <label class="drop" style="height:220px"><img src="../img/iconos/icono-subir-archivo-gris-22.svg" width="22" height="22" alt=""><span id="img-n">Arrastra o pulsa para subir · JPG o PNG</span><input type="file" id="imagen" accept="image/jpeg,image/png" hidden onchange="document.getElementById('img-n').textContent = this.files[0]?.name || ''"></label>
+          <label class="drop" style="height:220px"><img src="../img/iconos/icono-subir-archivo-gris-22.svg" width="22" height="22" alt=""><span id="img-n">Arrastra o pulsa para subir · JPG o PNG</span><input type="file" id="imagen" accept="image/jpeg,image/png" hidden></label>
           <span id="errorImagen" style="color: var(--error);"></span>
           <p class="small muted">Recomendado: cuadrada, mínimo 400 px.</p>
         </section>

@@ -1,0 +1,27 @@
+/**
+ * Emaki · base/tipografia.css
+ * Clases de tipografía heredadas de los mockups (serif, jp, eyebrow, titulares).
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* ---------- Tipografía ---------- */
+.serif { font-family: var(--f-serif); font-weight: 700; }
+.jp { font-family: var(--f-jp); font-weight: 800; }
+.eyebrow { font-family: var(--f-jp); font-weight: 800; font-size: 14px; color: var(--granate); }
+.h1 { font-family: var(--f-serif); font-weight: 700; font-size: 32px; line-height: 1.25; }
+.h1-lg { font-family: var(--f-serif); font-weight: 700; font-size: 36px; line-height: 1.25; }
+.h2 { font-family: var(--f-serif); font-weight: 700; font-size: 22px; line-height: 1.35; }
+.h3 { font-family: var(--f-serif); font-weight: 700; font-size: 18px; line-height: 1.4; }
+.lead { font-size: 16px; color: var(--sumi-suave); }
+.muted { color: var(--sumi-suave); }
+.small { font-size: 13px; }
+.xs { font-size: 12px; }
+.sm { font-size: 14px; }
+.md { font-size: 16px; }
+.medium { font-weight: 500; }
+.semibold { font-weight: 600; }
+.bold { font-weight: 700; }
+.kicker { font-size: 13px; font-weight: 600; color: var(--granate); }
+.granate { color: var(--granate); }
+.center { text-align: center; }
+.nowrap { white-space: nowrap; }

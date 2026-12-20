@@ -1,0 +1,57 @@
+/**
+ * Emaki · responsive/movil-bloques.css
+ * Móvil (≤720px): bloques que se aplastaban.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* =========================================================
+   Móvil (≤720px) · bloques que se aplastaban
+   ========================================================= */
+@media (max-width: 720px) {
+  /* Un hijo .grow no se encoge por debajo de 180px: si no cabe, el bloque pasa a la línea siguiente */
+  .main :is(.row, .banner-dark, .live-bar, .next-step, .cta-dark, .sesion, .list-item) > .grow,
+  .modal .row > .grow { min-width: min(100%, 180px); }
+
+  /* Bandas con texto + campo + botones: se apilan */
+  .banner-dark, .live-bar, .next-step, .cta-dark { flex-wrap: wrap; align-items: stretch; row-gap: 12px; }
+  .banner-dark { padding: 20px; }
+  .banner-dark > .grow, .live-bar > .grow, .next-step > .grow { flex: 1 1 100%; }
+  .live-bar > .grow { flex-basis: calc(100% - 24px); }
+  .banner-dark .field, .banner-dark .fx { width: 100% !important; }
+  .banner-dark .btn, .live-bar .btn, .next-step .btn { flex: 1 1 auto; white-space: normal; text-align: center; }
+
+  /* Billetes de partida (Partidas que diriges) */
+  .gp { flex-wrap: wrap; }
+  .gp .bar-c { width: 100%; height: 6px; }
+  .gp .camp { width: 100%; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px 12px; border-right: 0; border-bottom: 1px dashed var(--linea-suave); padding: 12px 16px; }
+  .gp .body { flex: 1 1 100%; flex-wrap: wrap; gap: 12px 16px; padding: 16px; }
+  .gp .body > .grow { flex: 1 1 calc(100% - 84px); }
+  .gp .body > .btn { flex: 1 1 100%; }
+
+  /* Filas de partida (Partidas de la campaña) */
+  .sesion > .grow { flex: 1 1 calc(100% - 96px); }
+  .sesion > .row:last-child { flex: 1 1 100%; }
+  .sesion > .row:last-child .btn { flex: 1 1 0; }
+
+  /* Disco de kanji (Mis personajes): no se estira */
+  .kanji-disc { align-self: flex-start; flex: 0 0 auto; }
+
+  /* Panel de avisos: ocupa el ancho de la pantalla en lugar de salirse por la izquierda */
+  .avisos-pop { position: fixed; top: 72px; left: 8px; right: 8px; width: auto; max-height: calc(100vh - 160px); overflow-y: auto; }
+  .avisos-pop::before { display: none; }
+  .avisos-pop .hd { flex-wrap: wrap; gap: 8px; }
+
+  /* Etiquetas de la barra inferior: mínimo 12px (guía) */
+  .nav-item { font-size: 12px; }
+}
+@media (max-width: 720px) {
+  .play-bar { flex-wrap: wrap; row-gap: 12px; }
+  .play-bar .btn { flex: 1 1 100%; white-space: normal; }
+}
+@media (max-width: 720px) {
+  .kanji-disc { flex: 0 0 64px; width: 64px; height: 64px; font-size: 32px; }
+  /* Fases Preparar → Dirigir → Cerrar: compactas para que quepan las tres */
+  .phase { padding: 0 10px; gap: 8px; }
+  .phase small { display: none; }
+  .phase-join { width: 12px; }
+}

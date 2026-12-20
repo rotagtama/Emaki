@@ -1,0 +1,93 @@
+/**
+ * Emaki · paginas/campanas-partidas.css
+ * Rollo de partidas, subnavegación y Mesa del GM, contexto de campaña o partida y fases.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* Rollo de partidas */
+.tramo { flex: 1; height: 132px; border-radius: 8px; border: 1px solid var(--linea); background: var(--surface); padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+.tramo .n { font-size: 13px; font-weight: 600; color: var(--granate); }
+.tramo .t { font-size: 14px; line-height: 1.35; }
+.tramo.pending { background: var(--sakura-tinte); border: 1px dashed var(--sakura); }
+.avatar-md { width: 40px; height: 40px; font-size: 14px; }
+.person { display: flex; align-items: center; gap: 12px; padding: 6px 0; }
+.card-accent { background: var(--washi); border: 1.5px solid var(--granate); }
+.media-ph { border: 1px dashed var(--nezumi); display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--sumi-suave); text-align: center; }
+.attr-ro { flex: 1; background: var(--ai-tinte); border-radius: 8px; padding: 12px 0; display: flex; flex-direction: column; align-items: center; }
+.attr-ro .v { font-family: var(--f-serif); font-weight: 700; font-size: 24px; line-height: 1.3; }
+.attr-ro .k { font-size: 12px; }
+.btn-r10 { border-radius: 4px; }
+.t-card { font-family: var(--f-sans, Inter, sans-serif); font-weight: 600; font-size: 17px; line-height: 1.45; }
+.pista-img { width: 88px; height: 88px; border-radius: 8px; border: 1px dashed var(--nezumi); display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--sumi-suave); flex-shrink: 0; }
+/* Subnavegación del GM */
+:root { --kin: var(--oro); }
+.subnav { padding: 2px 0 8px 26px; }
+.subnav .rail { border-left: 2px solid var(--linea); padding-left: 10px; display: flex; flex-direction: column; gap: 2px; }
+.subnav a { height: 40px; display: flex; gap: 10px; align-items: center; padding: 0 12px; border-radius: 4px; font-size: 14px; font-weight: 500; color: var(--sumi-suave); text-decoration: none; }
+.subnav a .k { font-family: var(--f-jp); font-weight: 800; color: var(--granate); }
+.subnav a .k.ai { color: var(--bero-ai); }
+.subnav a:hover { background: #ffffff80; }
+.subnav a[aria-current="page"] { background: var(--surface); color: var(--granate); font-weight: 600; }
+/* Mesa del GM */
+.panel { flex: 1 1 0; min-width: 0; background: var(--surface); border: 1.5px solid var(--granate); border-radius: 8px; padding: 32px; display: flex; flex-direction: column; gap: 20px; }
+.panel.ai { border-color: var(--ai); }
+.seal-lg { width: 56px; height: 56px; border-radius: 8px; background: var(--granate); color: var(--sobre-marca); font-family: var(--f-seal); font-size: 30px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.seal-lg.ai { background: var(--bero-ai); }
+.seal-xs { width: 20px; height: 20px; border-radius: 2px; font-family: var(--f-jp); font-weight: 800; font-size: 12px; color: var(--sobre-marca); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.chip { height: 28px; padding: 0 14px; border-radius: 999px; font-size: 12px; font-weight: 500; display: inline-flex; align-items: center; background: var(--sakura-tinte); color: var(--granate); }
+.chip.ai { background: var(--ai-tinte); color: var(--bero-ai); }
+.quick { display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 8px; background: var(--washi); }
+.quick.ai { background: var(--ai-tinte); padding: 10px 12px; }
+.date-box { width: 52px; height: 52px; border-radius: 4px; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; line-height: normal; }
+.date-box b { font-family: var(--f-serif); font-size: 18px; }
+.date-box span { font-size: 12px; color: var(--sumi-suave); }
+.info { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 4px; background: var(--ai-tinte); color: var(--bero-ai); font-size: 14px; line-height: 1.45; }
+.subnav a[aria-current="page"] { border: 1px solid var(--granate); }
+.nav-item.is-parent { color: var(--granate); font-weight: 600; }
+/* Contexto partida / campaña */
+.ctx { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--sumi-suave); }
+.ctx-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 99px; font-weight: 600; font-size: 13px; text-decoration: none; background: var(--ai-tinte); color: var(--bero-ai); }
+.ctx-pill .s { width: 24px; height: 24px; border-radius: 99px; background: var(--bero-ai); color: var(--sobre-marca); display: inline-flex; align-items: center; justify-content: center; font-family: var(--f-jp); font-weight: 800; font-size: 13px; }
+.ctx-pill.camp { background: var(--washi); color: var(--granate); }
+.ctx-pill.camp .s { background: var(--granate); font-family: var(--f-seal); font-weight: 400; }
+/* Fases de la partida */
+.phases { display: flex; gap: 12px; align-items: center; }
+.phase { display: flex; gap: 10px; align-items: center; height: 56px; padding: 0 16px; border-radius: 8px; color: var(--sumi-suave); text-decoration: none; line-height: normal; }
+.phase .n { width: 28px; height: 28px; border-radius: 99px; border: 1px solid var(--nezumi); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+.phase b { display: block; font-size: 15px; font-weight: 500; }
+.phase small { display: block; font-size: 12px; }
+.phase[aria-current="step"] { background: var(--surface); border: 1.5px solid var(--granate); }
+.phase[aria-current="step"] .n { background: var(--granate); border-color: var(--granate); color: var(--sobre-marca); }
+.phase[aria-current="step"] b { color: var(--granate); font-weight: 600; }
+.phase.done .n { background: var(--matsuba); border-color: var(--matsuba); color: var(--sobre-marca); }
+.phase-join { width: 40px; height: 2px; background: var(--linea); flex-shrink: 0; }
+.next-step { display: flex; gap: 16px; align-items: center; padding: 20px 24px; border-radius: 8px; background: var(--washi); border: 1.5px solid var(--granate); width: 100%; }
+.phase.done .n { background: var(--granate); border-color: var(--granate); color: var(--sobre-marca); }
+.phase.done b { color: var(--sumi); }
+.phase-join.done { background: var(--granate); }
+.live-bar { display: flex; gap: 12px; align-items: center; padding: 16px 24px; border-radius: 8px; background: var(--bero-ai); color: var(--sobre-marca); width: 100%; }
+.live-bar .pulse { width: 12px; height: 12px; border-radius: 999px; background: var(--sakura); flex-shrink: 0; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.btn-white { background: var(--surface); color: var(--bero-ai); }
+.btn-sakura-ai { background: var(--sakura); color: var(--bero-ai); }
+.tag-kurenai { background: var(--surface); border: 1px solid var(--kurenai); color: var(--kurenai); }
+.tag-sakura-ai { background: var(--sakura); color: var(--bero-ai); }
+.member { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--linea); }
+.member .select { width: 132px; height: 44px; font-size: 14px; }
+.member .w108 { width: 108px; flex-shrink: 0; justify-content: center; text-align: center; }
+.gm-only { background: var(--washi); border: 1px solid var(--granate); border-radius: 4px; padding: 16px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.gm-only b { color: var(--granate); font-weight: 600; }
+.overlay { background: #25150b8c; }
+.overlay-close { position: absolute; inset: 0; }
+.modal { position: relative; }
+.alert-ico { width: 48px; height: 48px; border-radius: 999px; background: var(--sakura-tinte); color: var(--kurenai); font-family: var(--f-serif); font-weight: 700; font-size: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.keep-list { background: var(--washi); border-radius: 4px; padding: 16px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; list-style: none; margin: 0; }
+
+/* Registro de partidas con datos reales: las tramos se reparten en filas
+   cuando hay muchas partidas (js/paginas/campana.js) */
+.rollo-partidas .tramo { flex: 1 1 150px; max-width: 240px; }
+.rollo-partidas .tramo .small { margin-top: 2px; }
+.rollo-partidas > .estado-vacio { flex: 1 1 100%; }
+
+/* Enlaces deshabilitados del diseño (Jugar / Modo partida sin partida) */
+a[aria-disabled="true"] { opacity: .5; pointer-events: none; cursor: default; }

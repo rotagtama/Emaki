@@ -1,0 +1,20 @@
+/**
+ * Emaki · paginas/calendario.css
+ * Calendario de partidas.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* Calendario */
+.cal { background: var(--surface); border: 1px solid var(--linea); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; }
+.cal-head, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.cal-head { background: var(--washi); }
+.cal-head span { padding: 12px; font-size: 13px; font-weight: 600; }
+.cal-day { height: 112px; border: 1px solid var(--linea); padding: 8px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; overflow: hidden; }
+.cal-day.out { background: var(--bg); }
+.cal-event { display: block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; line-height: 1.35; color: var(--sobre-marca); }
+.ev-ai { background: var(--ai); } .ev-bermellon { background: var(--bermellon); } .ev-matsuba { background: var(--matsuba); }
+.ev-sakura { background: var(--sakura); color: var(--sumi); }
+.swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+.today { width: 26px; height: 26px; border-radius: 999px; background: var(--sakura); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; line-height: 1; }
+
+.card.row { flex-direction: row; }

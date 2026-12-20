@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partida · Emaki</title>
+  <link rel="stylesheet" href="../css/emaki.css">
+  <script src="../js/nucleo/api.js"></script>
+  <script src="../js/nucleo/dom.js"></script>
+  <script src="../js/nucleo/formato.js"></script>
+  <script src="../js/nucleo/sesion.js"></script>
+  <script src="../js/nucleo/estados.js"></script>
+  <script src="../js/nucleo/notificacion.js"></script>
+  <script src="../js/nucleo/sondeo.js"></script>
+  <script src="../js/nucleo/validacion.js"></script>
+  <script src="../js/paginas/partida.js"></script>
+</head>
+<body class="pg-partida m-interior">
+<div class="app">
+  <header class="m-bar" aria-label="Barra superior"><a class="m-back" href="mis-partidas.html" aria-label="Volver a Mis partidas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p class="m-title" data-campo="titulo">Partida</p><div class="m-acts"><a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a><a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a></div></header>
+  <span class="bg-kanji" style="font-size:420px; right:-90px; bottom:-40px" aria-hidden="true">遊</span>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-brand" href="inicio.html">
+      <img src="../img/marca/logo-emaki.svg" width="40" height="40" alt="">
+      <span class="col"><span class="name">Emaki</span><span class="kanji">絵巻</span></span>
+    </a>
+    <a class="nav-item" href="mis-partidas.html" data-corto="Partidas" aria-current="page"><span class="seal">遊</span>Mis partidas</a>
+    <a class="nav-item" href="mis-personajes.html" data-corto="Personajes"><span class="seal">人</span>Mis personajes</a>
+    <a class="nav-item" href="mesa-gm.html" data-corto="Mesa GM"><span class="seal">卓</span>Mesa del GM</a>
+    <a class="nav-item" href="calendario.html" data-corto="Calendario"><span class="seal">暦</span>Calendario</a>
+    <a class="nav-item" href="perfil.html" data-corto="Perfil"><span class="seal">私</span>Perfil</a>
+  </nav>
+
+  <main class="main">
+    <header class="page-head">
+      <div class="titles">
+        <a class="link link-row" href="mis-partidas.html" data-volver>← Campaña</a>
+        <p class="eyebrow">遊戯／</p>
+        <h1 class="h1" data-campo="titulo">Partida</h1>
+        <p class="lead" data-campo="lead"></p>
+      </div>
+      <div class="head-actions">
+        <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a>
+        <a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="../img/iconos/icono-perfil-granate-22.svg" alt=""></a>
+      </div>
+    </header>
+
+    <div id="estado-partida" class="col g24 w-full" aria-live="polite"></div>
+
+    <div class="col g24 w-full" id="partida" hidden>
+      <!-- Datos de la partida (mismo bloque «sesion» que la lista de partidas del GM) -->
+      <article class="sesion">
+        <div class="fecha"><small data-campo="dia"></small><b data-campo="numero-dia"></b><small data-campo="mes"></small></div>
+        <div class="col g6 grow">
+          <div class="row g10"><h2 class="h2" data-campo="nombre"></h2><span class="pill" data-campo="estado"></span></div>
+          <div class="row g20 wrap">
+            <span class="meta"><img src="../img/iconos/icono-reloj-gris-16.svg" width="16" height="16" alt="">Horario: <span data-campo="horario"></span></span>
+            <span class="meta"><img src="../img/iconos/icono-ubicacion-gris-16.svg" width="16" height="16" alt=""><span data-campo="lugar"></span></span>
+          </div>
+        </div>
+      </article>
+
+      <div class="row start g32">
+        <div class="col g24 grow">
+          <!-- Por jugar: jugar partida -->
+          <section class="card card-accent" style="gap:10px" id="por-jugar">
+            <p class="xs semibold granate">Partida por jugar</p>
+            <p class="semibold" style="font-size:17px; line-height:1.45" data-campo="cuando"></p>
+            <p class="sm muted" data-campo="aviso-jugar">Al pulsar «Jugar partida» se abre la hoja de tu personaje con la vida, la resistencia, los modificadores y un cuaderno para tus notas. Al guardar, la partida pasa a jugada.</p>
+            <div class="row g12 wrap">
+              <a class="btn btn-primary btn-r10" id="jugar"><img class="icon-md" src="../img/iconos/icono-play-blanco-18.svg" alt="">Jugar partida</a>
+              <button class="btn btn-secondary btn-r10" type="button" id="asistire" aria-pressed="false">Asistiré</button>
+              <button class="btn btn-secondary btn-r10" type="button" id="no-asistire" aria-pressed="false">No puedo</button>
+            </div>
+          </section>
+
+          <!-- Jugada: resumen del jugador y del GM -->
+          <section class="card" style="gap:12px" id="mi-resumen">
+            <div class="row between"><h2 class="h2">Tu resumen</h2><span class="small muted" data-campo="resumen-personaje"></span></div>
+            <p class="lead" style="white-space:pre-line" data-campo="resumen"></p>
+          </section>
+          <section class="card" style="gap:12px" id="resumen-gm">
+            <h2 class="h2">Resumen del GM</h2>
+            <p class="lead" style="white-space:pre-line" data-campo="resumen-gm"></p>
+          </section>
+        </div>
+
+        <aside class="fx col g24" style="width:320px; flex-shrink:0">
+          <section class="card" style="gap:10px">
+            <p class="semibold" style="font-size:17px; line-height:1.45">Tu personaje</p>
+            <div class="person" id="pj">
+              <span class="avatar avatar-md" data-campo="pj-iniciales"></span>
+              <span class="col" style="line-height:1.3"><span class="sm medium" data-campo="pj-nombre"></span><span class="small muted" data-campo="pj-meta"></span></span>
+            </div>
+            <p class="sm muted" data-campo="sin-pj"></p>
+          </section>
+          <section class="card">
+            <p class="semibold" style="font-size:17px; line-height:1.45">Asistentes</p>
+            <div id="asistentes"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <template id="tpl-asistente">
+      <div class="person"><span class="avatar avatar-md" data-campo="iniciales"></span><span class="col" style="line-height:1.3"><span class="sm medium" data-campo="nombre"></span><span class="small muted" data-campo="detalle"></span></span></div>
+    </template>
+  </main>
+</div>
+</body>
+</html>

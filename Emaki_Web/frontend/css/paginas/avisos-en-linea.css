@@ -1,0 +1,13 @@
+/**
+ * Emaki · paginas/avisos-en-linea.css
+ * Avisos en línea dentro de las páginas.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* Avisos en línea */
+.notice { background: var(--ai-tinte); border-radius: 4px; padding: 16px; font-size: 14px; line-height: 1.55; }
+.notice-sakura { background: var(--sakura-tinte); }
+.notice-washi { background: var(--washi); }
+
+.tag-ai-dark { background: var(--bero-ai); color: var(--sobre-marca); }
+.tag-ai-solid { background: var(--ai); color: var(--sobre-marca); }

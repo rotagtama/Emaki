@@ -1,0 +1,11 @@
+/**
+ * Emaki · componentes/tablas.css
+ * Tablas.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* ---------- Tablas ---------- */
+.table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table th { text-align: left; font-size: 13px; font-weight: 600; color: var(--sumi-suave); padding: 12px 16px; border-bottom: 1px solid var(--linea); }
+.table td { padding: 14px 16px; border-bottom: 1px solid var(--linea); vertical-align: middle; }
+.table tr:last-child td { border-bottom: 0; }

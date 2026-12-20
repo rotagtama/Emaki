@@ -1,0 +1,17 @@
+/**
+ * Emaki · componentes/validacion.css
+ * Estados de validación de formularios (js/nucleo/validacion.js).
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* ---------- Validación de formularios (js/validacion.js) ---------- */
+.error-campo { display: block; font-size: 14px; line-height: 22px; color: var(--error); }
+.error-campo:empty { display: none; }
+.input[aria-invalid="true"], .select[aria-invalid="true"], .textarea[aria-invalid="true"], .search[aria-invalid="true"] {
+  border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); background-color: var(--error-suave);
+}
+.input.campo-ok, .select.campo-ok, .textarea.campo-ok { border-color: var(--exito); }
+.check input[aria-invalid="true"] { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+.drop:has(input[aria-invalid="true"]) { border-color: var(--error); background: var(--error-suave); }
+.resumen-errores { font-size: 14px; line-height: 22px; color: var(--error); font-weight: 500; }
+.resumen-errores:empty { display: none; }

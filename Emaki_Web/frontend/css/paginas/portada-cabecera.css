@@ -1,0 +1,36 @@
+/**
+ * Emaki · paginas/portada-cabecera.css
+ * Portada (landing): cabecera pública y mazo de tarjetas apiladas.
+ * Parte de emaki.css: se carga desde allí en este orden.
+ */
+
+/* Cabecera pública (landing) */
+.pub-head { position: sticky; top: 0; z-index: 20; height: 88px; padding: 0 120px; display: flex; align-items: center; justify-content: space-between; background: var(--bg); }
+.pub-head .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--sumi); }
+.pub-head .brand b { font-family: var(--f-serif); font-size: 24px; }
+.pub-head .brand span { font-family: var(--f-jp); font-weight: 800; font-size: 15px; color: var(--granate); }
+.pub-head nav { display: flex; gap: 40px; font-size: 15px; font-weight: 500; }
+.pub-head nav a { color: var(--sumi); text-decoration: none; }
+.pub-head nav a:hover { color: var(--granate); }
+/* Mazo de tarjetas apiladas */
+.mazo { padding: 16px 120px 0; }
+.carta { position: sticky; top: 104px; padding-bottom: 32px; background: var(--bg); }
+.carta + .carta { margin-top: 40vh; }
+.carta .t { border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; background: var(--washi); }
+.carta .ch { height: 64px; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #6704042e; }
+.carta .ch .seal { width: 36px; height: 36px; border-radius: 4px; font-size: 21px; }
+.carta .cb { display: flex; gap: 48px; align-items: center; padding: 48px 56px; }
+.carta .kick { font-size: 13px; font-weight: 600; color: var(--granate); }
+.carta h2 { font-family: var(--f-serif); font-size: 40px; line-height: 1.22; }
+.carta .vis { position: relative; width: 520px; height: 392px; flex-shrink: 0; }
+.carta .vis .shot { position: absolute; left: 80px; top: 0; width: 440px; height: 300px; border-radius: 8px; background: var(--surface); }
+.carta .vis img { position: absolute; left: -16px; top: 132px; height: 260px; width: auto; }
+.carta.dark .t { background: var(--granate); color: var(--sobre-marca); }
+.carta.sumi .t { background: var(--sumi); color: var(--sobre-marca); }
+.carta.white .t { background: var(--surface); border: 1px solid var(--linea); }
+.carta.dark .ch, .carta.sumi .ch { border-color: #ffffff2e; }
+.carta.dark .kick, .carta.sumi .kick { color: var(--sakura); }
+.carta.dark .seal { background: var(--washi); color: var(--granate); }
+.btn-washi { background: var(--washi); color: var(--granate); }
+.mazo-toast { position: fixed; left: 120px; bottom: 28px; z-index: 30; background: var(--sumi); color: var(--sobre-marca); border-radius: 8px; padding: 8px 16px; font-size: 14px; font-weight: 500; border: 0; cursor: pointer; }
+.g14 { gap: 14px; }

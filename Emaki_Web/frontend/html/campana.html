@@ -3,13 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Las Cenizas de Kōya · Campaña · Emaki</title>
+  <title>Campaña · Emaki</title>
   <link rel="stylesheet" href="../css/emaki.css">
-  <script src="../js/campana.js"></script>
+  <script src="../js/nucleo/api.js"></script>
+  <script src="../js/nucleo/dom.js"></script>
+  <script src="../js/nucleo/formato.js"></script>
+  <script src="../js/nucleo/sesion.js"></script>
+  <script src="../js/nucleo/estados.js"></script>
+  <script src="../js/nucleo/notificacion.js"></script>
+  <script src="../js/nucleo/sondeo.js"></script>
+  <script src="../js/nucleo/validacion.js"></script>
+  <script src="../js/paginas/campana.js"></script>
 </head>
 <body class="pg-campana m-interior">
 <div class="app">
-  <header class="m-bar" aria-label="Barra superior"><a class="m-back" href="mis-partidas.html" aria-label="Volver a Mis partidas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p class="m-title">Las Cenizas de Kōya</p><div class="m-acts"><a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a><a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a></div></header>
+  <header class="m-bar" aria-label="Barra superior"><a class="m-back" href="mis-partidas.html" aria-label="Volver a Mis partidas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p class="m-title" data-campo="titulo">Campaña</p><div class="m-acts"><a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a><a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a></div></header>
   <span class="bg-kanji" style="font-size:420px; right:-90px; bottom:-40px" aria-hidden="true">巻</span>
 
   <nav class="nav" aria-label="Navegación principal">
@@ -29,31 +37,33 @@
       <div class="titles">
         <a class="link link-row" href="mis-partidas.html">← Mis partidas</a>
         <p class="eyebrow">物語／</p>
-        <h1 class="h1">Las Cenizas de Kōya</h1>
-        <p class="lead">GM: Sara · D&amp;D 5e · 5 jugadores</p>
+        <h1 class="h1" data-campo="titulo">Campaña</h1>
+        <p class="lead" data-campo="meta"></p>
       </div>
       <div class="head-actions">
         <a class="icon-btn" href="buscador.html" aria-label="Buscar"><img class="icon" src="../img/iconos/icono-buscar-granate-22.svg" alt=""></a>
-        <a class="icon-btn" href="inicio-avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
+        <a class="icon-btn" href="avisos.html" aria-label="Avisos (hay nuevos)"><img src="../img/iconos/boton-avisos.svg" width="44" height="44" alt=""></a>
         <a class="icon-btn" href="perfil.html" aria-label="Perfil"><img class="icon" src="../img/iconos/icono-perfil-granate-22.svg" alt=""></a>
       </div>
     </header>
 
     <nav class="tabs" aria-label="Secciones de la campaña">
-      <a class="tab is-active" href="campana.html" aria-current="page">Campaña</a>
-      <a class="tab" href="ficha-personaje.html">Mi personaje</a>
-      <a class="tab" href="diarios-partida.html">Diario</a>
-      <a class="tab" href="misiones-pistas.html">Misiones y pistas</a>
-      <a class="tab" href="recursos-revelados.html">Recursos</a>
+      <a class="tab is-active" href="campana.html" aria-current="page" data-pestana="campana">Campaña</a>
+      <a class="tab" href="ficha-personaje.html" data-pestana="personaje">Mi personaje</a>
+      <a class="tab" href="diarios-partida.html" data-pestana="diario">Diario</a>
+      <a class="tab" href="misiones-pistas.html" data-pestana="misiones">Misiones y pistas</a>
+      <a class="tab" href="recursos-revelados.html" data-pestana="recursos">Recursos</a>
     </nav>
 
-    <div class="row start g32">
+    <div id="contenido-campana" class="col g24 w-full" aria-live="polite"></div>
+
+    <div class="row start g32" id="campana" hidden>
       <div class="col g24 grow">
         <section class="card card-media" style="gap:12px">
-          <div class="media-ph" style="height:140px; background:var(--sakura-tinte)">Cabecera de la campaña</div>
+          <div class="media-ph" style="height:140px; background:var(--sakura-tinte)" aria-hidden="true" data-cabecera></div>
           <div class="body" style="padding-top:12px">
             <h2 class="h2">Resumen</h2>
-            <p class="lead">Un grupo de viajeros sigue el rastro de un monje desaparecido entre monasterios quemados. Tras cruzar el puente de noche, las pistas apuntan al templo de la ladera.</p>
+            <p class="lead" data-campo="resumen"></p>
           </div>
         </section>
 
@@ -62,39 +72,59 @@
             <h2 class="h2">Registro de partidas</h2>
             <p class="sm muted">El rollo se lee de izquierda a derecha</p>
           </div>
-          <div class="row start g12">
-            <a class="tramo" href="diarios-partida.html"><span class="n">Partida 5</span><span class="t">El monasterio vacío</span></a>
-            <a class="tramo" href="diarios-partida.html"><span class="n">Partida 6</span><span class="t">La carta</span></a>
-            <a class="tramo" href="diarios-partida.html"><span class="n">Partida 7</span><span class="t">La noche del puente</span></a>
-            <a class="tramo pending" href="diarios-partida.html"><span class="n">Partida 8</span><span class="t">Por jugar</span></a>
-          </div>
-          <a class="link link-row" href="diarios-partida.html">Ver las 7 partidas anteriores</a>
+          <!-- Una «tramo» por partida, ordenadas por fecha (js/paginas/campana.js) -->
+          <div class="row start wrap g12 rollo-partidas" id="partidas"></div>
+          <p class="sm muted" data-campo="resumen-partidas"></p>
         </section>
       </div>
 
       <aside class="fx col g24" style="width:320px; flex-shrink:0">
-        <section class="card card-accent" style="gap:6px">
+        <section class="card card-accent" style="gap:6px" id="proxima">
           <p class="xs semibold granate">Próxima partida</p>
-          <p class="semibold" style="font-size:17px; line-height:1.45">Sábado 21 de noviembre · 18:00</p>
-          <p class="sm muted">En línea · Partida 8</p>
+          <p class="semibold" style="font-size:17px; line-height:1.45" data-campo="proxima-fecha"></p>
+          <p class="sm muted" data-campo="proxima-meta"></p>
           <div style="height:4px"></div>
-          <p class="sm" id="confirmarAsistencia">¿Vas a venir?</p> 
-          <div class="row g8" role="group" aria-label="Confirmar asistencia">
-            <button class="btn btn-primary grow" type="button" aria-pressed="true" id="asistire">Asistiré</button>
+          <p class="sm" id="confirmarAsistencia">¿Vas a venir?</p>
+          <div class="row g8" role="group" aria-label="Confirmar asistencia" id="botones-asistencia">
+            <button class="btn btn-primary grow" type="button" aria-pressed="false" id="asistire">Asistiré</button>
             <button class="btn btn-secondary grow" type="button" aria-pressed="false" id="noAsistire">No puedo</button>
           </div>
-        </section>
-        <section class="card">
-          <p class="semibold" style="font-size:17px; line-height:1.45">Grupo</p>
-          <div class="person"><span class="avatar avatar-md">SC</span><span class="col" style="line-height:1.3"><span class="sm medium">Sara</span><span class="small muted">GM</span></span></div>
-          <div class="person"><span class="avatar avatar-md">RT</span><span class="col" style="line-height:1.3"><span class="sm medium">Robinson</span><span class="small muted">Aiko</span></span></div>
-          <div class="person"><span class="avatar avatar-md">BR</span><span class="col" style="line-height:1.3"><span class="sm medium">Breixo</span><span class="small muted">Ren</span></span></div>
-          <div class="person"><span class="avatar avatar-md">HC</span><span class="col" style="line-height:1.3"><span class="sm medium">Héctor</span><span class="small muted">Mizu</span></span></div>
+          <a class="link link-row sm" data-enlace-proxima>Ver la partida</a>
         </section>
 
-        <button class="btn btn-primary grow" type="button" aria-pressed="true" id="abandonarCampana">Abandonar la campaña</button>
+        <!-- Personaje con el que juego aquí, o botón para asignar uno -->
+        <section class="card" style="gap:10px" id="mi-personaje">
+          <p class="semibold" style="font-size:17px; line-height:1.45">Tu personaje</p>
+          <div class="person" data-con-personaje>
+            <span class="avatar avatar-md" data-campo="pj-iniciales"></span>
+            <span class="col" style="line-height:1.3"><span class="sm medium" data-campo="pj-nombre"></span><span class="small muted" data-campo="pj-meta"></span></span>
+          </div>
+          <a class="btn btn-secondary btn-block" data-con-personaje data-enlace-ficha>Ver ficha</a>
+          <div class="col g8" data-sin-personaje>
+            <p class="sm muted" data-campo="pj-aviso">Aún no juegas con ningún personaje en esta campaña.</p>
+            <label class="field"><span class="label">Elige uno de tus personajes</span>
+              <select class="select" id="elegir-personaje"></select>
+            </label>
+            <button class="btn btn-primary btn-block" type="button" id="asignar-personaje">Asignar personaje</button>
+            <a class="link link-row sm" href="crear-personaje.html" data-crear-personaje>Crear un personaje nuevo</a>
+          </div>
+        </section>
+
+        <section class="card" id="grupo">
+          <p class="semibold" style="font-size:17px; line-height:1.45">Grupo</p>
+          <div id="miembros"></div>
+        </section>
+
+        <button class="btn btn-primary grow" type="button" id="abandonarCampana">Salir de la campaña</button>
       </aside>
     </div>
+
+    <template id="tpl-tramo">
+      <a class="tramo"><span class="n" data-campo="numero"></span><span class="t" data-campo="titulo"></span><span class="small muted" data-campo="fecha"></span></a>
+    </template>
+    <template id="tpl-miembro">
+      <div class="person"><span class="avatar avatar-md" data-campo="iniciales"></span><span class="col" style="line-height:1.3"><span class="sm medium" data-campo="nombre"></span><span class="small muted" data-campo="papel"></span></span></div>
+    </template>
   </main>
 </div>
 </body>
